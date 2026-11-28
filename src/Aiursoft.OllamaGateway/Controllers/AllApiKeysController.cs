@@ -1,13 +1,16 @@
 using Aiursoft.OllamaGateway.Authorization;
 using Aiursoft.OllamaGateway.Entities;
+using Aiursoft.OllamaGateway.Models.ApiKeysViewModels;
 using Aiursoft.OllamaGateway.Services;
 using Aiursoft.UiStack.Navigation;
 using AllApiKeysIndexViewModel = Aiursoft.OllamaGateway.Models.AllApiKeysViewModels.IndexViewModel;
+using ApiKeysDeleteViewModel = Aiursoft.OllamaGateway.Models.ApiKeysViewModels.DeleteViewModel;
 using ApiKeysEditViewModel = Aiursoft.OllamaGateway.Models.ApiKeysViewModels.EditViewModel;
 using ApiKeysUsageViewModel = Aiursoft.OllamaGateway.Models.ApiKeysViewModels.UsageViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.OllamaGateway.Controllers;
 
@@ -15,7 +18,8 @@ namespace Aiursoft.OllamaGateway.Controllers;
 public class AllApiKeysController(
     TemplateDbContext dbContext,
     MemoryUsageTracker memoryUsageTracker,
-    GlobalSettingsService globalSettingsService) : Controller
+    GlobalSettingsService globalSettingsService,
+    IStringLocalizer<AllApiKeysController> localizer) : Controller
 {
     [RenderInNavBar(
         NavGroupName = "Administration",
@@ -89,6 +93,7 @@ public class AllApiKeysController(
     public async Task<IActionResult> Edit(int id)
     {
         var key = await dbContext.ApiKeys
+            .Include(k => k.User)
             .FirstOrDefaultAsync(k => k.Id == id);
 
         if (key == null)
@@ -96,9 +101,15 @@ public class AllApiKeysController(
             return NotFound();
         }
 
+        var stats = memoryUsageTracker.GetApiKeyStats(key.Id);
         return this.StackView(new ApiKeysEditViewModel
         {
             Id = key.Id,
+            KeyPrefix = key.Key[..Math.Min(4, key.Key.Length)],
+            CreatorDisplayName = key.User?.DisplayName,
+            CreatedAt = key.CreatedAt,
+            LastUsed = stats.LastUsed ?? key.LastUsed,
+            TotalCalls = stats.TotalCalls,
             Name = key.Name,
             ExpirationTime = key.ExpirationTime,
             MaxRequests = key.MaxRequests,
@@ -112,12 +123,8 @@ public class AllApiKeysController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(ApiKeysEditViewModel model)
     {
-        if (!ModelState.IsValid)
-        {
-            return this.StackView(model);
-        }
-
         var key = await dbContext.ApiKeys
+            .Include(k => k.User)
             .FirstOrDefaultAsync(k => k.Id == model.Id);
 
         if (key == null)
@@ -125,20 +132,75 @@ public class AllApiKeysController(
             return NotFound();
         }
 
-        key.Name = model.Name;
-        key.ExpirationTime = model.ExpirationTime;
+        var utcExpiration = model.ExpirationTime.Kind switch
+        {
+            DateTimeKind.Utc => model.ExpirationTime,
+            DateTimeKind.Local => model.ExpirationTime.ToUniversalTime(),
+            _ => DateTime.SpecifyKind(model.ExpirationTime, DateTimeKind.Utc)
+        };
+
+        if (model.ExpirationTime != default &&
+            utcExpiration > DateTime.UtcNow.AddDays(CreateViewModel.MaxExpirationDays).AddMinutes(5))
+        {
+            ModelState.AddModelError(nameof(model.ExpirationTime),
+                localizer["Expiration cannot be more than 100 years from now."]);
+        }
+
+        if (!ModelState.IsValid)
+        {
+            var stats = memoryUsageTracker.GetApiKeyStats(key.Id);
+            model.KeyPrefix = key.Key[..Math.Min(4, key.Key.Length)];
+            model.CreatorDisplayName = key.User?.DisplayName;
+            model.CreatedAt = key.CreatedAt;
+            model.LastUsed = stats.LastUsed ?? key.LastUsed;
+            model.TotalCalls = stats.TotalCalls;
+            return this.StackView(model);
+        }
+
+        key.Name = model.Name.Trim();
+        if (model.ExpirationTime != default)
+        {
+            key.ExpirationTime = utcExpiration;
+        }
         key.MaxRequests = model.MaxRequests;
         key.TimeWindowSeconds = model.TimeWindowSeconds;
         key.RateLimitEnabled = model.RateLimitEnabled;
         key.RateLimitHang = model.RateLimitHang;
         await dbContext.SaveChangesAsync();
 
+        TempData["SuccessMessage"] = "API key updated.";
         return RedirectToAction(nameof(Index));
     }
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
+    [HttpGet]
     public async Task<IActionResult> Delete(int id)
+    {
+        var key = await dbContext.ApiKeys
+            .Include(k => k.User)
+            .FirstOrDefaultAsync(k => k.Id == id);
+
+        if (key == null)
+        {
+            return NotFound();
+        }
+
+        var stats = memoryUsageTracker.GetApiKeyStats(key.Id);
+        return this.StackView(new ApiKeysDeleteViewModel
+        {
+            Id = key.Id,
+            Name = key.Name,
+            KeyPrefix = key.Key[..Math.Min(4, key.Key.Length)],
+            CreatorDisplayName = key.User?.DisplayName,
+            CreatedAt = key.CreatedAt,
+            ExpirationTime = key.ExpirationTime,
+            LastUsed = stats.LastUsed ?? key.LastUsed,
+            TotalCalls = stats.TotalCalls
+        });
+    }
+
+    [HttpPost, ActionName(nameof(Delete))]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var key = await dbContext.ApiKeys
             .FirstOrDefaultAsync(k => k.Id == id);
@@ -147,6 +209,7 @@ public class AllApiKeysController(
         {
             dbContext.ApiKeys.Remove(key);
             await dbContext.SaveChangesAsync();
+            TempData["SuccessMessage"] = "API key revoked.";
         }
 
         return RedirectToAction(nameof(Index));

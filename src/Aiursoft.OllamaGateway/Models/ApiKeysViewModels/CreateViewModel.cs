@@ -7,6 +7,8 @@ namespace Aiursoft.OllamaGateway.Models.ApiKeysViewModels;
 [ExcludeFromCodeCoverage]
 public class CreateViewModel : UiStackLayoutViewModel
 {
+    public const int MaxExpirationDays = 36500;
+
     public CreateViewModel()
     {
         PageTitle = "Create API Key";
@@ -16,7 +18,7 @@ public class CreateViewModel : UiStackLayoutViewModel
     [MaxLength(100)]
     public string Name { get; set; } = string.Empty;
 
-    [Range(1, 36500)]
+    [Range(1, MaxExpirationDays)]
     public int ExpirationDays { get; set; } = 365;
 
     public int MaxRequests { get; set; } = 10;

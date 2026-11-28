@@ -97,6 +97,18 @@ public class ApiKeyExpirationTests : TestBase
             { "Password", password }
         });
 
+        // 0. Reject out-of-range expiration days (0 and > 100 years)
+        Assert.AreEqual(HttpStatusCode.OK, (await PostForm("/ApiKeys/Create", new Dictionary<string, string>
+        {
+            { "Name", "Invalid Never Key" },
+            { "ExpirationDays", "0" }
+        })).StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, (await PostForm("/ApiKeys/Create", new Dictionary<string, string>
+        {
+            { "Name", "Invalid Too Long Key" },
+            { "ExpirationDays", "36501" }
+        })).StatusCode);
+
         // 1. Create API Key with 1 day expiration
         var createResponse = await PostForm("/ApiKeys/Create", new Dictionary<string, string>
         {
@@ -112,11 +124,29 @@ public class ApiKeyExpirationTests : TestBase
         Assert.IsTrue(key.ExpirationTime > DateTime.UtcNow);
         Assert.IsTrue(key.ExpirationTime < DateTime.UtcNow.AddHours(25));
 
+        // 2b. Reject expiration beyond 100 years on Edit
+        var tooFarResponse = await PostForm($"{controller}/Edit", new Dictionary<string, string>
+        {
+            { "Id", key.Id.ToString(CultureInfo.InvariantCulture) },
+            { "Name", "Too Far Expiration" },
+            { "ExpirationTime", DateTime.UtcNow.AddDays(36502).ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture) }
+        });
+        Assert.AreEqual(HttpStatusCode.OK, tooFarResponse.StatusCode);
+
+        // 2c. Allow expiration up to 100 years on Edit
+        var maxValidResponse = await PostForm($"{controller}/Edit", new Dictionary<string, string>
+        {
+            { "Id", key.Id.ToString(CultureInfo.InvariantCulture) },
+            { "Name", "Max 100 Years" },
+            { "ExpirationTime", DateTime.UtcNow.AddDays(36500).ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture) }
+        });
+        AssertRedirect(maxValidResponse, controller, exact: false);
+
         // 3. Edit API Key to expire it
         var expiredTime = DateTime.UtcNow.AddDays(-1);
         var editResponse = await PostForm($"{controller}/Edit", new Dictionary<string, string>
         {
-            { "Id", key.Id.ToString() },
+            { "Id", key.Id.ToString(CultureInfo.InvariantCulture) },
             { "Name", "Manually Expired" },
             { "ExpirationTime", includeOffset
                 ? new DateTimeOffset(expiredTime).ToOffset(TimeSpan.FromHours(8)).ToString("O")
@@ -135,5 +165,12 @@ public class ApiKeyExpirationTests : TestBase
         request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", updatedKey.Key);
         var response = await CleanHttp.SendAsync(request);
         Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode);
+
+        // 6. Verify Delete confirmation page (GET) and revocation (POST)
+        var deleteGet = await Http.GetAsync($"{controller}/Delete/{key.Id}");
+        Assert.AreEqual(HttpStatusCode.OK, deleteGet.StatusCode);
+        var deletePost = await PostForm($"{controller}/Delete/{key.Id}", new Dictionary<string, string>());
+        AssertRedirect(deletePost, controller, exact: false);
+        Assert.IsNull(await db.ApiKeys.AsNoTracking().FirstOrDefaultAsync(k => k.Id == key.Id));
     }
 }

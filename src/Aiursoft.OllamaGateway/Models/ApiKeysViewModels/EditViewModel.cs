@@ -15,6 +15,12 @@ public class EditViewModel : UiStackLayoutViewModel
     [Required]
     public int Id { get; set; }
 
+    public string KeyPrefix { get; set; } = string.Empty;
+    public string? CreatorDisplayName { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime? LastUsed { get; set; }
+    public long TotalCalls { get; set; }
+
     [Required]
     [MaxLength(100)]
     public string Name { get; set; } = string.Empty;

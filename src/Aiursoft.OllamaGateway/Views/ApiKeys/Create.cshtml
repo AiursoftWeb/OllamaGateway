@@ -3,22 +3,23 @@
 <div class="container-fluid p-0">
     <div class="row mb-3">
         <div class="col-auto">
-            <h1 class="h3 mb-3">@Localizer["Create New API Key"]</h1>
+            <h1 class="h3 mb-1">@Localizer["Create New API Key"]</h1>
+            <p class="text-muted mb-0">@Localizer["Generate a personal credential for calling Ollama Gateway models with optional rate limiting."]</p>
         </div>
     </div>
 
     <div class="row">
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-8 col-lg-5">
             <div class="card">
                 <div class="card-header">
                     <h5 class="card-title mb-0">@Localizer["New Key Details"]</h5>
                 </div>
                 <div class="card-body">
                     <form asp-action="Create" method="post">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
                         <div class="mb-3">
                             <label asp-for="Name" class="form-label">@Localizer["Friendly Name"]</label>
-                            <input asp-for="Name" class="form-control" placeholder="@Localizer["e.g. My Laptop, Development"]" />
+                            <input asp-for="Name" class="form-control" placeholder="@Localizer["e.g. My Laptop, Development"]" autofocus />
                             <span asp-validation-for="Name" class="text-danger"></span>
                             <div class="form-text">@Localizer["A name to help you identify where this key is used."]</div>
                         </div>
@@ -28,33 +29,43 @@
                                 <option value="1">@Localizer["1 Day"]</option>
                                 <option value="7">@Localizer["1 Week"]</option>
                                 <option value="30">@Localizer["1 Month"]</option>
-                                <option value="365" selected>@Localizer["1 Year"]</option>
+                                <option value="365">@Localizer["1 Year"]</option>
                                 <option value="3650">@Localizer["10 Years"]</option>
                                 <option value="36500">@Localizer["100 Years"]</option>
                             </select>
                             <span asp-validation-for="ExpirationDays" class="text-danger"></span>
+                            <div class="form-text">@Localizer["Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key."]</div>
                         </div>
-                        <div class="mb-3 form-check form-switch">
-                            <input asp-for="RateLimitEnabled" class="form-check-input" type="checkbox">
-                            <label asp-for="RateLimitEnabled" class="form-check-label">@Localizer["Enable Rate Limit"]</label>
+
+                        <div class="border rounded p-3 mb-4 bg-body-tertiary">
+                            <div class="mb-3 form-check form-switch">
+                                <input asp-for="RateLimitEnabled" class="form-check-input" type="checkbox">
+                                <label asp-for="RateLimitEnabled" class="form-check-label fw-semibold">@Localizer["Enable Rate Limit"]</label>
+                            </div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label asp-for="MaxRequests" class="form-label small">@Localizer["Max Requests"]</label>
+                                    <input asp-for="MaxRequests" class="form-control form-control-sm" type="number" min="1" />
+                                    <span asp-validation-for="MaxRequests" class="text-danger small"></span>
+                                </div>
+                                <div class="col-6">
+                                    <label asp-for="TimeWindowSeconds" class="form-label small">@Localizer["Time Window (Seconds)"]</label>
+                                    <input asp-for="TimeWindowSeconds" class="form-control form-control-sm" type="number" min="1" />
+                                    <span asp-validation-for="TimeWindowSeconds" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="form-check form-switch mb-0">
+                                <input asp-for="RateLimitHang" class="form-check-input" type="checkbox">
+                                <label asp-for="RateLimitHang" class="form-check-label small">@Localizer["Wait if rate limited (Hang)"]</label>
+                                <div class="form-text">@Localizer["If enabled, requests will wait instead of returning 429."]</div>
+                            </div>
                         </div>
-                        <div class="mb-3">
-                            <label asp-for="MaxRequests" class="form-label">@Localizer["Max Requests"]</label>
-                            <input asp-for="MaxRequests" class="form-control" type="number" min="1" />
-                            <span asp-validation-for="MaxRequests" class="text-danger"></span>
-                        </div>
-                        <div class="mb-3">
-                            <label asp-for="TimeWindowSeconds" class="form-label">@Localizer["Time Window (Seconds)"]</label>
-                            <input asp-for="TimeWindowSeconds" class="form-control" type="number" min="1" />
-                            <span asp-validation-for="TimeWindowSeconds" class="text-danger"></span>
-                        </div>
-                        <div class="mb-3 form-check form-switch">
-                            <input asp-for="RateLimitHang" class="form-check-input" type="checkbox">
-                            <label asp-for="RateLimitHang" class="form-check-label">@Localizer["Wait if rate limited (Hang)"]</label>
-                            <div class="form-text">@Localizer["If enabled, requests will wait instead of returning 429."]</div>
-                        </div>
+
                         <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-primary">@Localizer["Generate Key"]</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="align-middle me-1" data-lucide="key-round" aria-hidden="true"></i>
+                                @Localizer["Generate Key"]
+                            </button>
                             <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
                         </div>
                     </form>
