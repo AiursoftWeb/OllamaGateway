@@ -140,6 +140,7 @@
                             <option value="expires-asc">@Localizer["Expiring Soonest"]</option>
                             <option value="calls-desc">@Localizer["Most Calls"]</option>
                             <option value="used-desc">@Localizer["Recently Used"]</option>
+                            <option value="custom" hidden>@Localizer["Column Sort"]</option>
                         </select>
                     </div>
                 }
@@ -159,15 +160,45 @@
         else
         {
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0" id="api-keys-table">
+                <table class="table table-hover align-middle mb-0" id="api-keys-table" data-page-size="50">
                     <thead>
                         <tr>
-                            <th scope="col">@Localizer["Name / Key"]</th>
-                            <th scope="col">@Localizer["Creator"]</th>
-                            <th scope="col">@Localizer["Status / Expires"]</th>
-                            <th scope="col">@Localizer["Last Used"]</th>
-                            <th scope="col" class="text-end">@Localizer["Total Calls"]</th>
-                            <th scope="col">@Localizer["Top Model"]</th>
+                            <th scope="col" data-sort-key="name" data-sort-type="text" data-sort-default="asc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center gap-1" data-sort-trigger>
+                                    <span>@Localizer["Name / Key"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-key="creator" data-sort-type="text" data-sort-default="asc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center gap-1" data-sort-trigger>
+                                    <span>@Localizer["Creator"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-key="expires" data-sort-type="number" data-sort-default="asc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center gap-1" data-sort-trigger>
+                                    <span>@Localizer["Status / Expires"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-key="used" data-sort-type="number" data-sort-default="desc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center gap-1" data-sort-trigger>
+                                    <span>@Localizer["Last Used"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" class="text-end" data-sort-key="calls" data-sort-type="number" data-sort-default="desc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center justify-content-end gap-1 w-100" data-sort-trigger>
+                                    <span>@Localizer["Total Calls"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-key="model" data-sort-type="text" data-sort-default="asc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center gap-1" data-sort-trigger>
+                                    <span>@Localizer["Top Model"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
                             <th scope="col" class="text-end">@Localizer["Actions"]</th>
                         </tr>
                     </thead>
@@ -189,9 +220,12 @@
                             <tr data-key-row
                                 data-status="@status"
                                 data-search="@searchHaystack"
+                                data-name="@key.Name"
+                                data-creator="@creatorName"
                                 data-created="@key.CreatedAt.Ticks"
                                 data-expires="@key.ExpirationTime.Ticks"
                                 data-calls="@calls"
+                                data-model="@(topModel ?? string.Empty)"
                                 data-used="@(lastUsed?.Ticks ?? 0)">
                                 <th scope="row" class="text-break">
                                     <div class="d-flex flex-wrap align-items-center gap-2">
@@ -293,12 +327,24 @@
                     </tbody>
                 </table>
             </div>
+            <div id="api-keys-pagination" class="d-none flex-wrap align-items-center justify-content-between gap-2 px-3 py-2 border-top" hidden>
+                <div class="small text-muted" id="api-keys-page-info"></div>
+                <nav aria-label="@Localizer["API keys pagination"]">
+                    <ul class="pagination pagination-sm mb-0" id="api-keys-page-list"></ul>
+                </nav>
+            </div>
         }
 
         <div class="card-footer small text-muted">
             @Localizer["Administrators can adjust any key's expiration time (up to 100 years) and rate limits, or revoke compromised keys immediately."]
         </div>
     </div>
+</div>
+
+<div id="api-keys-loc" hidden>
+    <span data-key="showing">@Localizer["Showing {0}-{1} of {2}", "{0}", "{1}", "{2}"]</span>
+    <span data-key="previous">@Localizer["Previous"]</span>
+    <span data-key="next">@Localizer["Next"]</span>
 </div>
 
 @* ReSharper disable once Razor.SectionNotResolved *@
