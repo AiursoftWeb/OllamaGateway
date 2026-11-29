@@ -18,11 +18,50 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="API key revoked." xml:space="preserve">
+    <value>คีย์ API ถูกลบแล้ว</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>อัปเดต API key แล้ว</value>
+  </data>
+  <data name="API keys created by users will appear here for auditing and management." xml:space="preserve">
+    <value>คีย์ API ที่ผู้ใช้สร้างขึ้นจะแสดงที่นี่สำหรับการตรวจสอบและจัดการ</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>การแบ่งหน้าของคีย์ API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>การดำเนินการ</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>ใช้งานอยู่</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>คีย์ที่ใช้งานอยู่</value>
+  </data>
+  <data name="Administrators can adjust any key&apos;s expiration time (up to 100 years) and rate limits, or revoke compromised keys immediately." xml:space="preserve">
+    <value>ผู้ดูแลระบบสามารถปรับเวลาหมดอายุของคีย์ใดก็ได้ (สูงสุด 100 ปี) และขีดจำกัดอัตราการใช้งาน หรือเพิกถอนคีย์ที่ถูกบุกรุกได้ทันที</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="All API Keys" xml:space="preserve">
+    <value>API Keys ทั้งหมด</value>
   </data>
   <data name="Are you sure you want to delete this API key?" xml:space="preserve">
     <value>คุณแน่ใจหรือไม่ว่าต้องการลบคีย์ API นี้?</value>
+  </data>
+  <data name="Audit and manage all user API keys, usage, expiration, and rate limits across the system." xml:space="preserve">
+    <value>ตรวจสอบและจัดการคีย์ API ของผู้ใช้ทั้งหมด รวมถึงการใช้งาน ระยะเวลาหมดอายุ และขีดจำกัดอัตราการเรียกใช้ทั่วทั้งระบบ</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>ล้างตัวกรอง</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>การเรียงลำดับคอลัมน์</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>สร้างเมื่อ</value>
@@ -36,8 +75,20 @@
   <data name="Expired" xml:space="preserve">
     <value>หมดอายุ</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>คีย์ที่หมดอายุ</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>วันหมดอายุ</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>กำลังจะหมดอายุ</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>หมดอายุเร็วที่สุด</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>กรองตามสถานะ</value>
   </data>
   <data name="First" xml:space="preserve">
     <value>แรกสุด</value>
@@ -54,17 +105,29 @@
   <data name="Manage all API keys across the system" xml:space="preserve">
     <value>จัดการ API Key ทั้งหมดทั่วทั้งระบบ</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>จำนวนการเรียกมากที่สุด</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>ชื่อ</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>ชื่อ / คีย์</value>
+  </data>
   <data name="Never" xml:space="preserve">
     <value>ไม่เลย</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>ใหม่สุดก่อน</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>ถัดไป</value>
   </data>
   <data name="No API keys found in the system." xml:space="preserve">
     <value>ไม่พบคีย์ API ในระบบ</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>ไม่มีคีย์ API ที่ตรงกับตัวกรองปัจจุบันของคุณ</value>
   </data>
   <data name="No data available in table" xml:space="preserve">
     <value>ไม่มีข้อมูลในตาราง</value>
@@ -74,6 +137,18 @@
   </data>
   <data name="Previous" xml:space="preserve">
     <value>ก่อนหน้า</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>ใช้ล่าสุด</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>เพิกถอน</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>ค้นหา API keys</value>
+  </data>
+  <data name="Search name, creator, or model..." xml:space="preserve">
+    <value>ค้นหาชื่อ ผู้สร้าง หรือโมเดล...</value>
   </data>
   <data name="Search:" xml:space="preserve">
     <value>ค้นหา:</value>
@@ -87,6 +162,15 @@
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve">
     <value>แสดง _START_ ถึง _END_ จาก _TOTAL_ รายการ</value>
   </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>เรียงลำดับ API keys</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>สถานะ / หมดอายุ</value>
+  </data>
+  <data name="System API Keys" xml:space="preserve">
+    <value>คีย์ API ของระบบ</value>
+  </data>
   <data name="Top Model" xml:space="preserve">
     <value>โมเดลยอดนิยม</value>
   </data>
@@ -98,6 +182,9 @@
   </data>
   <data name="Use" xml:space="preserve">
     <value>ใช้</value>
+  </data>
+  <data name="{0} req / {1}s" xml:space="preserve">
+    <value>{0} คำขอ / {1} วิ</value>
   </data>
 
 </root>

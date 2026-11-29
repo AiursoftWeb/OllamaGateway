@@ -125,6 +125,7 @@ public class ViewModelArgsInjector(
     
         _ = localizer["AlertCenter monitoring"];
         _ = localizer["Monitoring"];
+        _ = localizer["Revoke API Key"];
     }
 
     public void InjectSimple(

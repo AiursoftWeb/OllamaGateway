@@ -18,11 +18,50 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="API key revoked." xml:space="preserve">
+    <value>تمت إلغاء مفتاح API.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>تم تحديث مفتاح API.</value>
+  </data>
+  <data name="API keys created by users will appear here for auditing and management." xml:space="preserve">
+    <value>ستظهر مفاتيح API التي أنشأها المستخدمون هنا للمراجعة والإدارة.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>ترقيم صفحات مفاتيح API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>الإجراءات</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>المفاتيح النشطة</value>
+  </data>
+  <data name="Administrators can adjust any key&apos;s expiration time (up to 100 years) and rate limits, or revoke compromised keys immediately." xml:space="preserve">
+    <value>يمكن للمشرفين تعديل وقت انتهاء صلاحية أي مفتاح (حتى 100 عام) وحدود المعدل، أو إلغاء المفاتيح المهددة على الفور.</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="All API Keys" xml:space="preserve">
+    <value>جميع مفاتيح API</value>
   </data>
   <data name="Are you sure you want to delete this API key?" xml:space="preserve">
     <value>هل أنت متأكد أنك تريد حذف مفتاح API هذا؟</value>
+  </data>
+  <data name="Audit and manage all user API keys, usage, expiration, and rate limits across the system." xml:space="preserve">
+    <value>تدقيق وإدارة جميع مفاتيح API الخاصة بالمستخدمين، والاستخدام، وانتهاء الصلاحية، وحدود المعدل في جميع أنحاء النظام.</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>مسح عوامل التصفية</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>فرز العمود</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>تاريخ الإنشاء</value>
@@ -36,8 +75,20 @@
   <data name="Expired" xml:space="preserve">
     <value>منتهي الصلاحية</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>المفاتيح المنتهية</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>تنتهي صلاحيته</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>قريب الانتهاء</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>ينتهي سريعا</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>تصفية حسب الحالة</value>
   </data>
   <data name="First" xml:space="preserve">
     <value>الأولى</value>
@@ -54,17 +105,29 @@
   <data name="Manage all API keys across the system" xml:space="preserve">
     <value>إدارة جميع مفاتيح واجهة برمجة التطبيقات (API) عبر النظام</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>أعلى عدد من المكالمات</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>الاسم</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>الاسم / المفتاح</value>
+  </data>
   <data name="Never" xml:space="preserve">
     <value>أبداً</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>الأحدث أولاً</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>التالي</value>
   </data>
   <data name="No API keys found in the system." xml:space="preserve">
     <value>لم يتم العثور على مفاتيح API في النظام.</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>لا تتطابق أي مفاتيح API مع مرشحك الحالي.</value>
   </data>
   <data name="No data available in table" xml:space="preserve">
     <value>لا توجد بيانات متاحة في الجدول</value>
@@ -74,6 +137,18 @@
   </data>
   <data name="Previous" xml:space="preserve">
     <value>السابق</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>المستخدمة مؤخرًا</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>البحث عن مفاتيح API</value>
+  </data>
+  <data name="Search name, creator, or model..." xml:space="preserve">
+    <value>ابحث بالاسم أو المنشئ أو النموذج...</value>
   </data>
   <data name="Search:" xml:space="preserve">
     <value>بحث:</value>
@@ -87,6 +162,15 @@
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve">
     <value>عرض _START_ إلى _END_ من _TOTAL_ سجلات</value>
   </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>فرز مفاتيح API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>الحالة / انتهاء الصلاحية</value>
+  </data>
+  <data name="System API Keys" xml:space="preserve">
+    <value>مفاتيح واجهة برمجة تطبيقات النظام</value>
+  </data>
   <data name="Top Model" xml:space="preserve">
     <value>أفضل نموذج</value>
   </data>
@@ -98,6 +182,9 @@
   </data>
   <data name="Use" xml:space="preserve">
     <value>استخدم</value>
+  </data>
+  <data name="{0} req / {1}s" xml:space="preserve">
+    <value>{0} طلب / {1} ثانية</value>
   </data>
 
 </root>

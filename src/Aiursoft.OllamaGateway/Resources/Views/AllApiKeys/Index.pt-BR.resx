@@ -18,11 +18,50 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="API key revoked." xml:space="preserve">
+    <value>Chave da API revogada.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Chave de API atualizada.</value>
+  </data>
+  <data name="API keys created by users will appear here for auditing and management." xml:space="preserve">
+    <value>As chaves de API criadas pelos usuários aparecerão aqui para auditoria e gerenciamento.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Paginação de chaves de API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>Ações</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Ativo</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Chaves Ativas</value>
+  </data>
+  <data name="Administrators can adjust any key&apos;s expiration time (up to 100 years) and rate limits, or revoke compromised keys immediately." xml:space="preserve">
+    <value>Administradores podem ajustar o tempo de expiração de qualquer chave (até 100 anos) e os limites de taxa, ou revogar chaves comprometidas imediatamente.</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="All API Keys" xml:space="preserve">
+    <value>Todas as Chaves de API</value>
   </data>
   <data name="Are you sure you want to delete this API key?" xml:space="preserve">
     <value>Tem certeza de que deseja excluir esta chave de API?</value>
+  </data>
+  <data name="Audit and manage all user API keys, usage, expiration, and rate limits across the system." xml:space="preserve">
+    <value>Audite e gerencie todas as chaves de API dos usuários, o uso, a expiração e os limites de taxa em todo o sistema.</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Limpar Filtros</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Ordenação por Coluna</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>Criado</value>
@@ -36,8 +75,20 @@
   <data name="Expired" xml:space="preserve">
     <value>Expirado</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Chaves Expiradas</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Expira</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Expirando em breve</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Expiração Mais Próxima</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filtrar por status</value>
   </data>
   <data name="First" xml:space="preserve">
     <value>Primeira</value>
@@ -54,17 +105,29 @@
   <data name="Manage all API keys across the system" xml:space="preserve">
     <value>Gerenciar todas as chaves de API em todo o sistema</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Mais Chamadas</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Nome</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Nome / Chave</value>
+  </data>
   <data name="Never" xml:space="preserve">
     <value>Nunca</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Mais Recentes Primeiro</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>Próximo</value>
   </data>
   <data name="No API keys found in the system." xml:space="preserve">
     <value>Nenhuma chave de API encontrada no sistema.</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Nenhuma chave de API corresponde ao seu filtro atual.</value>
   </data>
   <data name="No data available in table" xml:space="preserve">
     <value>Nenhum dado disponível na tabela</value>
@@ -74,6 +137,18 @@
   </data>
   <data name="Previous" xml:space="preserve">
     <value>Anterior</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Usados Recentemente</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Revogar</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Pesquisar chaves de API</value>
+  </data>
+  <data name="Search name, creator, or model..." xml:space="preserve">
+    <value>Buscar nome, criador ou modelo...</value>
   </data>
   <data name="Search:" xml:space="preserve">
     <value>Pesquisar:</value>
@@ -87,6 +162,15 @@
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve">
     <value>Mostrando _START_ a _END_ de _TOTAL_ entradas</value>
   </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Ordenar chaves de API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Status / Expira</value>
+  </data>
+  <data name="System API Keys" xml:space="preserve">
+    <value>Chaves de API do Sistema</value>
+  </data>
   <data name="Top Model" xml:space="preserve">
     <value>Melhor Modelo</value>
   </data>
@@ -98,6 +182,9 @@
   </data>
   <data name="Use" xml:space="preserve">
     <value>Usar</value>
+  </data>
+  <data name="{0} req / {1}s" xml:space="preserve">
+    <value>{0} req / {1}s</value>
   </data>
 
 </root>

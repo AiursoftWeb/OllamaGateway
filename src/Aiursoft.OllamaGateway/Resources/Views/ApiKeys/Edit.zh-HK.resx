@@ -18,11 +18,26 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A name to help you identify where this key is used." xml:space="preserve">
+      <data name="+1 Year" xml:space="preserve">
+    <value>+1 年</value>
+  </data>
+  <data name="+10 Years" xml:space="preserve">
+    <value>+10 年</value>
+  </data>
+  <data name="+100 Years" xml:space="preserve">
+    <value>+100年</value>
+  </data>
+  <data name="+30 Days" xml:space="preserve">
+    <value>+30 日</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
     <value>一個用於識別此金鑰使用位置的名稱。</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>建立時間</value>
   </data>
   <data name="Edit API Key" xml:space="preserve">
     <value>編輯 API 金鑰</value>
@@ -33,6 +48,9 @@
   <data name="Expiration Time" xml:space="preserve">
     <value>過期時間</value>
   </data>
+  <data name="Expiration is required and cannot exceed 100 years from now." xml:space="preserve">
+    <value>必須設定過期時間，且不得超過由現時起計100年。</value>
+  </data>
   <data name="Friendly Name" xml:space="preserve">
     <value>友好名稱</value>
   </data>
@@ -42,14 +60,32 @@
   <data name="Key Details" xml:space="preserve">
     <value>密钥详情</value>
   </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>金鑰前綴</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>最後使用</value>
+  </data>
   <data name="Max Requests" xml:space="preserve">
     <value>最多請求數</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>從未有過</value>
   </data>
   <data name="Save Changes" xml:space="preserve">
     <value>儲存變更</value>
   </data>
+  <data name="Saving keeps the same key. Applications do not need to update their credentials." xml:space="preserve">
+    <value>儲存後會保留相同的金鑰，應用程式毋須更新其憑證。</value>
+  </data>
   <data name="Time Window (Seconds)" xml:space="preserve">
     <value>時間視窗（秒）</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>總呼叫次數</value>
+  </data>
+  <data name="Update the key&apos;s friendly name, expiration time, or rate limits without rotating the secret." xml:space="preserve">
+    <value>更新金鑰的友好名稱、過期時間或速率限制，而無需重新生成密鑰。</value>
   </data>
   <data name="Wait if rate limited (Hang)" xml:space="preserve">
     <value>若限於速率則等待（掛起）</value>

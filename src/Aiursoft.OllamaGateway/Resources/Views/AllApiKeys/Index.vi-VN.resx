@@ -18,11 +18,50 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="API key revoked." xml:space="preserve">
+    <value>Đã thu hồi khóa API.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Đã cập nhật khóa API.</value>
+  </data>
+  <data name="API keys created by users will appear here for auditing and management." xml:space="preserve">
+    <value>Các API key do người dùng tạo sẽ xuất hiện tại đây để kiểm toán và quản lý.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Phân trang khóa API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>Hành động</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Hoạt động</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Khóa hoạt động</value>
+  </data>
+  <data name="Administrators can adjust any key&apos;s expiration time (up to 100 years) and rate limits, or revoke compromised keys immediately." xml:space="preserve">
+    <value>Quản trị viên có thể điều chỉnh thời hạn hết hạn (tối đa 100 năm) và giới hạn tần suất của bất kỳ khóa nào, hoặc thu hồi ngay lập tức các khóa đã bị xâm phạm.</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="All API Keys" xml:space="preserve">
+    <value>Tất cả các API Key</value>
   </data>
   <data name="Are you sure you want to delete this API key?" xml:space="preserve">
     <value>Bạn có chắc chắn muốn xóa khóa API này không?</value>
+  </data>
+  <data name="Audit and manage all user API keys, usage, expiration, and rate limits across the system." xml:space="preserve">
+    <value>Kiểm toán và quản lý tất cả các khóa API của người dùng, mức sử dụng, thời hạn và giới hạn tốc độ trên toàn hệ thống.</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sắp xếp cột</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>Đã tạo</value>
@@ -36,8 +75,20 @@
   <data name="Expired" xml:space="preserve">
     <value>Đã hết hạn</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Khóa đã hết hạn</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Hết hạn</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Sắp hết hạn</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Sắp hết hạn nhất</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Lọc theo trạng thái</value>
   </data>
   <data name="First" xml:space="preserve">
     <value>Đầu tiên</value>
@@ -54,17 +105,29 @@
   <data name="Manage all API keys across the system" xml:space="preserve">
     <value>Quản lý tất cả các khóa API trên hệ thống</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Nhiều cuộc gọi nhất</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Tên</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Tên / Khóa</value>
+  </data>
   <data name="Never" xml:space="preserve">
     <value>Chưa bao giờ</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Mới nhất trước</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>Tiếp theo</value>
   </data>
   <data name="No API keys found in the system." xml:space="preserve">
     <value>Không tìm thấy chìa khóa API nào trong hệ thống.</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Không có khóa API nào khớp với bộ lọc hiện tại của bạn.</value>
   </data>
   <data name="No data available in table" xml:space="preserve">
     <value>Không có dữ liệu trong bảng</value>
@@ -74,6 +137,18 @@
   </data>
   <data name="Previous" xml:space="preserve">
     <value>Trước</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Sử dụng gần đây</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Thu hồi</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Tìm kiếm khóa API</value>
+  </data>
+  <data name="Search name, creator, or model..." xml:space="preserve">
+    <value>Tìm kiếm tên, người tạo hoặc mô hình...</value>
   </data>
   <data name="Search:" xml:space="preserve">
     <value>Tìm kiếm:</value>
@@ -87,6 +162,15 @@
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve">
     <value>Hiển thị _START_ đến _END_ của _TOTAL_ mục</value>
   </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sắp xếp khóa API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Trạng thái / Hết hạn</value>
+  </data>
+  <data name="System API Keys" xml:space="preserve">
+    <value>Khóa API hệ thống</value>
+  </data>
   <data name="Top Model" xml:space="preserve">
     <value>Mô hình hàng đầu</value>
   </data>
@@ -98,6 +182,9 @@
   </data>
   <data name="Use" xml:space="preserve">
     <value>Sử dụng</value>
+  </data>
+  <data name="{0} req / {1}s" xml:space="preserve">
+    <value>{0} yêu cầu / {1}s</value>
   </data>
 
 </root>

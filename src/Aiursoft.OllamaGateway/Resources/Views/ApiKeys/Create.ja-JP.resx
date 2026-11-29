@@ -57,8 +57,14 @@
   <data name="Generate Key" xml:space="preserve">
     <value>キーを生成する</value>
   </data>
+  <data name="Generate a personal credential for calling Ollama Gateway models with optional rate limiting." xml:space="preserve">
+    <value>Ollama Gatewayのモデルを呼び出すための個人用認証情報を生成します。レート制限はオプションです。</value>
+  </data>
   <data name="If enabled, requests will wait instead of returning 429." xml:space="preserve">
     <value>有効にすると、リクエストは 429 を返す代わりに待機します。</value>
+  </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>キーは自動的に期限切れになります（最大100年）。キーをローテーションせずに、後で有効期限を変更できます。</value>
   </data>
   <data name="Max Requests" xml:space="preserve">
     <value>最大リクエスト数</value>
