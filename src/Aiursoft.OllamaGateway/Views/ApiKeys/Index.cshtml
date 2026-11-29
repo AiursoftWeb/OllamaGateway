@@ -1,99 +1,320 @@
 @model Aiursoft.OllamaGateway.Models.ApiKeysViewModels.IndexViewModel
 @using Aiursoft.WebTools
+@{
+    var now = DateTime.UtcNow;
+    var soonThreshold = now.AddDays(14);
+    var activeCount = Model.ApiKeys.Count(k => k.ExpirationTime > now);
+    var expiringSoonCount = Model.ApiKeys.Count(k => k.ExpirationTime > now && k.ExpirationTime <= soonThreshold);
+    var expiredCount = Model.ApiKeys.Count - activeCount;
+    var totalCalls = Model.TotalCalls.Values.Sum();
+}
 
 <div class="container-fluid p-0">
-    <div class="row mb-3">
-        <div class="col-auto">
-            <h1 class="h3 mb-3">@Model.PageTitle</h1>
+    <div class="row mb-3 align-items-center g-2">
+        <div class="col">
+            <h1 class="h3 mb-1">@Localizer["API Keys"]</h1>
+            <p class="text-muted mb-0">@Localizer["Manage your API keys, monitor usage, and control expiration and rate limits."]</p>
         </div>
-        <div class="col-auto ms-auto text-end">
+        <div class="col-auto">
             <a asp-action="Create" class="btn btn-primary">
-                <i class="align-middle me-1" data-lucide="plus"></i>
+                <i class="align-middle me-1" data-lucide="plus" aria-hidden="true"></i>
                 @Localizer["Create New Key"]
             </a>
         </div>
     </div>
 
-    @if (!string.IsNullOrEmpty(Model.NewKey))
+    @if (TempData["SuccessMessage"] is string message)
     {
-        <div class="alert alert-success alert-dismissible" role="alert">
+        <div class="alert alert-success alert-dismissible" role="status">
+            <div class="alert-icon">
+                <i data-lucide="check-circle" aria-hidden="true"></i>
+            </div>
             <div class="alert-message">
-                <h4 class="alert-heading">@Localizer["API Key Created!"]</h4>
-                <p>@Localizer["Please copy your new API key now. You won't be able to see it again!"]</p>
-                <hr>
-                <p class="mb-0">
-                    <code>@Model.NewKey</code>
-                </p>
+                @if (message == "API key updated.") { @Localizer["API key updated."] }
+                else { @Localizer["API key revoked."] }
             </div>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizer["Close"]"></button>
         </div>
     }
 
+    @if (!string.IsNullOrEmpty(Model.NewKey))
+    {
+        <div class="alert alert-success alert-dismissible" role="status">
+            <div class="alert-icon">
+                <i data-lucide="check-circle" aria-hidden="true"></i>
+            </div>
+            <div class="alert-message">
+                <strong>@Localizer["API Key Created!"]</strong>
+                @Localizer["Please copy your new API key now. You won't be able to see it again!"]
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizer["Close"]"></button>
+        </div>
+
+        <div class="card border-success mb-3">
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+                <h5 class="card-title mb-0">@Localizer["Your New API Key"]</h5>
+                <span class="badge bg-success">@Localizer["Shown Once"]</span>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="small text-muted">@Localizer["Store this secret in your password manager or application secrets vault."]</span>
+                    <button type="button" class="btn btn-sm btn-success flex-shrink-0" id="copy-new-api-key">
+                        <i class="align-middle me-1" data-lucide="copy" aria-hidden="true"></i>
+                        @Localizer["Copy"]
+                    </button>
+                </div>
+                <pre class="bg-body-tertiary text-body border rounded p-3 mt-2 mb-0"><code id="new-api-key" tabindex="-1">@Model.NewKey</code></pre>
+                <p class="small text-success mb-0 mt-1" id="new-api-key-copy-status" role="status"></p>
+            </div>
+        </div>
+    }
+
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3">
+            <div class="card h-100 mb-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div>
+                            <div class="text-muted small mb-1">@Localizer["Active Keys"]</div>
+                            <div class="h2 mb-0">@activeCount</div>
+                        </div>
+                        <div class="stat stat-sm flex-shrink-0">
+                            <i data-lucide="key-round" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="card h-100 mb-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div>
+                            <div class="text-muted small mb-1">@Localizer["Expiring Soon"]</div>
+                            <div class="h2 mb-0 @(expiringSoonCount > 0 ? "text-warning" : string.Empty)">@expiringSoonCount</div>
+                        </div>
+                        <div class="stat stat-sm flex-shrink-0">
+                            <i data-lucide="alert-triangle" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="card h-100 mb-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div>
+                            <div class="text-muted small mb-1">@Localizer["Expired Keys"]</div>
+                            <div class="h2 mb-0 @(expiredCount > 0 ? "text-danger" : string.Empty)">@expiredCount</div>
+                        </div>
+                        <div class="stat stat-sm flex-shrink-0">
+                            <i data-lucide="clock" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="card h-100 mb-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div>
+                            <div class="text-muted small mb-1">@Localizer["Total Calls"]</div>
+                            <div class="h2 mb-0">@totalCalls.ToString("N0")</div>
+                        </div>
+                        <div class="stat stat-sm flex-shrink-0">
+                            <i data-lucide="activity" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="card">
         <div class="card-header">
-            <h5 class="card-title mb-0">@Localizer["Manage your API keys for accessing Ollama Gateway"]</h5>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <h5 class="card-title mb-0">
+                    @Localizer["Your API Keys"]
+                    <span class="badge bg-secondary ms-1" id="api-keys-visible-count">@Model.ApiKeys.Count</span>
+                </h5>
+                @if (Model.ApiKeys.Count > 0)
+                {
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="btn-group btn-group-sm" role="group" aria-label="@Localizer["Filter by status"]">
+                            <button type="button" class="btn btn-outline-secondary active" data-key-filter="all" aria-pressed="true">
+                                @Localizer["All"]
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" data-key-filter="active" aria-pressed="false">
+                                @Localizer["Active"]
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" data-key-filter="expiring" aria-pressed="false">
+                                @Localizer["Expiring Soon"]
+                                @if (expiringSoonCount > 0)
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">@expiringSoonCount</span>
+                                }
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" data-key-filter="expired" aria-pressed="false">
+                                @Localizer["Expired"]
+                                @if (expiredCount > 0)
+                                {
+                                    <span class="badge bg-danger ms-1">@expiredCount</span>
+                                }
+                            </button>
+                        </div>
+                        <div class="input-group input-group-sm" style="width: 220px;">
+                            <span class="input-group-text">
+                                <i data-lucide="search" style="width: 14px; height: 14px;" aria-hidden="true"></i>
+                            </span>
+                            <input type="search" id="api-keys-search" class="form-control"
+                                   placeholder="@Localizer["Search name or model..."]"
+                                   aria-label="@Localizer["Search API keys"]" />
+                        </div>
+                        <select id="api-keys-sort" class="form-select form-select-sm" style="width: auto;"
+                                aria-label="@Localizer["Sort API keys"]">
+                            <option value="created-desc">@Localizer["Newest First"]</option>
+                            <option value="expires-asc">@Localizer["Expiring Soonest"]</option>
+                            <option value="calls-desc">@Localizer["Most Calls"]</option>
+                            <option value="used-desc">@Localizer["Recently Used"]</option>
+                            <option value="custom" hidden>@Localizer["Column Sort"]</option>
+                        </select>
+                    </div>
+                }
+            </div>
         </div>
-        <div class="table-responsive">
-            <table class="table table-hover mb-0" id="apiKeysTable">
-                <thead>
-                    <tr>
-                        <th>@Localizer["Name"]</th>
-                        <th>@Localizer["Key"]</th>
-                        <th>@Localizer["Expires"]</th>
-                        <th>@Localizer["Last Used"]</th>
-                        <th>@Localizer["Total Calls"]</th>
-                        <th>@Localizer["Top Model"]</th>
-                        <th>@Localizer["Actions"]</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model.ApiKeys.Count == 0)
-                    {
+
+        @if (Model.ApiKeys.Count == 0)
+        {
+            <div class="card-body py-5 text-center">
+                <div class="stat mx-auto mb-3">
+                    <i data-lucide="key-round" aria-hidden="true"></i>
+                </div>
+                <h2 class="h5 mb-2">@Localizer["You don't have any API keys yet."]</h2>
+                <p class="text-muted mb-3">@Localizer["Create a personal API key to call Ollama Gateway models from your apps or CLI tools."]</p>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="align-middle me-1" data-lucide="plus" aria-hidden="true"></i>
+                    @Localizer["Create Your First Key"]
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="api-keys-table" data-page-size="50">
+                    <thead>
                         <tr>
-                            <td colspan="7" class="text-center text-muted py-4">
-                                @Localizer["You don't have any API keys yet."]
-                            </td>
+                            <th scope="col" data-sort-key="name" data-sort-type="text" data-sort-default="asc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center gap-1" data-sort-trigger>
+                                    <span>@Localizer["Name / Key"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-key="expires" data-sort-type="number" data-sort-default="asc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center gap-1" data-sort-trigger>
+                                    <span>@Localizer["Status / Expires"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-key="used" data-sort-type="number" data-sort-default="desc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center gap-1" data-sort-trigger>
+                                    <span>@Localizer["Last Used"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" class="text-end" data-sort-key="calls" data-sort-type="number" data-sort-default="desc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center justify-content-end gap-1 w-100" data-sort-trigger>
+                                    <span>@Localizer["Total Calls"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-key="model" data-sort-type="text" data-sort-default="asc" aria-sort="none">
+                                <button type="button" class="btn btn-link text-reset text-decoration-none p-0 fw-semibold d-inline-flex align-items-center gap-1" data-sort-trigger>
+                                    <span>@Localizer["Top Model"]</span>
+                                    <span class="small text-muted" data-sort-indicator aria-hidden="true">&#8597;</span>
+                                </button>
+                            </th>
+                            <th scope="col" class="text-end">@Localizer["Actions"]</th>
                         </tr>
-                    }
-                    else
-                    {
+                    </thead>
+                    <tbody>
                         @foreach (var key in Model.ApiKeys)
                         {
-                            <tr>
-                                <td>@key.Name</td>
-                                <td>
-                                    <code>@key.Key[..4]...</code>
-                                </td>
-                                <td data-sort="@key.ExpirationTime.Ticks">
-                                    @if (key.ExpirationTime < DateTime.UtcNow)
+                            var isExpired = key.ExpirationTime <= now;
+                            var isExpiringSoon = !isExpired && key.ExpirationTime <= soonThreshold;
+                            var status = isExpired ? "expired" : isExpiringSoon ? "expiring" : "active";
+                            var prefix = key.Key[..Math.Min(4, key.Key.Length)];
+                            var lastUsed = Model.LastUsedTimes.GetValueOrDefault(key.Id);
+                            var calls = Model.TotalCalls.GetValueOrDefault(key.Id);
+                            double pct = 0;
+                            var hasTopModel = Model.TopModels.TryGetValue(key.Id, out var topModel)
+                                && Model.TopModelPercentages.TryGetValue(key.Id, out pct);
+                            var searchHaystack = $"{key.Name} {prefix} {topModel}";
+
+                            <tr data-key-row
+                                data-status="@status"
+                                data-search="@searchHaystack"
+                                data-name="@key.Name"
+                                data-created="@key.CreatedAt.Ticks"
+                                data-expires="@key.ExpirationTime.Ticks"
+                                data-calls="@calls"
+                                data-model="@(topModel ?? string.Empty)"
+                                data-used="@(lastUsed?.Ticks ?? 0)">
+                                <th scope="row" class="text-break">
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <span class="fw-semibold">@key.Name</span>
+                                        @if (key.RateLimitEnabled)
+                                        {
+                                            <span class="badge bg-info-subtle text-info border border-info-subtle fw-normal">
+                                                @string.Format(@Localizer["{0} req / {1}s"].Value, key.MaxRequests, key.TimeWindowSeconds)
+                                            </span>
+                                        }
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 small mt-1 fw-normal">
+                                        <code>@(prefix)...</code>
+                                        <span class="text-muted">
+                                            @Localizer["Created"] <label class="mb-0" data-utc-time="@key.CreatedAt.ToHtmlDateTime()"></label>
+                                        </span>
+                                    </div>
+                                </th>
+                                <td class="text-nowrap">
+                                    @if (isExpired)
                                     {
                                         <span class="badge bg-danger">@Localizer["Expired"]</span>
                                     }
-                                    else
+                                    else if (isExpiringSoon)
                                     {
-                                        <label data-utc-time="@key.ExpirationTime.ToHtmlDateTime()" class="mb-0"></label>
-                                    }
-                                </td>
-                                <td data-sort="@(Model.LastUsedTimes[key.Id]?.Ticks ?? 0)">
-                                    @if (Model.LastUsedTimes[key.Id].HasValue)
-                                    {
-                                        <label data-utc-time="@Model.LastUsedTimes[key.Id]!.Value.ToHtmlDateTime()" class="mb-0"></label>
+                                        <span class="badge bg-warning text-dark">@Localizer["Expiring Soon"]</span>
                                     }
                                     else
                                     {
-                                        @Localizer["Never"]
+                                        <span class="badge bg-success">@Localizer["Active"]</span>
+                                    }
+                                    <div class="small text-muted mt-1">
+                                        <label class="mb-0" data-utc-time="@key.ExpirationTime.ToHtmlDateTime()"></label>
+                                    </div>
+                                </td>
+                                <td class="small text-nowrap">
+                                    @if (lastUsed.HasValue)
+                                    {
+                                        <label class="mb-0" data-utc-time="@lastUsed.Value.ToHtmlDateTime()"></label>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">@Localizer["Never"]</span>
                                     }
                                 </td>
-                                <td data-sort="@Model.TotalCalls[key.Id]">@Model.TotalCalls[key.Id]</td>
-                                <td style="min-width:180px;">
-                                    @if (Model.TopModels.TryGetValue(key.Id, out var topModel) && Model.TopModelPercentages.TryGetValue(key.Id, out var pct))
+                                <td class="text-end text-nowrap">@calls.ToString("N0")</td>
+                                <td style="min-width: 180px;">
+                                    @if (hasTopModel)
                                     {
                                         var pctRounded = (int)Math.Round(pct);
                                         <div class="d-flex align-items-center">
-                                            <div class="progress flex-grow-1 me-2" style="height:6px;" title="@pctRounded%">
-                                                <div class="progress-bar bg-info" style="width:@pctRounded%;"></div>
+                                            <div class="progress flex-grow-1 me-2" style="height: 6px;" title="@pctRounded%">
+                                                <div class="progress-bar bg-info" style="width: @pctRounded%;"></div>
                                             </div>
-                                            <small class="text-muted text-nowrap" data-sort-value="@topModel">@topModel</small>
+                                            <small class="text-muted text-nowrap">@topModel</small>
                                         </div>
                                     }
                                     else
@@ -101,89 +322,58 @@
                                         <small class="text-muted">-</small>
                                     }
                                 </td>
-                                <td>
+                                <td class="text-end text-nowrap">
                                     <div class="btn-group">
                                         <a asp-action="Usage" asp-route-id="@key.Id" class="btn btn-sm btn-outline-primary">
-                                            <i class="align-middle me-1" data-lucide="terminal"></i>
+                                            <i class="align-middle me-1" data-lucide="terminal" aria-hidden="true"></i>
                                             @Localizer["Use"]
                                         </a>
                                         <a asp-action="Edit" asp-route-id="@key.Id" class="btn btn-sm btn-outline-secondary">
-                                            <i class="align-middle me-1" data-lucide="edit"></i>
+                                            <i class="align-middle me-1" data-lucide="edit" aria-hidden="true"></i>
                                             @Localizer["Edit"]
                                         </a>
-                                        <form asp-action="Delete" asp-route-id="@key.Id" method="post" class="localized-confirm-form">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                <i class="align-middle" data-lucide="trash-2"></i>
-                                            </button>
-                                        </form>
+                                        <a asp-action="Delete" asp-route-id="@key.Id" class="btn btn-sm btn-outline-danger"
+                                           title="@Localizer["Revoke"]" aria-label="@Localizer["Revoke"]">
+                                            <i class="align-middle" data-lucide="trash-2" aria-hidden="true"></i>
+                                        </a>
                                     </div>
                                 </td>
                             </tr>
                         }
-                    }
-                </tbody>
-            </table>
+                        <tr id="api-keys-empty-filter" hidden>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                @Localizer["No API keys match your current filter."]
+                                <button type="button" class="btn btn-sm btn-outline-secondary ms-2" id="api-keys-clear-filters">
+                                    @Localizer["Clear Filters"]
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="api-keys-pagination" class="d-none flex-wrap align-items-center justify-content-between gap-2 px-3 py-2 border-top" hidden>
+                <div class="small text-muted" id="api-keys-page-info"></div>
+                <nav aria-label="@Localizer["API keys pagination"]">
+                    <ul class="pagination pagination-sm mb-0" id="api-keys-page-list"></ul>
+                </nav>
+            </div>
+        }
+
+        <div class="card-footer small text-muted">
+            @Localizer["Create separate keys per application or device and rotate them regularly. You can adjust any key's expiration time (up to 100 years) and rate limits without changing the secret."]
         </div>
     </div>
 </div>
 
-<!-- Localization Data -->
-<div id="api-keys-loc-data" hidden>
-    <span data-key="delete-confirm">@Localizer["Are you sure you want to delete this API key?"]</span>
-    <span data-key="empty-table">@Localizer["No data available in table"]</span>
-    <span data-key="info">@Localizer["Showing _START_ to _END_ of _TOTAL_ entries"]</span>
-    <span data-key="info-empty">@Localizer["Showing 0 to 0 of 0 entries"]</span>
-    <span data-key="length-menu">@Localizer["Show _MENU_ entries"]</span>
-    <span data-key="search">@Localizer["Search:"]</span>
-    <span data-key="zero-records">@Localizer["No matching records found"]</span>
-    <span data-key="first">@Localizer["First"]</span>
-    <span data-key="last">@Localizer["Last"]</span>
-    <span data-key="next">@Localizer["Next"]</span>
+<div id="api-keys-loc" hidden>
+    <span data-key="showing">@Localizer["Showing {0}-{1} of {2}", "{0}", "{1}", "{2}"]</span>
     <span data-key="previous">@Localizer["Previous"]</span>
+    <span data-key="next">@Localizer["Next"]</span>
+    <span data-key="copied">@Localizer["Copied"]</span>
+    <span data-key="copy-failed">@Localizer["Copy failed. Copy the selected text manually."]</span>
 </div>
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section scripts {
-    @if (Model.ApiKeys.Count > 0)
-    {
-        <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                const locData = document.getElementById('api-keys-loc-data');
-                const text = (key, fallback) => locData.querySelector(`span[data-key="${key}"]`)?.innerText || fallback;
-                document.querySelectorAll('.localized-confirm-form').forEach(function (form) {
-                    form.addEventListener('submit', function (event) {
-                        if (!confirm(text('delete-confirm', 'Are you sure you want to delete this API key?'))) {
-                            event.preventDefault();
-                        }
-                    });
-                });
-                $('#apiKeysTable').DataTable({
-                    "destroy": true,
-                    "responsive": true,
-                    "paging": true,
-                    "pageLength": 50,
-                    "searching": true,
-                    "info": true,
-                    "language": {
-                        "emptyTable": text('empty-table', 'No data available in table'),
-                        "info": text('info', 'Showing _START_ to _END_ of _TOTAL_ entries'),
-                        "infoEmpty": text('info-empty', 'Showing 0 to 0 of 0 entries'),
-                        "lengthMenu": text('length-menu', 'Show _MENU_ entries'),
-                        "search": text('search', 'Search:'),
-                        "zeroRecords": text('zero-records', 'No matching records found'),
-                        "paginate": {
-                            "first": text('first', 'First'),
-                            "last": text('last', 'Last'),
-                            "next": text('next', 'Next'),
-                            "previous": text('previous', 'Previous')
-                        }
-                    },
-                    "order": [[2, "asc"]],
-                    "columnDefs": [
-                        { "orderable": false, "targets": [6] }
-                    ]
-                });
-            });
-        </script>
-    }
+    <script src="~/scripts/api-keys.js" asp-append-version="true"></script>
 }
