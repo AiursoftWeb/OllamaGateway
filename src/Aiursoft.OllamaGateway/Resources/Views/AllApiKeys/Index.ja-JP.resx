@@ -18,11 +18,50 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="API key revoked." xml:space="preserve">
+    <value>APIキーが無効化されました。</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>APIキーが更新されました。</value>
+  </data>
+  <data name="API keys created by users will appear here for auditing and management." xml:space="preserve">
+    <value>ユーザーが作成したAPIキーは、監査および管理のためにここに表示されます。</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>APIキーのページネーション</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>操作</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>有効なキー</value>
+  </data>
+  <data name="Administrators can adjust any key&apos;s expiration time (up to 100 years) and rate limits, or revoke compromised keys immediately." xml:space="preserve">
+    <value>管理者は、任意のキーの有効期限（最大100年）やレート制限を調整したり、侵害されたキーを即座に失効させたりできます。</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="All API Keys" xml:space="preserve">
+    <value>すべての API キー</value>
   </data>
   <data name="Are you sure you want to delete this API key?" xml:space="preserve">
     <value>この API キーを削除してもよろしいですか？</value>
+  </data>
+  <data name="Audit and manage all user API keys, usage, expiration, and rate limits across the system." xml:space="preserve">
+    <value>システム全体で、すべてのユーザーのAPIキー、使用状況、有効期限、レート制限を監査・管理します。</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>カラムの並び替え</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>作成日</value>
@@ -36,8 +75,20 @@
   <data name="Expired" xml:space="preserve">
     <value>期限切れ</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>期限切れのキー</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>有効期限</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>期限間近</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>最も早く期限切れ</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>ステータスで絞り込み</value>
   </data>
   <data name="First" xml:space="preserve">
     <value>先頭</value>
@@ -54,17 +105,29 @@
   <data name="Manage all API keys across the system" xml:space="preserve">
     <value>システム全体のすべての API キーを管理する</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>最多调用</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>名前</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>名前 / キー</value>
+  </data>
   <data name="Never" xml:space="preserve">
     <value>未使用</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>新しい順</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>次へ</value>
   </data>
   <data name="No API keys found in the system." xml:space="preserve">
     <value>システム内にAPIキーが見つかりません。</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>現在のフィルターに一致するAPIキーがありません。</value>
   </data>
   <data name="No data available in table" xml:space="preserve">
     <value>テーブルにデータがありません</value>
@@ -74,6 +137,18 @@
   </data>
   <data name="Previous" xml:space="preserve">
     <value>前へ</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>最近使用</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>無効化</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>APIキーを検索</value>
+  </data>
+  <data name="Search name, creator, or model..." xml:space="preserve">
+    <value>名前、作成者、またはモデルを検索...</value>
   </data>
   <data name="Search:" xml:space="preserve">
     <value>検索:</value>
@@ -87,6 +162,15 @@
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve">
     <value>_TOTAL_ 件中 _START_ - _END_ を表示中</value>
   </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>APIキーの並び替え</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>ステータス / 有効期限</value>
+  </data>
+  <data name="System API Keys" xml:space="preserve">
+    <value>システムAPIキー</value>
+  </data>
   <data name="Top Model" xml:space="preserve">
     <value>使用上位モデル</value>
   </data>
@@ -98,6 +182,9 @@
   </data>
   <data name="Use" xml:space="preserve">
     <value>使用</value>
+  </data>
+  <data name="{0} req / {1}s" xml:space="preserve">
+    <value>{0} 要求 / {1}秒</value>
   </data>
 
 </root>

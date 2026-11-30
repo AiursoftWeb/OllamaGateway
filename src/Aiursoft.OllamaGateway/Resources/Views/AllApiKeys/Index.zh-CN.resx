@@ -18,11 +18,50 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="API key revoked." xml:space="preserve">
+    <value>API 密钥已吊销。</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API 密钥已更新。</value>
+  </data>
+  <data name="API keys created by users will appear here for auditing and management." xml:space="preserve">
+    <value>用户创建的 API 密钥将显示在此处，以便进行审核和管理。</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API 密钥分页</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>操作</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>激活</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>有效密钥</value>
+  </data>
+  <data name="Administrators can adjust any key&apos;s expiration time (up to 100 years) and rate limits, or revoke compromised keys immediately." xml:space="preserve">
+    <value>管理员可以调整任意密钥的过期时间（最长 100 年）和速率限制，或立即撤销已泄露的密钥。</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="All API Keys" xml:space="preserve">
+    <value>所有 API 密钥</value>
   </data>
   <data name="Are you sure you want to delete this API key?" xml:space="preserve">
     <value>确定要删除此 API 密钥吗？</value>
+  </data>
+  <data name="Audit and manage all user API keys, usage, expiration, and rate limits across the system." xml:space="preserve">
+    <value>审计并管理系统中所有用户的 API 密钥、使用情况、有效期及速率限制。</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>清除筛选条件</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>列排序</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>创建时间</value>
@@ -36,8 +75,20 @@
   <data name="Expired" xml:space="preserve">
     <value>已过期</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>已过期的密钥</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>过期时间</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>即将过期</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>最快过期</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>按状态筛选</value>
   </data>
   <data name="First" xml:space="preserve">
     <value>首页</value>
@@ -54,17 +105,29 @@
   <data name="Manage all API keys across the system" xml:space="preserve">
     <value>管理系统中的所有 API 密钥</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>调用次数最多</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>名称</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>名称 / 密钥</value>
+  </data>
   <data name="Never" xml:space="preserve">
     <value>从未</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>最新优先</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>下一页</value>
   </data>
   <data name="No API keys found in the system." xml:space="preserve">
     <value>系统中未找到 API 密钥。</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>没有 API 密钥符合当前筛选条件。</value>
   </data>
   <data name="No data available in table" xml:space="preserve">
     <value>表中没有可用数据</value>
@@ -74,6 +137,18 @@
   </data>
   <data name="Previous" xml:space="preserve">
     <value>上一页</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>最近使用</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>搜索 API 密钥</value>
+  </data>
+  <data name="Search name, creator, or model..." xml:space="preserve">
+    <value>搜索名称、创建者或模型...</value>
   </data>
   <data name="Search:" xml:space="preserve">
     <value>搜索：</value>
@@ -87,6 +162,15 @@
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve">
     <value>显示第 _START_ 至 _END_ 条记录，共 _TOTAL_ 条</value>
   </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>排序 API 密钥</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>状态 / 过期时间</value>
+  </data>
+  <data name="System API Keys" xml:space="preserve">
+    <value>系统 API 密钥</value>
+  </data>
   <data name="Top Model" xml:space="preserve">
     <value>最常使用模型</value>
   </data>
@@ -98,6 +182,9 @@
   </data>
   <data name="Use" xml:space="preserve">
     <value>使用</value>
+  </data>
+  <data name="{0} req / {1}s" xml:space="preserve">
+    <value>{0} 请求 / {1}秒</value>
   </data>
 
 </root>

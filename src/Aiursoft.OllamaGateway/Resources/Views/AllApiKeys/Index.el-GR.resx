@@ -18,11 +18,50 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Actions" xml:space="preserve">
+      <data name="API key revoked." xml:space="preserve">
+    <value>Το κλειδί API ανακλήθηκε.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Το κλειδί API ενημερώθηκε.</value>
+  </data>
+  <data name="API keys created by users will appear here for auditing and management." xml:space="preserve">
+    <value>Τα κλειδιά API που δημιουργούνται από τους χρήστες θα εμφανίζονται εδώ για έλεγχο και διαχείριση.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Σελιδοποίηση κλειδιών API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
     <value>Ενέργειες</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Ενεργό</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Ενεργά κλειδιά</value>
+  </data>
+  <data name="Administrators can adjust any key&apos;s expiration time (up to 100 years) and rate limits, or revoke compromised keys immediately." xml:space="preserve">
+    <value>Οι διαχειριστές μπορούν να προσαρμόσουν τη διάρκεια ισχύος οποιουδήποτε κλειδιού (έως 100 έτη) και τα όρια ρυθμού, ή να ανακαλέσουν αμέσως τα κλειδιά που έχουν υποστεί παραβίαση.</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Όλα</value>
+  </data>
+  <data name="All API Keys" xml:space="preserve">
+    <value>Όλα τα κλειδιά API</value>
   </data>
   <data name="Are you sure you want to delete this API key?" xml:space="preserve">
     <value>Είστε σίγουροι ότι θέλετε να διαγράψετε αυτόν τον κλειδί API;</value>
+  </data>
+  <data name="Audit and manage all user API keys, usage, expiration, and rate limits across the system." xml:space="preserve">
+    <value>Ελέγξτε και διαχειριστείτε όλα τα κλειδιά API των χρηστών, τη χρήση, τη λήξη και τα όρια ρυθμού σε ολόκληρο το σύστημα.</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Καθαρισμός Φίλτρων</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Ταξινόμηση στήλης</value>
   </data>
   <data name="Created" xml:space="preserve">
     <value>Δημιουργήθηκε</value>
@@ -36,8 +75,20 @@
   <data name="Expired" xml:space="preserve">
     <value>Ληγμένο</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Ληγμένες Κλειδιά</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>Λήγει</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Λήγει σύντομα</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Λήξη συντομότερα</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Φιλτράρισμα κατά κατάσταση</value>
   </data>
   <data name="First" xml:space="preserve">
     <value>Πρώτη</value>
@@ -54,17 +105,29 @@
   <data name="Manage all API keys across the system" xml:space="preserve">
     <value>Διαχείριση όλων των κλειδιών API σε tutto το σύστημα</value>
   </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Πιοι many Κλήσεις</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Όνομα</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Όνομα / Κλειδί</value>
+  </data>
   <data name="Never" xml:space="preserve">
     <value>Ποτέ</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Νεότερα πρώτα</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>Επόμενο</value>
   </data>
   <data name="No API keys found in the system." xml:space="preserve">
     <value>Δεν βρέθηκαν κλειδιά API στο σύστημα.</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Κανένα κλειδί API δεν ταιριάζει με τον τρέχοντα φίλτρο σας.</value>
   </data>
   <data name="No data available in table" xml:space="preserve">
     <value>Δεν υπάρχουν διαθέσιμα δεδομένα στον πίνακα</value>
@@ -74,6 +137,18 @@
   </data>
   <data name="Previous" xml:space="preserve">
     <value>Προηγούμενο</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Χρησιμοποιήθηκαν πρόσφατα</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Αναζήτηση κλειδιών API</value>
+  </data>
+  <data name="Search name, creator, or model..." xml:space="preserve">
+    <value>Αναζήτηση ονόματος, δημιουργού ή μοντέλου...</value>
   </data>
   <data name="Search:" xml:space="preserve">
     <value>Αναζήτηση:</value>
@@ -87,6 +162,15 @@
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve">
     <value>Εμφάνιση _START_ έως _END_ από _TOTAL_ εγγραφές</value>
   </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Ταξινόμηση κλειδιών API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Κατάσταση / Λήξη</value>
+  </data>
+  <data name="System API Keys" xml:space="preserve">
+    <value>Συστημικά API Keys</value>
+  </data>
   <data name="Top Model" xml:space="preserve">
     <value>Κυρίαρχο Μοντέλο</value>
   </data>
@@ -98,6 +182,9 @@
   </data>
   <data name="Use" xml:space="preserve">
     <value>Χρήση</value>
+  </data>
+  <data name="{0} req / {1}s" xml:space="preserve">
+    <value>{0} αιτ / {1}δ</value>
   </data>
 
 </root>

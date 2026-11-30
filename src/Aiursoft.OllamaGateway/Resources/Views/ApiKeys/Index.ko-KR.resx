@@ -21,17 +21,65 @@
       <data name="API Key Created!" xml:space="preserve">
     <value>API 키가 생성되었습니다!</value>
   </data>
+  <data name="API Keys" xml:space="preserve">
+    <value>API 키</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API 키가 폐기되었습니다.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API 키가 업데이트되었습니다.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API 키 페이지네이션</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>작업</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>활성</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>활성 키</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>전체</value>
   </data>
   <data name="Are you sure you want to delete this API key?" xml:space="preserve">
     <value>이 API 키를 삭제하시겠습니까?</value>
   </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>필터 초기화</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>닫기</value>
   </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>열 정렬</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>복사됨</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Copy failed. Copy the selected text manually." xml:space="preserve">
+    <value>복사 실패. 선택한 텍스트를 수동으로 복사하세요.</value>
+  </data>
   <data name="Create New Key" xml:space="preserve">
     <value>새 키 생성</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>첫 번째 키 만들기</value>
+  </data>
+  <data name="Create a personal API key to call Ollama Gateway models from your apps or CLI tools." xml:space="preserve">
+    <value>앱이나 CLI 도구에서 Ollama Gateway 모델을 호출하려면 개인 API 키를 생성하세요.</value>
+  </data>
+  <data name="Create separate keys per application or device and rotate them regularly. You can adjust any key&apos;s expiration time (up to 100 years) and rate limits without changing the secret." xml:space="preserve">
+    <value>애플리케이션 또는 기기별로 별도의 키를 생성하고 정기적으로 교체하세요. 시크릿을 변경하지 않고도 모든 키의 만료 시간(최대 100년)과 속도 제한을 조정할 수 있습니다.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>생성됨</value>
   </data>
   <data name="Created At" xml:space="preserve">
     <value>생성일</value>
@@ -42,8 +90,20 @@
   <data name="Expired" xml:space="preserve">
     <value>만료됨</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>만료된 키</value>
+  </data>
   <data name="Expires" xml:space="preserve">
     <value>만료일</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>곧 만료</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>만료 임박순</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>상태별 필터링</value>
   </data>
   <data name="First" xml:space="preserve">
     <value>처음으로</value>
@@ -60,14 +120,29 @@
   <data name="Manage your API keys for accessing Ollama Gateway" xml:space="preserve">
     <value>Ollama Gateway에 액세스하기 위한 API 키 관리</value>
   </data>
+  <data name="Manage your API keys, monitor usage, and control expiration and rate limits." xml:space="preserve">
+    <value>API 키를 관리하고 사용량을 모니터링하며 만료 및 속도 제한을 제어하세요.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>가장 많은 호출</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>이름</value>
+  </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>이름 / 키</value>
   </data>
   <data name="Never" xml:space="preserve">
     <value>없음</value>
   </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>최신순</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>다음</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>현재 필터에 일치하는 API 키가 없습니다.</value>
   </data>
   <data name="No data available in table" xml:space="preserve">
     <value>테이블에 사용할 수 있는 데이터가 없습니다</value>
@@ -81,6 +156,18 @@
   <data name="Previous" xml:space="preserve">
     <value>이전</value>
   </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>최근 사용됨</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>API 키 검색</value>
+  </data>
+  <data name="Search name or model..." xml:space="preserve">
+    <value>이름 또는 모델 검색...</value>
+  </data>
   <data name="Search:" xml:space="preserve">
     <value>검색:</value>
   </data>
@@ -92,6 +179,18 @@
   </data>
   <data name="Showing _START_ to _END_ of _TOTAL_ entries" xml:space="preserve">
     <value>전체 _TOTAL_ 개 중 _START_ ~ _END_ 표시</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>한 번만 표시됨</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>API 키 정렬</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>상태 / 만료</value>
+  </data>
+  <data name="Store this secret in your password manager or application secrets vault." xml:space="preserve">
+    <value>이 비밀 키를 비밀번호 관리자 또는 애플리케이션 시크릿 볼트에 저장하세요.</value>
   </data>
   <data name="Top Model" xml:space="preserve">
     <value>최상위 모델</value>
@@ -107,6 +206,12 @@
   </data>
   <data name="Your API Keys" xml:space="preserve">
     <value>API 키</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>새 API 키</value>
+  </data>
+  <data name="{0} req / {1}s" xml:space="preserve">
+    <value>{0} req / {1}초</value>
   </data>
 
 </root>
