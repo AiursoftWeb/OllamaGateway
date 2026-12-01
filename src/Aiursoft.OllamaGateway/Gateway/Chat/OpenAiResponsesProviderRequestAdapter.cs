@@ -24,7 +24,10 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         // Same-dialect requests retain the client's exact storage semantics.
         if (!sameDialect) body["store"] = false;
         if (sameDialect)
+        {
             ApplyVirtualModelOptions(body, virtualModel);
+            EnsureInputImageDetail(body);
+        }
         else
             ApplyOptions(body, decoded.Request.Options, virtualModel);
 
@@ -145,10 +148,35 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
                 ["type"] = "input_image",
                 ["image_url"] = image.IsUrl
                     ? image.Data
-                    : $"data:{image.MediaType ?? "image/png"};base64,{image.Data}"
+                    : $"data:{image.MediaType ?? "image/png"};base64,{image.Data}",
+                // Responses schemas (including vLLM's OpenAI TypedDict validation) require detail on input_image.
+                ["detail"] = string.IsNullOrWhiteSpace(image.Detail) ? "auto" : image.Detail
             });
         }
         return content;
+    }
+
+    private static void EnsureInputImageDetail(JsonObject body)
+    {
+        if (body["input"] is not JsonArray input) return;
+        foreach (var item in input.OfType<JsonObject>())
+        {
+            EnsureInputImageDetailInParts(item["content"]);
+            EnsureInputImageDetailInParts(item["output"]);
+        }
+    }
+
+    private static void EnsureInputImageDetailInParts(JsonNode? node)
+    {
+        if (node is not JsonArray parts) return;
+        foreach (var part in parts.OfType<JsonObject>())
+        {
+            if (ChatRequestDecoding.StringValue(part["type"]) == "input_image" &&
+                string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(part["detail"], null!)))
+            {
+                part["detail"] = "auto";
+            }
+        }
     }
 
     private static JsonArray BuildTools(IReadOnlyList<GatewayToolDefinition> tools)

@@ -153,8 +153,9 @@ public sealed class OpenAiResponsesRequestDecoder : IChatRequestDecoder
                     break;
                 case "input_image":
                     var source = ChatRequestDecoding.StringValue(item["image_url"] ?? item["url"]);
+                    var detail = ChatRequestDecoding.StringValue(item["detail"], null!);
                     var (data, mediaType, isUrl) = ChatRequestDecoding.DecodeImage(source);
-                    parts.Add(new GatewayImageContent(data, mediaType, isUrl));
+                    parts.Add(new GatewayImageContent(data, mediaType, isUrl, detail));
                     break;
                 case "refusal":
                     parts.Add(new GatewayTextContent(ChatRequestDecoding.StringValue(item["refusal"])));

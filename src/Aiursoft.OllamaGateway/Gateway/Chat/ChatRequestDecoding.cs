@@ -72,9 +72,11 @@ internal static class ChatRequestDecoding
                 }
                 else if (type is "image_url" or "input_image")
                 {
-                    var url = StringValue(item?["image_url"]?["url"] ?? item?["image_url"] ?? item?["url"]);
+                    var imageUrlObject = item?["image_url"] as JsonObject;
+                    var url = StringValue(imageUrlObject?["url"] ?? item?["image_url"] ?? item?["url"]);
+                    var detail = StringValue(imageUrlObject?["detail"] ?? item?["detail"], null!);
                     var (data, mediaType, isUrl) = DecodeImage(url);
-                    result.Add(new GatewayImageContent(data, mediaType, isUrl));
+                    result.Add(new GatewayImageContent(data, mediaType, isUrl, detail));
                 }
                 else if (item != null)
                 {

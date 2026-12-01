@@ -294,6 +294,42 @@ public class OpenAIResponsesApiTests : TestBase
         Assert.AreEqual(VirtualModelName, body?["model"]?.ToString());
     }
 
+    [TestMethod]
+    public async Task OllamaChatWithImage_ToResponsesBackend_IncludesInputImageDetail()
+    {
+        await ReplaceWithResponsesBackendAsync();
+        MockUpstreamState.Handler = (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("""
+            {
+              "id":"resp_img","object":"response","created_at":1,"status":"completed","model":"physical-responses",
+              "output":[{"id":"msg_1","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"Red pixel","annotations":[]}]}],
+              "usage":{"input_tokens":5,"output_tokens":2,"total_tokens":7}
+            }
+            """, Encoding.UTF8, "application/json")
+        });
+
+        var response = await Http.PostAsync("/api/chat", Json("""
+        {
+          "model":"responses-test:latest",
+          "messages":[{"role":"user","content":"What is in this image?","images":["AQID"]}],
+          "stream":false
+        }
+        """));
+        var body = JsonNode.Parse(await response.Content.ReadAsStringAsync());
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.AreEqual("/v1/responses", MockUpstreamState.LastRequest?.RequestUri?.AbsolutePath);
+        var upstream = JsonNode.Parse(MockUpstreamState.LastRequestBody!);
+        var content = upstream?["input"]?[0]?["content"];
+        Assert.AreEqual("input_text", content?[0]?["type"]?.ToString());
+        Assert.AreEqual("What is in this image?", content?[0]?["text"]?.ToString());
+        Assert.AreEqual("input_image", content?[1]?["type"]?.ToString());
+        Assert.AreEqual("data:image/png;base64,AQID", content?[1]?["image_url"]?.ToString());
+        Assert.AreEqual("auto", content?[1]?["detail"]?.ToString());
+        Assert.AreEqual("Red pixel", body?["message"]?["content"]?.ToString());
+    }
+
     private async Task ReplaceWithResponsesBackendAsync()
     {
         using var scope = Server!.Services.CreateScope();

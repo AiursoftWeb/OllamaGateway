@@ -576,6 +576,141 @@ public class ChatRequestCompilerTests
         Assert.IsNull(TargetFormat(body, target));
     }
 
+    [TestMethod]
+    public async Task OllamaImage_CompilesToOpenAiResponsesInputImageWithDefaultDetail()
+    {
+        const string body = """
+        {
+          "model":"virtual",
+          "messages":[{"role":"user","content":"What is this?","images":["AQID"]}],
+          "stream":false
+        }
+        """;
+        var decoded = _compiler.Decode(ProtocolDialect.OllamaNative, body);
+        var backend = Backend(ProviderType.OpenAI, "glm-vision");
+        backend.Protocol = BackendProtocol.OpenAiResponses;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var content = JsonNode.Parse(await request.Content!.ReadAsStringAsync())?["input"]?[0]?["content"];
+
+        Assert.AreEqual("input_text", content?[0]?["type"]?.ToString());
+        Assert.AreEqual("What is this?", content?[0]?["text"]?.ToString());
+        Assert.AreEqual("input_image", content?[1]?["type"]?.ToString());
+        Assert.AreEqual("data:image/png;base64,AQID", content?[1]?["image_url"]?.ToString());
+        Assert.AreEqual("auto", content?[1]?["detail"]?.ToString());
+    }
+
+    [TestMethod]
+    public async Task OpenAiChatImage_CompilesToOpenAiResponsesWithDetailPreservedOrDefaulted()
+    {
+        const string body = """
+        {
+          "model":"virtual",
+          "messages":[{"role":"user","content":[
+            {"type":"text","text":"Compare"},
+            {"type":"image_url","image_url":{"url":"data:image/jpeg;base64,AQID","detail":"high"}},
+            {"type":"image_url","image_url":{"url":"https://images.example.test/b.png"}}
+          ]}],
+          "stream":false
+        }
+        """;
+        var decoded = _compiler.Decode(ProtocolDialect.OpenAiChatCompletions, body);
+        var backend = Backend(ProviderType.OpenAI, "glm-vision");
+        backend.Protocol = BackendProtocol.OpenAiResponses;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var content = JsonNode.Parse(await request.Content!.ReadAsStringAsync())?["input"]?[0]?["content"];
+
+        Assert.AreEqual("input_image", content?[1]?["type"]?.ToString());
+        Assert.AreEqual("data:image/jpeg;base64,AQID", content?[1]?["image_url"]?.ToString());
+        Assert.AreEqual("high", content?[1]?["detail"]?.ToString());
+        Assert.AreEqual("input_image", content?[2]?["type"]?.ToString());
+        Assert.AreEqual("https://images.example.test/b.png", content?[2]?["image_url"]?.ToString());
+        Assert.AreEqual("auto", content?[2]?["detail"]?.ToString());
+    }
+
+    [TestMethod]
+    public async Task AnthropicImage_CompilesToOpenAiResponsesInputImageWithDefaultDetail()
+    {
+        const string body = """
+        {
+          "model":"virtual",
+          "messages":[{"role":"user","content":[
+            {"type":"text","text":"Describe"},
+            {"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":"AQID"}}
+          ]}],
+          "stream":false
+        }
+        """;
+        var decoded = _compiler.Decode(ProtocolDialect.AnthropicMessages, body);
+        var backend = Backend(ProviderType.OpenAI, "glm-vision");
+        backend.Protocol = BackendProtocol.OpenAiResponses;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var content = JsonNode.Parse(await request.Content!.ReadAsStringAsync())?["input"]?[0]?["content"];
+
+        Assert.AreEqual("input_image", content?[1]?["type"]?.ToString());
+        Assert.AreEqual("data:image/jpeg;base64,AQID", content?[1]?["image_url"]?.ToString());
+        Assert.AreEqual("auto", content?[1]?["detail"]?.ToString());
+    }
+
+    [TestMethod]
+    public async Task OpenAiResponsesImage_PassthroughDefaultsMissingDetailAndPreservesExplicitDetail()
+    {
+        const string body = """
+        {
+          "model":"virtual",
+          "input":[
+            {"type":"message","role":"user","content":[
+              {"type":"input_text","text":"Inspect"},
+              {"type":"input_image","image_url":"data:image/png;base64,AQID"},
+              {"type":"input_image","image_url":"https://images.example.test/low.png","detail":"low"}
+            ]},
+            {"type":"function_call_output","call_id":"call_1","output":[
+              {"type":"input_image","image_url":"data:image/png;base64,BAUG"}
+            ]}
+          ],
+          "stream":false
+        }
+        """;
+        var decoded = _compiler.Decode(ProtocolDialect.OpenAiResponses, body);
+        var backend = Backend(ProviderType.OpenAI, "glm-vision");
+        backend.Protocol = BackendProtocol.OpenAiResponses;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var input = JsonNode.Parse(await request.Content!.ReadAsStringAsync())?["input"];
+
+        Assert.AreEqual("auto", input?[0]?["content"]?[1]?["detail"]?.ToString());
+        Assert.AreEqual("low", input?[0]?["content"]?[2]?["detail"]?.ToString());
+        Assert.AreEqual("auto", input?[1]?["output"]?[0]?["detail"]?.ToString());
+    }
+
+    [TestMethod]
+    public async Task OpenAiResponsesImage_CompilesToOpenAiChatPreservingDetail()
+    {
+        const string body = """
+        {
+          "model":"virtual",
+          "input":[
+            {"type":"message","role":"user","content":[
+              {"type":"input_text","text":"Inspect"},
+              {"type":"input_image","image_url":"data:image/png;base64,AQID","detail":"high"}
+            ]}
+          ],
+          "stream":false
+        }
+        """;
+        var decoded = _compiler.Decode(ProtocolDialect.OpenAiResponses, body);
+        var backend = Backend(ProviderType.OpenAI, "gpt-vision");
+        backend.Protocol = BackendProtocol.OpenAiChatCompletions;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var imageUrl = JsonNode.Parse(await request.Content!.ReadAsStringAsync())?["messages"]?[0]?["content"]?[1]?["image_url"];
+
+        Assert.AreEqual("data:image/png;base64,AQID", imageUrl?["url"]?.ToString());
+        Assert.AreEqual("high", imageUrl?["detail"]?.ToString());
+    }
+
     private const string OutputSchema = """{"type":"object","properties":{"schema":{"type":"string"}},"required":["schema"],"additionalProperties":false,"schema":{"description":"Preserve this schema extension too."}}""";
 
     private static JsonObject StructuredOutputBody(ProtocolDialect source, bool schema)

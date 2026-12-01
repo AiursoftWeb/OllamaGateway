@@ -39,7 +39,8 @@ public sealed record GatewayTextContent(string Text) : GatewayContentPart;
 public sealed record GatewayImageContent(
     string Data,
     string? MediaType,
-    bool IsUrl) : GatewayContentPart;
+    bool IsUrl,
+    string? Detail = null) : GatewayContentPart;
 
 public sealed record GatewayReasoningContent(
     string Text,
