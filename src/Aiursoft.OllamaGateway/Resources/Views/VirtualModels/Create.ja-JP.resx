@@ -30,6 +30,9 @@
   <data name="Basic Settings" xml:space="preserve">
     <value>基本設定</value>
   </data>
+  <data name="Chat" xml:space="preserve">
+    <value>チャット</value>
+  </data>
   <data name="Context Length (num_ctx)" xml:space="preserve">
     <value>コンテキスト長 (num_ctx)</value>
   </data>
@@ -44,6 +47,9 @@
   </data>
   <data name="Do not override" xml:space="preserve">
     <value>上書きしない</value>
+  </data>
+  <data name="Embedding" xml:space="preserve">
+    <value>埋め込み</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>有効</value>
@@ -87,6 +93,9 @@
   <data name="Preferred Backend Protocol" xml:space="preserve">
     <value>優先バックエンドプロトコル</value>
   </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>優先順位フォールバック</value>
+  </data>
   <data name="Provider" xml:space="preserve">
     <value>プロバイダー</value>
   </data>
@@ -98,6 +107,9 @@
   </data>
   <data name="Request Timeout (s)" xml:space="preserve">
     <value>リクエストタイムアウト（秒）</value>
+  </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>ラウンドロビン</value>
   </data>
   <data name="Selection Strategy" xml:space="preserve">
     <value>選択戦略</value>
@@ -129,6 +141,9 @@
   <data name="Underlying Model" xml:space="preserve">
     <value>基盤モデル</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>生の出力を使用する</value>
   </data>
@@ -137,6 +152,9 @@
   </data>
   <data name="Virtual Model Name" xml:space="preserve">
     <value>仮想モデル名</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>加重ランダム</value>
   </data>
   <data name="When checked, the &apos;raw: true&apos; parameter is sent to the upstream Ollama API. This tells Ollama to NOT apply any chat templates to your prompt. Use this for pure text completion. If unchecked, Ollama will automatically wrap your prompt in the model&apos;s default chat template, treating it as a conversational question." xml:space="preserve">
     <value>チェックされると、&apos;raw: true&apos; パラメータがアップストリームの Ollama API に送信されます。これにより、Ollama はプロンプトにチャットテンプレートを適用しないように指示されます。純粋なテキスト補完にはこれを使用してください。チェックを外すと、Ollama はプロンプトをモデルのデフォルトのチャットテンプレートで自動的にラップし、会話形式の質問として扱います。</value>

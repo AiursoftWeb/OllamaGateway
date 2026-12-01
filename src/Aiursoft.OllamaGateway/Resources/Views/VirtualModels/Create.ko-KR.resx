@@ -30,6 +30,9 @@
   <data name="Basic Settings" xml:space="preserve">
     <value>기본 설정</value>
   </data>
+  <data name="Chat" xml:space="preserve">
+    <value>채팅</value>
+  </data>
   <data name="Context Length (num_ctx)" xml:space="preserve">
     <value>컨텍스트 길이 (num_ctx)</value>
   </data>
@@ -44,6 +47,9 @@
   </data>
   <data name="Do not override" xml:space="preserve">
     <value>오버라이드 안 함</value>
+  </data>
+  <data name="Embedding" xml:space="preserve">
+    <value>임베딩</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>활성화</value>
@@ -87,6 +93,9 @@
   <data name="Preferred Backend Protocol" xml:space="preserve">
     <value>기본 백엔드 프로토콜</value>
   </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>우선순위 폴백</value>
+  </data>
   <data name="Provider" xml:space="preserve">
     <value>공급자</value>
   </data>
@@ -98,6 +107,9 @@
   </data>
   <data name="Request Timeout (s)" xml:space="preserve">
     <value>요청 시간 초과(초)</value>
+  </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>라운드 로빈</value>
   </data>
   <data name="Selection Strategy" xml:space="preserve">
     <value>선택 전략</value>
@@ -129,6 +141,9 @@
   <data name="Underlying Model" xml:space="preserve">
     <value>기반 모델</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>원본 출력 사용</value>
   </data>
@@ -137,6 +152,9 @@
   </data>
   <data name="Virtual Model Name" xml:space="preserve">
     <value>가상 모델 이름</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>가중 랜덤</value>
   </data>
   <data name="When checked, the &apos;raw: true&apos; parameter is sent to the upstream Ollama API. This tells Ollama to NOT apply any chat templates to your prompt. Use this for pure text completion. If unchecked, Ollama will automatically wrap your prompt in the model&apos;s default chat template, treating it as a conversational question." xml:space="preserve">
     <value>선택 시 &apos;raw: true&apos; 매개변수가 상위 Ollama API 로 전송됩니다. 이는 Ollama 에게 프롬프트에 채팅 템플릿을 적용하지 않도록 지시합니다. 순수 텍스트 완성을 위해 이 옵션을 사용하세요. 선택하지 않으면 Ollama 는 프롬프트를 모델의 기본 채팅 템플릿으로 자동으로 감싸 대화형 질문으로 처리합니다.</value>

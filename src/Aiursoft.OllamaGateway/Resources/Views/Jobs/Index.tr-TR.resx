@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Eylemler</value>
   </data>
+  <data name="Backend Health Monitor" xml:space="preserve">
+    <value>Arka Uç Sağlık İzleyicisi</value>
+  </data>
   <data name="Background Jobs" xml:space="preserve">
     <value>Arka Plan Görevleri</value>
   </data>
@@ -30,14 +33,32 @@
   <data name="Cancelled" xml:space="preserve">
     <value>İptal Edildi</value>
   </data>
+  <data name="Checks the health of all AI provider backends and updates their availability status in the database." xml:space="preserve">
+    <value>Tüm yapay zeka sağlayıcı arka uçlarının sağlığını kontrol eder ve kullanılabilirlik durumlarını veritabanında günceller.</value>
+  </data>
+  <data name="ClickHouse Log Flush" xml:space="preserve">
+    <value>ClickHouse Günlük Boşaltma</value>
+  </data>
   <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
     <value>Farklı kuyruklarda test işleri oluşturur (15-30 saniye bekleme, %10 hata oranı). Farklı kuyruklardaki işler paralel olarak çalışır.</value>
+  </data>
+  <data name="Drains the in-memory request log buffer and writes batches to ClickHouse." xml:space="preserve">
+    <value>Bellek içi istek günlük tamponunu boşaltır ve partileri ClickHouse&apos;a yazar.</value>
+  </data>
+  <data name="Dummy Job" xml:space="preserve">
+    <value>Sahte İş</value>
+  </data>
+  <data name="Every {0}, first run in {1}" xml:space="preserve">
+    <value>Her {0}, ilk çalışma {1}</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>Başarısız</value>
   </data>
   <data name="Finished At" xml:space="preserve">
     <value>Bitirildi Tarihi</value>
+  </data>
+  <data name="Flushes in-memory API usage counters to the database to keep usage statistics up to date." xml:space="preserve">
+    <value>Bellek içi API kullanım sayacı veritabanına aktarılır ve kullanım istatistikleri güncel tutulur.</value>
   </data>
   <data name="JOB" xml:space="preserve">
     <value>İŞ</value>
@@ -48,6 +69,9 @@
   <data name="Last run" xml:space="preserve">
     <value>Son çalışma</value>
   </data>
+  <data name="Model Warmup" xml:space="preserve">
+    <value>Model Isınma</value>
+  </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>Arka plan iş kuyruklarını ve yürütme durumlarını izleyin ve yönetin.</value>
   </data>
@@ -55,6 +79,9 @@
     <value>Arka plan iş kuyruklarını izleyin ve yönetin. Kayıtlı herhangi bir işi manuel olarak tetikleyin veya zamanlayıcının otomatik olarak çalıştırmasına izin verin.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
+    <value>Hiç çalıştırılmadı</value>
+  </data>
+  <data name="Never run" xml:space="preserve">
     <value>Hiç çalıştırılmadı</value>
   </data>
   <data name="New Job A" xml:space="preserve">
@@ -71,6 +98,9 @@
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
     <value>Son bir saatte hiç iş çalıştırılmadı.</value>
+  </data>
+  <data name="Orphan Avatar Cleanup" xml:space="preserve">
+    <value>Sahipsiz Avatar Temizliği</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Beklemede</value>
@@ -93,6 +123,15 @@
   <data name="Registered Jobs" xml:space="preserve">
     <value>Kayıtlı Görevler</value>
   </data>
+  <data name="Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space." xml:space="preserve">
+    <value>Avatar depolama dizinini tarar ve artık hiçbir kullanıcı hesabı tarafından referanslanmayan görüntü dosyalarını silerek disk alanı boşaltır.</value>
+  </data>
+  <data name="Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM." xml:space="preserve">
+    <value>GPU/RAM&apos;dan model boşaltılmasını önlemek için yapılandırılmış tüm Ollama sağlayıcılarına keep-alive istekleri gönderir.</value>
+  </data>
+  <data name="Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly." xml:space="preserve">
+    <value>%10 rastgele hata oranıyla 5-15 saniye boyunca çalışma simüle eder. Arka plan işi çerçevesinin doğru çalıştığını doğrulamak için bunu kullanın.</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Durum</value>
   </data>
@@ -102,8 +141,23 @@
   <data name="Trigger Now" xml:space="preserve">
     <value>Şimdi Çalıştır</value>
   </data>
+  <data name="Usage Flush" xml:space="preserve">
+    <value>Kullanım Veri Dökümü</value>
+  </data>
   <data name="last hour" xml:space="preserve">
     <value>son saat</value>
+  </data>
+  <data name="{0}d" xml:space="preserve">
+    <value>{0} gün</value>
+  </data>
+  <data name="{0}h" xml:space="preserve">
+    <value>{0} sa</value>
+  </data>
+  <data name="{0}m" xml:space="preserve">
+    <value>{0} dk</value>
+  </data>
+  <data name="{0}s" xml:space="preserve">
+    <value>{0} sn</value>
   </data>
 
 </root>

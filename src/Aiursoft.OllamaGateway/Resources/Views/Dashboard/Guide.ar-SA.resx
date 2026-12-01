@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. طلب العميل</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>ثابت 10 ثوانٍ</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>نوعا مزوّدان ≠ 3 بروتوكولات سلكية</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>بعد ترويسات الاستجابة:</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>API المجهول: {0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>أي عميل متوافق مع OpenAI أو أصلية من Ollama يرسل طلبًا.</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>دليل الهندسة المعمارية</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>المحاولة {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>المصادقة + تحديد المعدل</value>
@@ -168,6 +177,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>مستوى البيانات</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>مستوى البيانات: {0} ث</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>المفكك</value>
   </data>
@@ -189,6 +201,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>عقد اللهجة</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>معطَّل</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>تجاهل الكتابة عند الامتلاء؛ لا تعطل عملية الإضافة إلى الطابور الطلب أبدًا</value>
   </data>
@@ -209,6 +224,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>التضمينات</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>مُفعّل</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>يتم تسجيل كل طلب بشكل غير متزامن دون حظر المسار الحرج:</value>
@@ -318,6 +336,9 @@
   <data name="Limit" xml:space="preserve">
     <value>الحد الأقصى</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>الحد {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>إعداد مباشر</value>
   </data>
@@ -378,6 +399,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>عدد السياقات</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>معطَّل</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>ON</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>قابلية المراقبة</value>
   </data>
@@ -422,6 +449,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>الأولوية</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>الاسترداد حسب الأولوية</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>مزود الخدمة</value>
@@ -510,6 +540,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>أعد HTTP 429 فورًا.</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>الدور الدائري</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>وقت التشغيل</value>
   </data>
@@ -585,11 +618,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>عدادات الاستخدام</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>تبقى الحقول المُمثَّلة غير المعروفة كما هي. يقوم البوابة بتعديل الحقول التي تملكها، مثل هوية النموذج المادي ومعاملات VM المُهيأة؛ وتستخدم طلبات Responses المُترجمة store:false.</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>غير محدود</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>ميزانية ترويسات المنبع ≤ {0} ث.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>حقول المستخدم، والنموذج، والموفِّر، والرمز، وزمن الاستجابة، والحالة، والمحادثة</value>
@@ -620,6 +659,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>جلسة الويب</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>عشوائي موزون</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>ما يُحتسب</value>
@@ -716,6 +758,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>انتظار</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} ث</value>
   </data>
 
 </root>

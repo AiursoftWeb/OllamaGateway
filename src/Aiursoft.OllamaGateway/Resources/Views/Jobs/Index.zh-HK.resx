@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>操作</value>
   </data>
+  <data name="Backend Health Monitor" xml:space="preserve">
+    <value>後端健康監控</value>
+  </data>
   <data name="Background Jobs" xml:space="preserve">
     <value>背景工作</value>
   </data>
@@ -30,14 +33,32 @@
   <data name="Cancelled" xml:space="preserve">
     <value>已取消</value>
   </data>
+  <data name="Checks the health of all AI provider backends and updates their availability status in the database." xml:space="preserve">
+    <value>檢查所有 AI 供應商後端的健康狀況，並更新資料庫中嘅可用性狀態。</value>
+  </data>
+  <data name="ClickHouse Log Flush" xml:space="preserve">
+    <value>ClickHouse 日誌刷寫</value>
+  </data>
   <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
     <value>建立測試工作於不同佇列中（睡眠 15-30 秒，10% 失敗率）。不同佇列中的工作會並行運行。</value>
+  </data>
+  <data name="Drains the in-memory request log buffer and writes batches to ClickHouse." xml:space="preserve">
+    <value>清空記憶體中的請求日誌緩衝區，並批次寫入 ClickHouse。</value>
+  </data>
+  <data name="Dummy Job" xml:space="preserve">
+    <value>虛擬工作</value>
+  </data>
+  <data name="Every {0}, first run in {1}" xml:space="preserve">
+    <value>每 {0}，首次執行於 {1} 後</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>失敗</value>
   </data>
   <data name="Finished At" xml:space="preserve">
     <value>完成於</value>
+  </data>
+  <data name="Flushes in-memory API usage counters to the database to keep usage statistics up to date." xml:space="preserve">
+    <value>將記憶體中的 API 使用量計數器寫入資料庫，以確保使用統計資料保持最新。</value>
   </data>
   <data name="JOB" xml:space="preserve">
     <value>工作</value>
@@ -48,6 +69,9 @@
   <data name="Last run" xml:space="preserve">
     <value>上次執行</value>
   </data>
+  <data name="Model Warmup" xml:space="preserve">
+    <value>模型預熱</value>
+  </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>監控及管理背景工作佇列及其執行狀態。</value>
   </data>
@@ -55,6 +79,9 @@
     <value>監控及管理背景工作隊列。可手動觸發任何已註冊的工作，或讓排程器自動執行。</value>
   </data>
   <data name="Never executed" xml:space="preserve">
+    <value>從未執行</value>
+  </data>
+  <data name="Never run" xml:space="preserve">
     <value>從未執行</value>
   </data>
   <data name="New Job A" xml:space="preserve">
@@ -71,6 +98,9 @@
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
     <value>過去一小時內無任何工作執行。</value>
+  </data>
+  <data name="Orphan Avatar Cleanup" xml:space="preserve">
+    <value>孤兒頭像清理</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>等候中</value>
@@ -93,6 +123,15 @@
   <data name="Registered Jobs" xml:space="preserve">
     <value>已註冊工作</value>
   </data>
+  <data name="Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space." xml:space="preserve">
+    <value>掃描頭像儲存目錄，並刪除不再被任何用戶帳戶引用的圖片檔案，以釋放磁碟空間。</value>
+  </data>
+  <data name="Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM." xml:space="preserve">
+    <value>向所有已設定嘅 Ollama 供應商發送 keep-alive 請求，以防止模型由 GPU/RAM 卸載。</value>
+  </data>
+  <data name="Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly." xml:space="preserve">
+    <value>模擬工作 5–15 秒，並帶有 10% 的隨機失敗率。使用此功能以驗證背景工作框架是否正常運作。</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>狀態</value>
   </data>
@@ -102,8 +141,23 @@
   <data name="Trigger Now" xml:space="preserve">
     <value>立即執行</value>
   </data>
+  <data name="Usage Flush" xml:space="preserve">
+    <value>使用量刷新</value>
+  </data>
   <data name="last hour" xml:space="preserve">
     <value>過去一小時</value>
+  </data>
+  <data name="{0}d" xml:space="preserve">
+    <value>{0}日</value>
+  </data>
+  <data name="{0}h" xml:space="preserve">
+    <value>{0} 小時</value>
+  </data>
+  <data name="{0}m" xml:space="preserve">
+    <value>{0} 分鐘</value>
+  </data>
+  <data name="{0}s" xml:space="preserve">
+    <value>{0} 秒</value>
   </data>
 
 </root>

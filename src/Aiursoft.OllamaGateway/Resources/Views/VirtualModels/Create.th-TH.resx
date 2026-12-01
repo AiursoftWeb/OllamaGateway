@@ -27,6 +27,9 @@
   <data name="Basic Settings" xml:space="preserve">
     <value>การตั้งค่าพื้นฐาน</value>
   </data>
+  <data name="Chat" xml:space="preserve">
+    <value>แชท</value>
+  </data>
   <data name="Context Length (num_ctx)" xml:space="preserve">
     <value>ความยาวบริบท (num_ctx)</value>
   </data>
@@ -41,6 +44,9 @@
   </data>
   <data name="Do not override" xml:space="preserve">
     <value>ไม่ต้องแทนที่</value>
+  </data>
+  <data name="Embedding" xml:space="preserve">
+    <value>เวกเตอร์ฝัง</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>เปิดใช้งาน</value>
@@ -84,6 +90,9 @@
   <data name="Preferred Backend Protocol" xml:space="preserve">
     <value>โปรโตคอลแบ็กเอนด์ที่ต้องการใช้</value>
   </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>ลำดับความสำคัญสำรอง</value>
+  </data>
   <data name="Provider" xml:space="preserve">
     <value>ผู้ให้บริการ</value>
   </data>
@@ -95,6 +104,9 @@
   </data>
   <data name="Request Timeout (s)" xml:space="preserve">
     <value>เวลาหมดอายุคำขอ (วินาที)</value>
+  </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Round Robin</value>
   </data>
   <data name="Selection Strategy" xml:space="preserve">
     <value>กลยุทธ์การเลือก</value>
@@ -123,6 +135,9 @@
   <data name="Underlying Model" xml:space="preserve">
     <value>แบบจำลองพื้นฐาน</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>ไม่ทราบ</value>
+  </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>ใช้ผลลัพธ์แบบ Raw</value>
   </data>
@@ -131,6 +146,9 @@
   </data>
   <data name="Virtual Model Name" xml:space="preserve">
     <value>ชื่อโมเดลเสมือน</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>สุ่มแบบถ่วงน้ำหนัก</value>
   </data>
   <data name="When checked, the &apos;raw: true&apos; parameter is sent to the upstream Ollama API. This tells Ollama to NOT apply any chat templates to your prompt. Use this for pure text completion. If unchecked, Ollama will automatically wrap your prompt in the model&apos;s default chat template, treating it as a conversational question." xml:space="preserve">
     <value>เมื่อเลือกแล้ว พารามิเตอร์ &apos;raw: true&apos; จะถูกส่งไปยัง API Ollama ด้านบน สิ่งนี้บอกให้ Ollama ไม่ใช้รูปแบบการสนทนา (chat templates) ใดๆ กับคำสั่งของคุณ ใช้สำหรับการทำงานแบบเติมข้อความล้วน หากไม่เลือก Ollama จะทำการห่อหุ้มคำสั่งของคุณด้วยรูปแบบการสนทนาเริ่มต้นของโมเดลโดยอัตโนมัติ โดยถือว่าคำสั่งนั้นเป็นคำถามในการสนทนา</value>

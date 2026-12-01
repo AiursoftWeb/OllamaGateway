@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Actions</value>
   </data>
+  <data name="Backend Health Monitor" xml:space="preserve">
+    <value>Moniteur d&apos;état du backend</value>
+  </data>
   <data name="Background Jobs" xml:space="preserve">
     <value>Travaux en arrière-plan</value>
   </data>
@@ -30,14 +33,32 @@
   <data name="Cancelled" xml:space="preserve">
     <value>Annulé</value>
   </data>
+  <data name="Checks the health of all AI provider backends and updates their availability status in the database." xml:space="preserve">
+    <value>Vérifie l&apos;état de santé de tous les backends de fournisseurs d&apos;IA et met à jour leur statut de disponibilité dans la base de données.</value>
+  </data>
+  <data name="ClickHouse Log Flush" xml:space="preserve">
+    <value>Vidage des journaux ClickHouse</value>
+  </data>
   <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
     <value>Crée des tâches de test dans différentes files d&apos;attente (pause de 15 à 30 secondes, taux d&apos;échec de 10 %). Les tâches dans différentes files d&apos;attente s&apos;exécutent en parallèle.</value>
+  </data>
+  <data name="Drains the in-memory request log buffer and writes batches to ClickHouse." xml:space="preserve">
+    <value>Vide le tampon de journal des requêtes en mémoire et écrit des lots dans ClickHouse.</value>
+  </data>
+  <data name="Dummy Job" xml:space="preserve">
+    <value>Tâche fictive</value>
+  </data>
+  <data name="Every {0}, first run in {1}" xml:space="preserve">
+    <value>Toutes les {0}, première exécution dans {1}</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>Échoué</value>
   </data>
   <data name="Finished At" xml:space="preserve">
     <value>Terminé à</value>
+  </data>
+  <data name="Flushes in-memory API usage counters to the database to keep usage statistics up to date." xml:space="preserve">
+    <value>Transfère les compteurs d&apos;utilisation de l&apos;API en mémoire vers la base de données pour maintenir les statistiques d&apos;utilisation à jour.</value>
   </data>
   <data name="JOB" xml:space="preserve">
     <value>TÂCHE</value>
@@ -48,6 +69,9 @@
   <data name="Last run" xml:space="preserve">
     <value>Dernière exécution</value>
   </data>
+  <data name="Model Warmup" xml:space="preserve">
+    <value>Préchauffage du modèle</value>
+  </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>Surveiller et gérer les files d&apos;attente de tâches en arrière-plan et leur état d&apos;exécution.</value>
   </data>
@@ -55,6 +79,9 @@
     <value>Surveillez et gérez les files d&apos;attente des tâches en arrière-plan. Déclenchez manuellement toute tâche enregistrée ou laissez l&apos;ordonnanceur l&apos;exécuter automatiquement.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
+    <value>Jamais exécuté</value>
+  </data>
+  <data name="Never run" xml:space="preserve">
     <value>Jamais exécuté</value>
   </data>
   <data name="New Job A" xml:space="preserve">
@@ -71,6 +98,9 @@
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
     <value>Aucun travail n&apos;a été exécuté au cours de la dernière heure.</value>
+  </data>
+  <data name="Orphan Avatar Cleanup" xml:space="preserve">
+    <value>Nettoyage des avatars orphelins</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>En attente</value>
@@ -93,6 +123,15 @@
   <data name="Registered Jobs" xml:space="preserve">
     <value>Tâches enregistrées</value>
   </data>
+  <data name="Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space." xml:space="preserve">
+    <value>Analyse le répertoire de stockage des avatars et supprime les fichiers image qui ne sont plus référencés par aucun compte utilisateur, libérant ainsi de l&apos;espace disque.</value>
+  </data>
+  <data name="Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM." xml:space="preserve">
+    <value>Envoie des requêtes de maintien de connexion à tous les fournisseurs Ollama configurés afin d&apos;empêcher le déchargement des modèles depuis la GPU/RAM.</value>
+  </data>
+  <data name="Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly." xml:space="preserve">
+    <value>Simule un travail pendant 5 à 15 secondes avec un taux d&apos;échec aléatoire de 10 %. Utilisez cette option pour vérifier que le framework de tâches en arrière-plan fonctionne correctement.</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Statut</value>
   </data>
@@ -102,8 +141,23 @@
   <data name="Trigger Now" xml:space="preserve">
     <value>Déclencher maintenant</value>
   </data>
+  <data name="Usage Flush" xml:space="preserve">
+    <value>Purge de l&apos;utilisation</value>
+  </data>
   <data name="last hour" xml:space="preserve">
     <value>dernière heure</value>
+  </data>
+  <data name="{0}d" xml:space="preserve">
+    <value>{0} j</value>
+  </data>
+  <data name="{0}h" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="{0}m" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="{0}s" xml:space="preserve">
+    <value>{0} s</value>
   </data>
 
 </root>

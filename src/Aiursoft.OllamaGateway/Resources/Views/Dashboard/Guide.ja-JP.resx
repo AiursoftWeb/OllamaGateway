@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. クライアントリクエスト</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>10秒 固定</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>2つのプロバイダータイプ ≠ 3つのワイヤープロトコル</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>レスポンスヘッダー受信後：</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>匿名API: {0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>OpenAI互換またはOllamaネイティブのクライアントは、リクエストを送信します。</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>アーキテクチャガイド</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>試行 {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>認証とレート制限</value>
@@ -171,6 +180,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>データプレーン</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>データプレーン: {0} 秒</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>デコーダ</value>
   </data>
@@ -192,6 +204,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>方言契約</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>満杯時は DropWrite; キューへの追加はリクエストをブロックしません</value>
   </data>
@@ -212,6 +227,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>埋め込み</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>有効</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>ホットパスをブロックすることなく、すべてのリクエストが非同期でログに記録されます：</value>
@@ -321,6 +339,9 @@
   <data name="Limit" xml:space="preserve">
     <value>制限</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>上限 {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>ライブ構成</value>
   </data>
@@ -381,6 +402,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>コンテキスト数</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>OFF</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>ON</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>可観測性</value>
   </data>
@@ -425,6 +452,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>優先度</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>優先度フォールバック</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>プロバイダー</value>
@@ -513,6 +543,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>HTTP 429を即座に返します。</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>ラウンドロビン</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>ランタイム</value>
   </data>
@@ -588,11 +621,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>使用カウンター</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>不明な表現可能なフィールドは保持されます。ゲートウェイは、物理モデルIDや設定済みVMパラメータなど、所有するフィールドを変更します。翻訳されたResponsesリクエストではstore:falseが使用されます。</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>無制限</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>アップストリームヘッダーの予算 ≤ {0} 秒。</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>ユーザー、モデル、プロバイダー、トークン、レイテンシ、ステータス、および会話フィールド</value>
@@ -623,6 +662,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>Webセッション</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>重み付きランダム</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>カウントされる対象</value>
@@ -719,6 +761,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>待機</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} 秒</value>
   </data>
 
 </root>

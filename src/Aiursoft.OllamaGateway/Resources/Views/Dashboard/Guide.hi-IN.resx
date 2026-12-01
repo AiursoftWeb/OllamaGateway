@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. क्लाइंट अनुरोध</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>10 सेकंड स्थिर</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>2 प्रदाता प्रकार ≠ 3 वायर प्रोटोकॉल</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>रिस्पॉन्स हेडर्स के बाद:</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>अनोनमास API: {0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>किसी भी OpenAI-संगत या Ollama-नेटिव क्लाइंट द्वारा अनुरोध भेजा जाता है।</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>आर्किटेक्चर गाइड</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>प्रयास {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>प्रमाणीकरण + दर सीमा</value>
@@ -168,6 +177,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>डेटा प्लेन</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>डेटा प्लेन: {0} से</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>डिकोडर</value>
   </data>
@@ -189,6 +201,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>भाषा अनुबंध</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>निष्क्रिय</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>पूर्ण होने पर DropWrite; एनक्यू न कभी अनुरोध को ब्लॉक नहीं करता</value>
   </data>
@@ -209,6 +224,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>एम्बेडिंग्स</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>सक्रिय</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>हर अनुरोध को असंक्रमित रूप से लॉग किया जाता है, जिससे मुख्य पथ अवरुद्ध नहीं होता:</value>
@@ -318,6 +336,9 @@
   <data name="Limit" xml:space="preserve">
     <value>सीमा</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>सीमा {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>लाइव कॉन्फ़िगरेशन</value>
   </data>
@@ -378,6 +399,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>संदर्भ संख्या</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>ON</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>निरीक्षणीयता</value>
   </data>
@@ -422,6 +449,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>प्राथमिकता</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>प्राथमिकता फ़ॉलबैक</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>प्रदाता</value>
@@ -510,6 +540,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>तुरंत HTTP 429 लौटाएँ।</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>राउंड रॉबिन</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>रनटाइम</value>
   </data>
@@ -585,11 +618,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>उपयोग गणना</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>अज्ञात</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>अज्ञात प्रतिनिधित्व योग्य फ़ील्ड बचे रहते हैं। गेटवे स्वामित्व वाले फ़ील्ड, जैसे कि भौतिक मॉडल पहचान और कॉन्फ़िगर किए गए VM पैरामीटर, को बदलता है; अनुवादित Responses अनुरोध store:false का उपयोग करते हैं।</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>असीमित</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>अपस्ट्रीम हेडर बजट ≤ {0} से.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>उपयोगकर्ता, मॉडल, प्रदाता, टोकन, विलंब, स्थिति और संवाद फ़ील्ड</value>
@@ -620,6 +659,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>वेब सत्र</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>भारित यादृच्छिक</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>क्या गिना जाता है</value>
@@ -716,6 +758,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>प्रतीक्षा</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} से</value>
   </data>
 
 </root>

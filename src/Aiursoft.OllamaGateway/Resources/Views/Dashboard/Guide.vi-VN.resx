@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. Yêu cầu từ máy khách</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>10 s cố định</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>2 loại nhà cung cấp ≠ 3 giao thức mạng</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>Sau tiêu đề phản hồi:</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>API ẩn danh: {0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>Bất kỳ client nào tương thích với OpenAI hoặc nguyên gốc Ollama đều gửi yêu cầu.</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>Hướng dẫn Kiến trúc</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>Lần thử {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>Xác thực + Giới hạn tốc độ</value>
@@ -168,6 +177,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>Mặt phẳng dữ liệu</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>Mặt phẳng dữ liệu: {0} s</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>Bộ giải mã</value>
   </data>
@@ -189,6 +201,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>Hợp đồng phương ngữ</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Đã tắt</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>Ghi bỏ khi đầy; thao tác xếp hàng đợi không bao giờ chặn yêu cầu</value>
   </data>
@@ -209,6 +224,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>Nhúng</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Đã bật</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>Mọi yêu cầu đều được ghi nhật ký bất đồng bộ mà không chặn đường dẫn nóng:</value>
@@ -318,6 +336,9 @@
   <data name="Limit" xml:space="preserve">
     <value>Giới hạn</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>Giới hạn {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>Cấu hình trực tiếp</value>
   </data>
@@ -378,6 +399,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>Số ngữ cảnh</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>TẮT</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>BẬT</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>Khả năng quan sát</value>
   </data>
@@ -422,6 +449,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>Ưu tiên</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>Dự phòng theo mức ưu tiên</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>Nhà cung cấp</value>
@@ -510,6 +540,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>Trả về HTTP 429 ngay lập tức.</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Round Robin</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>Thời gian chạy</value>
   </data>
@@ -585,11 +618,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>BỘ ĐẾM SỬ DỤNG</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Không xác định</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>Các trường đại diện chưa xác định được giữ lại. Cổng mạng thay đổi các trường thuộc sở hữu như danh tính mô hình vật lý và thông số VM đã cấu hình; các yêu cầu Responses được dịch sử dụng store:false.</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>Không giới hạn</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>Ngân sách tiêu đề phía thượng nguồn ≤ {0} s.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>Các trường người dùng, mô hình, nhà cung cấp, token, độ trễ, trạng thái và cuộc hội thoại</value>
@@ -620,6 +659,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>Phiên web</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>Ngẫu nhiên có trọng số</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>Những gì ĐƯỢC tính</value>
@@ -716,6 +758,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>đang chờ</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} s</value>
   </data>
 
 </root>

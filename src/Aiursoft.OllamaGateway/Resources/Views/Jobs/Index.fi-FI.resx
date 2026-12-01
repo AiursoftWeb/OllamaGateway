@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Toiminnot</value>
   </data>
+  <data name="Backend Health Monitor" xml:space="preserve">
+    <value>Takesijan terveystarkkailija</value>
+  </data>
   <data name="Background Jobs" xml:space="preserve">
     <value>Taustatehtävät</value>
   </data>
@@ -30,14 +33,32 @@
   <data name="Cancelled" xml:space="preserve">
     <value>Peruutettu</value>
   </data>
+  <data name="Checks the health of all AI provider backends and updates their availability status in the database." xml:space="preserve">
+    <value>Tarkistaa kaikkien tekoälyn tarjoajien taustajärjestelmien kunnon ja päivittää niiden saatavuustilan tietokantaan.</value>
+  </data>
+  <data name="ClickHouse Log Flush" xml:space="preserve">
+    <value>ClickHouse-lokipurkkaus</value>
+  </data>
   <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
     <value>Luo testauksia työtehtäviä eri jonoihin (15–30 sekuntia odotusaika, 10 % epäonnistumisprosentti). Työtehtävät eri jonoissa suoritetaan rinnakkain.</value>
+  </data>
+  <data name="Drains the in-memory request log buffer and writes batches to ClickHouse." xml:space="preserve">
+    <value>Tyhjentää muistissa olevan pyyntiloki-bufferin ja kirjoittaa erät ClickHouseen.</value>
+  </data>
+  <data name="Dummy Job" xml:space="preserve">
+    <value>Koe-työ</value>
+  </data>
+  <data name="Every {0}, first run in {1}" xml:space="preserve">
+    <value>Jokainen {0}, ensimmäinen ajoitus {1}</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>Epäonnistui</value>
   </data>
   <data name="Finished At" xml:space="preserve">
     <value>Valmis klo</value>
+  </data>
+  <data name="Flushes in-memory API usage counters to the database to keep usage statistics up to date." xml:space="preserve">
+    <value>Siirtää muistissa olevat API-käyttömittarit tietokantaan, jotta käyttötilastot pysyvät ajan tasalla.</value>
   </data>
   <data name="JOB" xml:space="preserve">
     <value>TEHTÄVÄ</value>
@@ -48,6 +69,9 @@
   <data name="Last run" xml:space="preserve">
     <value>Viimeisin ajo</value>
   </data>
+  <data name="Model Warmup" xml:space="preserve">
+    <value>Mallin lämmittely</value>
+  </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>Seuraa ja hallinnoi taustajonoja ja niiden suoritusstatusia.</value>
   </data>
@@ -56,6 +80,9 @@
   </data>
   <data name="Never executed" xml:space="preserve">
     <value>Ei suoritettu</value>
+  </data>
+  <data name="Never run" xml:space="preserve">
+    <value>Ei koskaan suoritettu</value>
   </data>
   <data name="New Job A" xml:space="preserve">
     <value>Uusi tehtävä A</value>
@@ -71,6 +98,9 @@
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
     <value>Ei tehtäviä suoritettu viime tunnin aikana.</value>
+  </data>
+  <data name="Orphan Avatar Cleanup" xml:space="preserve">
+    <value>Orphaanien avatarien siivous</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Odottaa</value>
@@ -93,6 +123,15 @@
   <data name="Registered Jobs" xml:space="preserve">
     <value>Rekisteröidyt tehtävät</value>
   </data>
+  <data name="Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space." xml:space="preserve">
+    <value>Skannaa avataritallennushakemiston ja poistaa kuvatiedostot, joita ei enää viitata minkään käyttäjätilin kautta, vapauttaen levytilaa.</value>
+  </data>
+  <data name="Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM." xml:space="preserve">
+    <value>Lähetetään keep-alive-pyyntöjä kaikille määritettyihin Ollama- tarjoajiin, jotta malleja ei purkautuisi GPU:sta/RAM:ista.</value>
+  </data>
+  <data name="Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly." xml:space="preserve">
+    <value>Simuloi työtä 5–15 sekunnin ajan 10 %:n satunnaisvirheasteella. Käytä tätä varmistamaan, että taustatyökehyke toimii oikein.</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Tila</value>
   </data>
@@ -102,8 +141,23 @@
   <data name="Trigger Now" xml:space="preserve">
     <value>Käynnistä nyt</value>
   </data>
+  <data name="Usage Flush" xml:space="preserve">
+    <value>Käytön tyhjennys</value>
+  </data>
   <data name="last hour" xml:space="preserve">
     <value>viimeisen tunnin</value>
+  </data>
+  <data name="{0}d" xml:space="preserve">
+    <value>{0} vrk</value>
+  </data>
+  <data name="{0}h" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="{0}m" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="{0}s" xml:space="preserve">
+    <value>{0} s</value>
   </data>
 
 </root>

@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Ενέργειες</value>
   </data>
+  <data name="Backend Health Monitor" xml:space="preserve">
+    <value>Παρακολούθηση Υγείας Backend</value>
+  </data>
   <data name="Background Jobs" xml:space="preserve">
     <value>Εργασίες Με Hintergrund</value>
   </data>
@@ -30,14 +33,32 @@
   <data name="Cancelled" xml:space="preserve">
     <value>Ακυρώθηκε</value>
   </data>
+  <data name="Checks the health of all AI provider backends and updates their availability status in the database." xml:space="preserve">
+    <value>Ελέγχει την υγεία όλων των backend των προμηθευτών AI και ενημερώνει την κατάσταση διαθεσιμότητάς τους στη βάση δεδομένων.</value>
+  </data>
+  <data name="ClickHouse Log Flush" xml:space="preserve">
+    <value>ClickHouse Log Flush</value>
+  </data>
   <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
     <value>Δημιουργεί δοκιμαστικές εργασίες σε διαφορετικές ουρές (15-30s ύπνος, 10% ρυθμός αποτυχίας). Οι εργασίες σε διαφορετικές ουρές εκτελούνται παράλληλα.</value>
+  </data>
+  <data name="Drains the in-memory request log buffer and writes batches to ClickHouse." xml:space="preserve">
+    <value>Αδειάζει τον ενθυμητήρα ημερολογίου αιτημάτων στη μνήμη και γράφει παρτίδες στο ClickHouse.</value>
+  </data>
+  <data name="Dummy Job" xml:space="preserve">
+    <value>Δοκιμαστική Εργασία</value>
+  </data>
+  <data name="Every {0}, first run in {1}" xml:space="preserve">
+    <value>Κάθε {0}, πρώτη εκτέλεση σε {1}</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>Απέτυχε</value>
   </data>
   <data name="Finished At" xml:space="preserve">
     <value>Ολοκληρώθηκε στις</value>
+  </data>
+  <data name="Flushes in-memory API usage counters to the database to keep usage statistics up to date." xml:space="preserve">
+    <value>Εκκένωση των μετρητών χρήσης API στη μνήμη στη βάση δεδομένων για να παραμείνουν οι στατιστικές χρήσης ενημερωμένες.</value>
   </data>
   <data name="JOB" xml:space="preserve">
     <value>ΕΡΓΑΣΙΑ</value>
@@ -48,6 +69,9 @@
   <data name="Last run" xml:space="preserve">
     <value>Τελευταία εκτέλεση</value>
   </data>
+  <data name="Model Warmup" xml:space="preserve">
+    <value>Προθέρμανση Μοντέλου</value>
+  </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>Παρακολουθήστε και διαχειριστείτε ουρές εργασιών στο παρασκήνιο και την κατάσταση εκτέλεσής τους.</value>
   </data>
@@ -56,6 +80,9 @@
   </data>
   <data name="Never executed" xml:space="preserve">
     <value>Δεν έχει εκτελεστεί</value>
+  </data>
+  <data name="Never run" xml:space="preserve">
+    <value>Δεν έχει εκτελεστεί ποτέ</value>
   </data>
   <data name="New Job A" xml:space="preserve">
     <value>Νέο Έργο Α</value>
@@ -71,6 +98,9 @@
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
     <value>Δεν έχουν εκτελεστεί εργασίες την τελευταία ώρα.</value>
+  </data>
+  <data name="Orphan Avatar Cleanup" xml:space="preserve">
+    <value>Καθαρισμός Ορφανών Εικονιδίων</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Αναμονή</value>
@@ -93,6 +123,15 @@
   <data name="Registered Jobs" xml:space="preserve">
     <value>Εγγεγραμμένες Διεργασίες</value>
   </data>
+  <data name="Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space." xml:space="preserve">
+    <value>Σαρώστε τον κατάλογο αποθήκευσης των αβατάρ και διαγράψτε τα αρχεία εικόνων που δεν αναφέρονται πλέον από κανέναν λογαριασμό χρήστη, απελευθερώνοντας χώρο δίσκου.</value>
+  </data>
+  <data name="Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM." xml:space="preserve">
+    <value>Αποστέλλει αιτήματα keep-alive σε όλους τους ρυθμισμένους προμηθευτές Ollama για να αποτρέψει την αποφόρτωση μοντέλων από τη GPU/RAM.</value>
+  </data>
+  <data name="Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly." xml:space="preserve">
+    <value>Προσομοιώνει εργασία για 5–15 δευτερόλεπτα με τυχαίο ποσοστό αποτυχίας 10%. Χρησιμοποιήστε το για να επαληθεύσετε ότι το πλαίσιο εργασιών σε δεύτερο πλάνο λειτουργεί σωστά.</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Κατάσταση</value>
   </data>
@@ -102,8 +141,23 @@
   <data name="Trigger Now" xml:space="preserve">
     <value>Εκτέλεση Τώρα</value>
   </data>
+  <data name="Usage Flush" xml:space="preserve">
+    <value>Εκκαθάριση χρήσης</value>
+  </data>
   <data name="last hour" xml:space="preserve">
     <value>τελευταία ώρα</value>
+  </data>
+  <data name="{0}d" xml:space="preserve">
+    <value>{0}η</value>
+  </data>
+  <data name="{0}h" xml:space="preserve">
+    <value>{0}ώ</value>
+  </data>
+  <data name="{0}m" xml:space="preserve">
+    <value>{0} λεπτά</value>
+  </data>
+  <data name="{0}s" xml:space="preserve">
+    <value>{0} δευτ.</value>
   </data>
 
 </root>

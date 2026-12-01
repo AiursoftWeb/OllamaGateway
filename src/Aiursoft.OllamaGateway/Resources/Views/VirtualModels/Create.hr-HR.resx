@@ -27,11 +27,17 @@
   <data name="Basic Settings" xml:space="preserve">
     <value>Osnovne postavke</value>
   </data>
+  <data name="Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
   <data name="Create Virtual Model" xml:space="preserve">
     <value>Stvori virtualni model</value>
   </data>
   <data name="Do not override" xml:space="preserve">
     <value>Ne prepiši</value>
+  </data>
+  <data name="Embedding" xml:space="preserve">
+    <value>Ugrađivanje</value>
   </data>
   <data name="Force off" xml:space="preserve">
     <value>Prisilno isključeno</value>
@@ -63,6 +69,9 @@
   <data name="Preferred Backend Protocol" xml:space="preserve">
     <value>Poželjeni protokol pozadinskog sustava</value>
   </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>Prioritetski povrat</value>
+  </data>
   <data name="Provider" xml:space="preserve">
     <value>Pružatelj</value>
   </data>
@@ -74,6 +83,9 @@
   </data>
   <data name="Request Timeout (s)" xml:space="preserve">
     <value>Vrijeme isteka zahtjeva (s)</value>
+  </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Round Robin</value>
   </data>
   <data name="Selection Strategy" xml:space="preserve">
     <value>Strategija odabira</value>
@@ -96,11 +108,17 @@
   <data name="Underlying Model" xml:space="preserve">
     <value>Podložni model</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Nepoznato</value>
+  </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Koristi sirovi izlaz</value>
   </data>
   <data name="Virtual Model Name" xml:space="preserve">
     <value>Naziv virtualnog modela</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>Težinska nasumičnost</value>
   </data>
   <data name="When checked, the &apos;raw: true&apos; parameter is sent to the upstream Ollama API. This tells Ollama to NOT apply any chat templates to your prompt. Use this for pure text completion. If unchecked, Ollama will automatically wrap your prompt in the model&apos;s default chat template, treating it as a conversational question." xml:space="preserve">
     <value>Kada je označeno, parametar &apos;raw: true&apos; se šalje u gornji Ollama API. To govori Ollama da NE primjenjuje nijedne predloške za chat na vaš upit. Koristite ovo za čisto dovršavanje teksta. Ako nije označeno, Ollama će automatski umotati vaš upit u zadani predložak za chat modela, tretirajući ga kao razgovorno pitanje.</value>

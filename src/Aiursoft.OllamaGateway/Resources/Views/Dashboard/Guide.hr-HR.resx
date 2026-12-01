@@ -21,6 +21,9 @@
       <data name="/api/ps: 3 s · /api/version: 5 s · /v1/models: 10 s. UI-only; no health state is persisted." xml:space="preserve">
     <value>/api/ps: 3 s · /api/version: 5 s · /v1/models: 10 s. Samo za sučelje; stanje zdravlja se ne sprema.</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>10 s fiksno</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>2 vrste pružatelja ≠ 3 žična protokola</value>
   </data>
@@ -36,8 +39,14 @@
   <data name="After response headers:" xml:space="preserve">
     <value>Nakon zaglavlja odgovora:</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>Anonimni API: {0}</value>
+  </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>Arhitektonski vodič</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>Pokušaj {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>Autentikacija + Ograničenje brzine</value>
@@ -117,6 +126,9 @@
   <data name="Dashboard totals are DB-backed, with nominal ≤ 3 minute lag" xml:space="preserve">
     <value>Ukupni podaci na nadzornoj ploči potkrepljeni su bazom podataka, s nominalnim kašnjenjem od ≤ 3 minute</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>Podatak: {0} s</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>Decoder</value>
   </data>
@@ -135,6 +147,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>Ugovor dijalekta</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Onemogućeno</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>DropWrite kada je puno; enqueue nikada ne blokira zahtjev</value>
   </data>
@@ -152,6 +167,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>Ugrađivanja</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Uključeno</value>
   </data>
   <data name="FIXED ARCHITECTURE CONTRACT" xml:space="preserve">
     <value>FIKSIRANI ARHITEKTONSKI UGOVOR</value>
@@ -195,6 +213,9 @@
   <data name="Inbound dialects" xml:space="preserve">
     <value>Ulazni dijalekti</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>Ograničenje {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>Živa konfiguracija</value>
   </data>
@@ -227,6 +248,12 @@
   </data>
   <data name="NumCtx" xml:space="preserve">
     <value>NumCtx</value>
+  </data>
+  <data name="OFF" xml:space="preserve">
+    <value>ISKLJUČENO</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>UKLJUČENO</value>
   </data>
   <data name="Observability" xml:space="preserve">
     <value>Opaživost</value>
@@ -263,6 +290,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>Prioritet</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>Prioritetni fallback</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>Pružatelj</value>
@@ -320,6 +350,9 @@
   </data>
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>Odmah vrati HTTP 429.</value>
+  </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Round Robin</value>
   </data>
   <data name="Runtime" xml:space="preserve">
     <value>Vrijeme izvršavanja</value>
@@ -381,8 +414,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>BROJAČI KORIŠTENJA</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Nepoznato</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>Nepoznati predstavljivi polja se zadržavaju. Gateway mijenja polja u svom vlasništvu, poput identiteta fizičkog modela i konfiguriranih VM parametara; prevedeni Responses zahtjevi koriste store:false.</value>
+  </data>
+  <data name="Unlimited" xml:space="preserve">
+    <value>Neograničeno</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>Proračun zaglavlja uzvodne veze ≤ {0} s.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>Polja za korisnika, model, davatelja, žeton, latenciju, status i razgovor</value>
@@ -401,6 +443,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>Web sesija</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>Nasumično s težinama</value>
   </data>
   <data name="Wire Writer" xml:space="preserve">
     <value>Wire Writer</value>
@@ -428,6 +473,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>čeka</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} s</value>
   </data>
 
 </root>

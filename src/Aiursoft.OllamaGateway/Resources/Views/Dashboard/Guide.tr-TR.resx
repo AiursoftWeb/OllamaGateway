@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. İstemci İsteği</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>10 sn sabit</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>2 sağlayıcı türü ≠ 3 kablolama protokolü</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>Yanıt başlıkları sonrası:</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>Anonim API: {0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>Herhangi bir OpenAI uyumlu veya Ollama yerel istemcisi istek gönderir.</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>Mimari Rehberi</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>Deneme {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>Kimlik Doğrulama + Hız Sınırı</value>
@@ -168,6 +177,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>Veri Düzlemi</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>Veri düzlemi: {0} sn</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>Çözücü</value>
   </data>
@@ -189,6 +201,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>Diyalekt sözleşmesi</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>Doluysa DropWrite; enqueued işlemler asla isteği bloklamaz</value>
   </data>
@@ -209,6 +224,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>Gömceler</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Etkin</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>Her istek, kritik yola engel olmaksızın eşzamansız olarak günlüğe kaydedilir:</value>
@@ -318,6 +336,9 @@
   <data name="Limit" xml:space="preserve">
     <value>Sınır</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>Limit {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>Canlı yapılandırma</value>
   </data>
@@ -378,6 +399,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>NumCtx</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>KAPALI</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>AÇIK</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>Gözlemlenebilirlik</value>
   </data>
@@ -422,6 +449,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>Öncelik</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>Öncelik Düşüşü</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>Sağlayıcı</value>
@@ -510,6 +540,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>HTTP 429 yanıtını derhal döndür.</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Yuvarlak Masa</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>Çalışma Zamanı</value>
   </data>
@@ -585,11 +618,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>KULLANIM SAYAÇLARI</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Bilinmeyen</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>Bilinmeyen temsil edilebilir alanlar korunur. Geçit, fiziksel model kimliği ve yapılandırılmış VM parametreleri gibi sahip olduğu alanları değiştirir; çevrilmiş Responses istekleri store:false kullanır.</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>Sınırsız</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>Yukarı akış başlık bütçesi ≤ {0} sn.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>Kullanıcı, model, sağlayıcı, token, gecikme, durum ve konuşma alanları</value>
@@ -620,6 +659,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>Web oturumu</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>Ağırlıklı Rastgele</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>Neler SAYILIR</value>
@@ -716,6 +758,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>bekleme</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} sn</value>
   </data>
 
 </root>
