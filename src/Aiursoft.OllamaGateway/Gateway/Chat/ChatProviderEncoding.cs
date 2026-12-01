@@ -211,10 +211,12 @@ internal static class ChatProviderEncoding
                 var url = image.IsUrl
                     ? image.Data
                     : $"data:{image.MediaType ?? "image/png"};base64,{image.Data}";
+                var imageUrl = new JsonObject { ["url"] = url };
+                if (!string.IsNullOrWhiteSpace(image.Detail)) imageUrl["detail"] = image.Detail;
                 content.Add(new JsonObject
                 {
                     ["type"] = "image_url",
-                    ["image_url"] = new JsonObject { ["url"] = url }
+                    ["image_url"] = imageUrl
                 });
             }
             message["content"] = content;
