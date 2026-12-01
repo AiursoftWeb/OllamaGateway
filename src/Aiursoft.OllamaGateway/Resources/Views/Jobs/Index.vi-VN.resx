@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>Hành động</value>
   </data>
+  <data name="Backend Health Monitor" xml:space="preserve">
+    <value>Trình giám sát sức khỏe backend</value>
+  </data>
   <data name="Background Jobs" xml:space="preserve">
     <value>Các công việc nền</value>
   </data>
@@ -30,14 +33,32 @@
   <data name="Cancelled" xml:space="preserve">
     <value>Đã hủy</value>
   </data>
+  <data name="Checks the health of all AI provider backends and updates their availability status in the database." xml:space="preserve">
+    <value>Kiểm tra tình trạng hoạt động của tất cả các backend nhà cung cấp AI và cập nhật trạng thái khả dụng của chúng trong cơ sở dữ liệu.</value>
+  </data>
+  <data name="ClickHouse Log Flush" xml:space="preserve">
+    <value>Đóng gói nhật ký ClickHouse</value>
+  </data>
   <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
     <value>Tạo các công việc kiểm thử trong các hàng đợi khác nhau (ngủ 15-30 giây, tỷ lệ lỗi 10%). Các công việc trong các hàng đợi khác nhau chạy song song.</value>
+  </data>
+  <data name="Drains the in-memory request log buffer and writes batches to ClickHouse." xml:space="preserve">
+    <value>Trải buffer nhật ký yêu cầu trong bộ nhớ và ghi các lô vào ClickHouse.</value>
+  </data>
+  <data name="Dummy Job" xml:space="preserve">
+    <value>Công việc giả lập</value>
+  </data>
+  <data name="Every {0}, first run in {1}" xml:space="preserve">
+    <value>Mỗi {0}, chạy đầu tiên sau {1}</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>Thất bại</value>
   </data>
   <data name="Finished At" xml:space="preserve">
     <value>Hoàn thành lúc</value>
+  </data>
+  <data name="Flushes in-memory API usage counters to the database to keep usage statistics up to date." xml:space="preserve">
+    <value>Đổ bộ đếm sử dụng API trong bộ nhớ đệm vào cơ sở dữ liệu để cập nhật thống kê sử dụng.</value>
   </data>
   <data name="JOB" xml:space="preserve">
     <value>TÁC VỤ</value>
@@ -48,6 +69,9 @@
   <data name="Last run" xml:space="preserve">
     <value>Lần chạy cuối</value>
   </data>
+  <data name="Model Warmup" xml:space="preserve">
+    <value>Làm nóng mô hình</value>
+  </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>Theo dõi và quản lý các hàng đợi công việc nền và trạng thái thực thi của chúng.</value>
   </data>
@@ -55,6 +79,9 @@
     <value>Giám sát và quản lý hàng đợi tác vụ nền. Kích hoạt bất kỳ tác vụ đã đăng ký thủ công hoặc để trình lập lịch tự động chạy nó.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
+    <value>Chưa bao giờ chạy</value>
+  </data>
+  <data name="Never run" xml:space="preserve">
     <value>Chưa bao giờ chạy</value>
   </data>
   <data name="New Job A" xml:space="preserve">
@@ -71,6 +98,9 @@
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
     <value>Không có công việc nào được chạy trong giờ qua.</value>
+  </data>
+  <data name="Orphan Avatar Cleanup" xml:space="preserve">
+    <value>Dọn dẹp ảnh đại diện mồ côi</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Đang chờ</value>
@@ -93,6 +123,15 @@
   <data name="Registered Jobs" xml:space="preserve">
     <value>Công việc đã đăng ký</value>
   </data>
+  <data name="Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space." xml:space="preserve">
+    <value>Quét thư mục lưu trữ avatar và xóa các tệp hình ảnh không còn được tham chiếu bởi bất kỳ tài khoản người dùng nào, giúp giải phóng dung lượng ổ đĩa.</value>
+  </data>
+  <data name="Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM." xml:space="preserve">
+    <value>Gửi các yêu cầu giữ kết nối đến tất cả các nhà cung cấp Ollama đã cấu hình để ngăn chặn việc unloading mô hình khỏi GPU/RAM.</value>
+  </data>
+  <data name="Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly." xml:space="preserve">
+    <value>Mô phỏng công việc trong 5–15 giây với tỷ lệ thất bại ngẫu nhiên 10%. Sử dụng điều này để xác minh rằng khung công việc nền đang hoạt động chính xác.</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Trạng thái</value>
   </data>
@@ -102,8 +141,23 @@
   <data name="Trigger Now" xml:space="preserve">
     <value>Kích hoạt ngay</value>
   </data>
+  <data name="Usage Flush" xml:space="preserve">
+    <value>Xả dữ liệu sử dụng</value>
+  </data>
   <data name="last hour" xml:space="preserve">
     <value>giờ qua</value>
+  </data>
+  <data name="{0}d" xml:space="preserve">
+    <value>{0} ngày</value>
+  </data>
+  <data name="{0}h" xml:space="preserve">
+    <value>{0} giờ</value>
+  </data>
+  <data name="{0}m" xml:space="preserve">
+    <value>{0} phút</value>
+  </data>
+  <data name="{0}s" xml:space="preserve">
+    <value>{0} giây</value>
   </data>
 
 </root>

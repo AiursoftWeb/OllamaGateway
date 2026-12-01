@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. Client-Anfrage</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>10 s fest</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>2 Anbietertypen ≠ 3 Protokolle</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>Nach den Antwort-Headern:</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>Anonyme API: {0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>Jeder OpenAI-kompatible oder Ollama-native Client sendet eine Anfrage.</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>Architekturleitfaden</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>Versuch {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>Authentifizierung + Drosselung</value>
@@ -168,6 +177,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>Datenebene</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>Datenebene: {0} s</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>Decoder</value>
   </data>
@@ -189,6 +201,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>Dialektvertrag</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>DropWrite bei Volldauer; Einreihung blockiert die Anfrage niemals</value>
   </data>
@@ -209,6 +224,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>Embeddings</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Aktiviert</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>Jede Anfrage wird asynchron protokolliert, ohne den kritischen Pfad zu blockieren:</value>
@@ -318,6 +336,9 @@
   <data name="Limit" xml:space="preserve">
     <value>Begrenzung</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>Limit {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>Live-Konfiguration</value>
   </data>
@@ -378,6 +399,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>Kontextlänge</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>AUS</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>ON</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>Beobachtbarkeit</value>
   </data>
@@ -422,6 +449,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>Priorität</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>Prioritäts-Fallback</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>Anbieter</value>
@@ -510,6 +540,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>HTTP 429 sofort zurückgeben.</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Round Robin</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>Laufzeit</value>
   </data>
@@ -585,11 +618,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>NUTZUNGSMETRIKEN</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>Unbekannte darstellbare Felder werden beibehalten. Das Gateway ändert eigenständige Felder wie die physische Modellidentität und konfigurierte VM-Parameter; übersetzte Responses-Anfragen verwenden store:false.</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>Unbegrenzt</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>Upstream-Header-Budget ≤ {0} s.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>Benutzer-, Modell-, Anbieter-, Token-, Latenz-, Status- und Konversationsfelder</value>
@@ -620,6 +659,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>Websitz</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>Gewichtete Zufallsauswahl</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>Was wird gezählt</value>
@@ -716,6 +758,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>Warten</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} s</value>
   </data>
 
 </root>

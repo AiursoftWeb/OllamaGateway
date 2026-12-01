@@ -27,6 +27,9 @@
   <data name="Basic Settings" xml:space="preserve">
     <value>Perusasetukset</value>
   </data>
+  <data name="Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
   <data name="Context Length (num_ctx)" xml:space="preserve">
     <value>Kontekstin pituus (num_ctx)</value>
   </data>
@@ -41,6 +44,9 @@
   </data>
   <data name="Do not override" xml:space="preserve">
     <value>Älä ylikirjoita</value>
+  </data>
+  <data name="Embedding" xml:space="preserve">
+    <value>Upotus</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>Käytössä</value>
@@ -84,6 +90,9 @@
   <data name="Preferred Backend Protocol" xml:space="preserve">
     <value>Suositeltu taustapääteprotokolla</value>
   </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>Prioriteettivaihtoehto</value>
+  </data>
   <data name="Provider" xml:space="preserve">
     <value>Toimittaja</value>
   </data>
@@ -95,6 +104,9 @@
   </data>
   <data name="Request Timeout (s)" xml:space="preserve">
     <value>Pyyntöaika (s)</value>
+  </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Pyörö</value>
   </data>
   <data name="Selection Strategy" xml:space="preserve">
     <value>Valintastrategia</value>
@@ -123,6 +135,9 @@
   <data name="Underlying Model" xml:space="preserve">
     <value>Alustava malli</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Tuntematon</value>
+  </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Käytä raakaa syötteä</value>
   </data>
@@ -131,6 +146,9 @@
   </data>
   <data name="Virtual Model Name" xml:space="preserve">
     <value>Virtuaalimallin nimi</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>Painotettu satunnainen</value>
   </data>
   <data name="When checked, the &apos;raw: true&apos; parameter is sent to the upstream Ollama API. This tells Ollama to NOT apply any chat templates to your prompt. Use this for pure text completion. If unchecked, Ollama will automatically wrap your prompt in the model&apos;s default chat template, treating it as a conversational question." xml:space="preserve">
     <value>Kun valintaruutu on valittuna, &apos;raw: true&apos; -parametri lähetetään ylävirtaan olevaan Ollama-API:een. Tämä kertoo Ollamalle, ettet sovelluta chat-malleja kehotteeseesi. Käytä tätä puhtaaseen tekstinpäätökseen. Jos valintaruutua ei ole valittuna, Ollama käärii automaattisesti kehotteesi mallin oletuschat-malliin, käsitellen sitä kysymyksenä keskustelussa.</value>

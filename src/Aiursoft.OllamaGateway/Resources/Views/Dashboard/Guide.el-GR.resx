@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. Αίτημα πελάτη</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>σταθερά 10 δευτ.</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>2 τύποι παρόχων ≠ 3 πρωτόκολλα μεταφοράς</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>Μετά τα κεφαλαιώδη πεδία απόκρισης:</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>Ανώνυμη API: {0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>Οποιοσδήποτε συμβατός με το OpenAI ή αυτόχθων πελάτης Ollama στέλνει ένα αίτημα.</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>Οδηγός Αρχιτεκτονικής</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>Προσπάθεια {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>Επαλήθευση + Περιορισμός ρυθμού</value>
@@ -168,6 +177,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>Επίπεδο Δεδομένων</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>Επίπεδο δεδομένων: {0} s</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>Αποκωδικοποιητής</value>
   </data>
@@ -189,6 +201,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>Σύμβατα διαλέκτου</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Απενεργοποιημένο</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>DropWrite όταν γεμάτο; η ουρά δεν εμποδίζει ποτέ το αίτημα</value>
   </data>
@@ -209,6 +224,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>Embeddings</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Ενεργό</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>Κάθε αίτημα καταγράφεται ασύγχρονα χωρίς να μπλοκάρει την κρίσιμη διαδρομή εκτέλεσης:</value>
@@ -318,6 +336,9 @@
   <data name="Limit" xml:space="preserve">
     <value>Όριο</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>Όριο {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>Ζωντανή διαμόρφωση</value>
   </data>
@@ -378,6 +399,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>Μέγεθος Πλαισίου</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΟ</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>ΕΝΕΡΓΟ</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>Παρατηρησιμότητα</value>
   </data>
@@ -422,6 +449,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>Προτεραιότητα</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>Εναλλακτική Προτεραιότητας</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>Πάροχος</value>
@@ -510,6 +540,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>Επέστρεψε HTTP 429 αμέσως.</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Κυκλική σειρά</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>Χρονική στιγμή</value>
   </data>
@@ -585,11 +618,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>ΜΕΤΡΗΤΕΣ ΧΡΗΣΗΣ</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Άγνωστο</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>Άγνωστα αναπαριστώμενα πεδία διατηρούνται. Το gateway τροποποιεί πεδία που διαχειρίζεται, όπως η φυσική ταυτότητα του μοντέλου και οι διαμορφωμένοι παράμετροι VM· οι μεταφρασμένες αιτήσεις Responses χρησιμοποιούν store:false.</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>Απεριόριστο</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>Προϋπολογισμός κεφαλίδων upstream ≤ {0} δευτ.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>Πεδία χρήστη, μοντέλου, παρόχου, δακτυλιδίου, καθυστέρησης, κατάστασης και συνομιλίας</value>
@@ -620,6 +659,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>Συνεδρία ιστού</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>Τυχαία επιλογή με βάρη</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>Τι ΥΠΟΛΟΓΙΖΕΤΑΙ</value>
@@ -716,6 +758,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>αναμονή</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} δευτ.</value>
   </data>
 
 </root>

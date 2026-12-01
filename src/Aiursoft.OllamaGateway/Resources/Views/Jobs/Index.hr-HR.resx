@@ -21,17 +21,38 @@
       <data name="Actions" xml:space="preserve">
     <value>Akcije</value>
   </data>
+  <data name="Backend Health Monitor" xml:space="preserve">
+    <value>Monitor zdravlja pozadinskog sustava</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Poništi</value>
   </data>
   <data name="Cancelled" xml:space="preserve">
     <value>Otkazano</value>
   </data>
+  <data name="Checks the health of all AI provider backends and updates their availability status in the database." xml:space="preserve">
+    <value>Provjerava stanje svih AI pružatelja pozadinskih sustava i ažurira njihov status dostupnosti u bazi podataka.</value>
+  </data>
+  <data name="ClickHouse Log Flush" xml:space="preserve">
+    <value>Ispraznjenje ClickHouse dnevnika</value>
+  </data>
+  <data name="Drains the in-memory request log buffer and writes batches to ClickHouse." xml:space="preserve">
+    <value>Ispraznjuje međuspremnik dnevnika zahtjeva u memoriji i zapisuje serije u ClickHouse.</value>
+  </data>
+  <data name="Dummy Job" xml:space="preserve">
+    <value>Lazerna posla</value>
+  </data>
+  <data name="Every {0}, first run in {1}" xml:space="preserve">
+    <value>Svaki {0}, prvo pokretanje za {1}</value>
+  </data>
   <data name="Failed" xml:space="preserve">
     <value>Neuspjelo</value>
   </data>
   <data name="Finished At" xml:space="preserve">
     <value>Završeno u</value>
+  </data>
+  <data name="Flushes in-memory API usage counters to the database to keep usage statistics up to date." xml:space="preserve">
+    <value>Ispraznjava brojača upotrebe API-a iz memorije u bazu podataka kako bi se statistike upotrebe održavale ažurnima.</value>
   </data>
   <data name="JOB" xml:space="preserve">
     <value>JOB</value>
@@ -42,17 +63,26 @@
   <data name="Last run" xml:space="preserve">
     <value>Zadnje izvršenje</value>
   </data>
+  <data name="Model Warmup" xml:space="preserve">
+    <value>Otpremanje modela</value>
+  </data>
   <data name="Monitor and manage background job queues. Trigger any registered job manually or let the scheduler run it automatically." xml:space="preserve">
     <value>Pratite i upravljajte redovima pozadinskih poslova. Pokrenite bilo koji registrirani posao ručno ili pustite da ga raspoređivač pokrene automatski.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
     <value>Nikada nije izvršen</value>
   </data>
+  <data name="Never run" xml:space="preserve">
+    <value>Nikad nije pokrenut</value>
+  </data>
   <data name="No background jobs are registered. Add jobs using services.AddBackgroundJob&lt;TJob&gt;() in Startup.cs." xml:space="preserve">
     <value>Nema registriranih pozadinskih poslova. Dodajte poslove pomoću services.AddBackgroundJob&lt;TJob&gt;() u Startup.cs.</value>
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
     <value>Nijedan posao nije pokrenut u posljednji sat.</value>
+  </data>
+  <data name="Orphan Avatar Cleanup" xml:space="preserve">
+    <value>Čišćenje osiromšenih avatarâ</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Na čekanju</value>
@@ -72,6 +102,15 @@
   <data name="Registered Jobs" xml:space="preserve">
     <value>Registrirani poslovi</value>
   </data>
+  <data name="Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space." xml:space="preserve">
+    <value>Pregledava direktorij za pohranu avatarâ i briše datoteke s slikama koje više ne referencira nijedan korisnički račun, oslobađajući diskovni prostor.</value>
+  </data>
+  <data name="Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM." xml:space="preserve">
+    <value>Šalje keep-alive zahtjeve svim konfiguriranim Ollama pružateljima kako bi se spriječilo učitavanje modela iz GPU/RAM.</value>
+  </data>
+  <data name="Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly." xml:space="preserve">
+    <value>Simulira rad od 5 do 15 sekundi s 10% nasumičnom stopom neuspjeha. Koristite ovo za provjeru ispravnog funkcioniranja okvira pozadinskih poslova.</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
@@ -81,8 +120,23 @@
   <data name="Trigger Now" xml:space="preserve">
     <value>Pokreni odmah</value>
   </data>
+  <data name="Usage Flush" xml:space="preserve">
+    <value>Ispitavanje korištenja</value>
+  </data>
   <data name="last hour" xml:space="preserve">
     <value>posljednji sat</value>
+  </data>
+  <data name="{0}d" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="{0}h" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="{0}m" xml:space="preserve">
+    <value>{0}min</value>
+  </data>
+  <data name="{0}s" xml:space="preserve">
+    <value>{0} s</value>
   </data>
 
 </root>

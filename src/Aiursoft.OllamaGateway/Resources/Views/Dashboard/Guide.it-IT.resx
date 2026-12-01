@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. Richiesta del client</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>10 s fissato</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>2 tipi di provider ≠ 3 protocolli wire</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>Dopo le intestazioni della risposta:</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>API anonima: {0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>Qualsiasi client compatibile con OpenAI o nativo di Ollama invia una richiesta.</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>Guida all&apos;architettura</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>Tentativo {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>Autenticazione + Limitazione delle richieste</value>
@@ -168,6 +177,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>Piano dei dati</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>Piano dati: {0} s</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>Decoder</value>
   </data>
@@ -189,6 +201,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>Contratto del dialetto</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Disabilitato</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>DropWrite quando pieno; l&apos;inserimento in coda non blocca mai la richiesta</value>
   </data>
@@ -209,6 +224,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>Embeddings</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Abilitato</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>Ogni richiesta viene registrata in modo asincrono senza bloccare il percorso critico:</value>
@@ -318,6 +336,9 @@
   <data name="Limit" xml:space="preserve">
     <value>Limite</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>Limite {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>Configurazione live</value>
   </data>
@@ -378,6 +399,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>Dimensione contesto</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>OFF</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>ON</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>Osservabilità</value>
   </data>
@@ -422,6 +449,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>Priorità</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>Fallback per priorità</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>Fornitore</value>
@@ -510,6 +540,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>Ritorna HTTP 429 immediatamente.</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Round Robin</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>Runtime</value>
   </data>
@@ -585,11 +618,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>CONTEGGI UTILIZZO</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Sconosciuto</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>I campi rappresentabili sconosciuti vengono mantenuti. Il gateway modifica i campi di proprietà, come l&apos;identità del modello fisico e i parametri VM configurati; le richieste Responses tradotte utilizzano store:false.</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>Illimitato</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>Budget intestazioni upstream ≤ {0} s.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>Campi utente, modello, provider, token, latenza, stato e conversazione</value>
@@ -620,6 +659,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>Sessione web</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>Casuale ponderato</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>Cosa viene conteggiato</value>
@@ -716,6 +758,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>attesa</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} s</value>
   </data>
 
 </root>

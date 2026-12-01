@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>작업</value>
   </data>
+  <data name="Backend Health Monitor" xml:space="preserve">
+    <value>백엔드 상태 모니터</value>
+  </data>
   <data name="Background Jobs" xml:space="preserve">
     <value>백그라운드 작업</value>
   </data>
@@ -30,14 +33,32 @@
   <data name="Cancelled" xml:space="preserve">
     <value>취소됨</value>
   </data>
+  <data name="Checks the health of all AI provider backends and updates their availability status in the database." xml:space="preserve">
+    <value>모든 AI 제공자 백엔드의 상태를 확인하고 데이터베이스에서 가용 상태 정보를 업데이트합니다.</value>
+  </data>
+  <data name="ClickHouse Log Flush" xml:space="preserve">
+    <value>ClickHouse 로그 플러시</value>
+  </data>
   <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
     <value>다른 큐에 테스트 작업을 생성합니다 (15-30초 대기, 10% 실패율). 다른 큐에 있는 작업들은 병렬로 실행됩니다.</value>
+  </data>
+  <data name="Drains the in-memory request log buffer and writes batches to ClickHouse." xml:space="preserve">
+    <value>메모리 내 요청 로그 버퍼를 비우고 배치 단위로 ClickHouse에 기록합니다.</value>
+  </data>
+  <data name="Dummy Job" xml:space="preserve">
+    <value>더미 작업</value>
+  </data>
+  <data name="Every {0}, first run in {1}" xml:space="preserve">
+    <value>{0}마다, {1} 후 첫 실행</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>실패</value>
   </data>
   <data name="Finished At" xml:space="preserve">
     <value>완료 시각</value>
+  </data>
+  <data name="Flushes in-memory API usage counters to the database to keep usage statistics up to date." xml:space="preserve">
+    <value>메모리 내 API 사용량 카운터를 데이터베이스로 플러시하여 사용량 통계를 최신 상태로 유지합니다.</value>
   </data>
   <data name="JOB" xml:space="preserve">
     <value>작업</value>
@@ -48,6 +69,9 @@
   <data name="Last run" xml:space="preserve">
     <value>최근 실행</value>
   </data>
+  <data name="Model Warmup" xml:space="preserve">
+    <value>모델 워밍업</value>
+  </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>백그라운드 작업 큐 및 실행 상태를 모니터링하고 관리합니다.</value>
   </data>
@@ -55,6 +79,9 @@
     <value>백그라운드 작업 큐를 모니터링하고 관리합니다. 등록된 작업을 수동으로 트리거하거나 스케줄러가 자동으로 실행하도록 할 수 있습니다.</value>
   </data>
   <data name="Never executed" xml:space="preserve">
+    <value>실행되지 않음</value>
+  </data>
+  <data name="Never run" xml:space="preserve">
     <value>실행되지 않음</value>
   </data>
   <data name="New Job A" xml:space="preserve">
@@ -71,6 +98,9 @@
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
     <value>최근 1 시간 동안 실행된 작업이 없습니다.</value>
+  </data>
+  <data name="Orphan Avatar Cleanup" xml:space="preserve">
+    <value>고아 아바타 정리</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>대기 중</value>
@@ -93,6 +123,15 @@
   <data name="Registered Jobs" xml:space="preserve">
     <value>등록된 작업</value>
   </data>
+  <data name="Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space." xml:space="preserve">
+    <value>아바타 저장 디렉터리를 스캔하여 더 이상 사용자 계정에서 참조되지 않는 이미지 파일을 삭제하고 디스크 공간을 확보합니다.</value>
+  </data>
+  <data name="Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM." xml:space="preserve">
+    <value>모든 구성된 Ollama 프로바이더에 keep-alive 요청을 보내 GPU/RAM에서 모델 언로딩을 방지합니다.</value>
+  </data>
+  <data name="Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly." xml:space="preserve">
+    <value>5~15초 동안 작업을 시뮬레이션하며, 10%의 무작위 실패율을 가집니다. 이를 사용하여 백그라운드 작업 프레임워크가 올바르게 작동하는지 확인하십시오.</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>상태</value>
   </data>
@@ -102,8 +141,23 @@
   <data name="Trigger Now" xml:space="preserve">
     <value>지금 실행</value>
   </data>
+  <data name="Usage Flush" xml:space="preserve">
+    <value>사용량 플러시</value>
+  </data>
   <data name="last hour" xml:space="preserve">
     <value>지난 1 시간</value>
+  </data>
+  <data name="{0}d" xml:space="preserve">
+    <value>{0}일</value>
+  </data>
+  <data name="{0}h" xml:space="preserve">
+    <value>{0}시간</value>
+  </data>
+  <data name="{0}m" xml:space="preserve">
+    <value>{0}분</value>
+  </data>
+  <data name="{0}s" xml:space="preserve">
+    <value>{0}초</value>
   </data>
 
 </root>

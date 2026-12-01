@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. 客户端请求</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>固定 10 秒</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>2 种提供商类型 ≠ 3 种传输协议</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>响应标头之后：</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>匿名 API：{0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>任何兼容 OpenAI 或原生 Ollama 的客户端都会发送请求。</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>架构指南</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>第 {0} 次尝试</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>身份验证 + 速率限制</value>
@@ -171,6 +180,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>数据平面</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>数据平面：{0} 秒</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>解码器</value>
   </data>
@@ -192,6 +204,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>方言契约</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>缓冲区满时丢弃写入；入队操作永不阻塞请求</value>
   </data>
@@ -212,6 +227,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>嵌入</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>已启用</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>每个请求都会异步记录日志，不会阻塞关键路径：</value>
@@ -321,6 +339,9 @@
   <data name="Limit" xml:space="preserve">
     <value>限制</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>限制 {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>实时配置</value>
   </data>
@@ -381,6 +402,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>上下文窗口大小</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>ON</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>可观测性</value>
   </data>
@@ -425,6 +452,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>优先级</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>优先级回退</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>提供商</value>
@@ -513,6 +543,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>立即返回 HTTP 429。</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>轮询</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>运行时</value>
   </data>
@@ -588,11 +621,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>用量计数器</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>未知的可表示字段将保留。网关会修改自有字段，如物理模型标识和配置的虚拟机参数；转换后的 Responses 请求使用 store:false。</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>无限</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>上游响应头预算 ≤ {0} 秒。</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>用户、模型、提供商、Token、延迟、状态和会话字段</value>
@@ -623,6 +662,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>Web 会话</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>加权随机</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>计入的内容</value>
@@ -719,6 +761,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>等待</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0} 秒</value>
   </data>
 
 </root>

@@ -27,17 +27,32 @@
   <data name="Attempt failed" xml:space="preserve">
     <value>การพยายามไม่สำเร็จ</value>
   </data>
+  <data name="Backend Pool" xml:space="preserve">
+    <value>พูลแบ็กเอนด์</value>
+  </data>
+  <data name="Banned" xml:space="preserve">
+    <value>ถูกแบน</value>
+  </data>
+  <data name="Block Node" xml:space="preserve">
+    <value>บล็อกโหนด</value>
+  </data>
   <data name="Busy" xml:space="preserve">
     <value>ไม่ว่าง</value>
   </data>
   <data name="Cancelled" xml:space="preserve">
     <value>ยกเลิกแล้ว</value>
   </data>
+  <data name="Chat" xml:space="preserve">
+    <value>แชท</value>
+  </data>
   <data name="Completed" xml:space="preserve">
     <value>เสร็จสิ้น</value>
   </data>
   <data name="Connecting" xml:space="preserve">
     <value>กำลังเชื่อมต่อ</value>
+  </data>
+  <data name="Core Load Balancer Gateway" xml:space="preserve">
+    <value>เกตเวย์บาลานซ์โหลดหลัก</value>
   </data>
   <data name="Could not load the answer." xml:space="preserve">
     <value>ไม่สามารถโหลดคำตอบได้</value>
@@ -51,8 +66,23 @@
   <data name="Depth: force {0}" xml:space="preserve">
     <value>ความลึก: บังคับ {0}</value>
   </data>
+  <data name="Dispatch Traffic" xml:space="preserve">
+    <value>ส่งการจราจร</value>
+  </data>
+  <data name="Down" xml:space="preserve">
+    <value>หยุดทำงาน</value>
+  </data>
+  <data name="Embedding" xml:space="preserve">
+    <value>การฝังตัว</value>
+  </data>
   <data name="Embedding requests do not use thinking overrides." xml:space="preserve">
     <value>คำขอฝังตัว (Embedding) ไม่ใช้การกำหนดค่าการคิด (thinking overrides)</value>
+  </data>
+  <data name="Entry Traffic" xml:space="preserve">
+    <value>การจราจรขาเข้า</value>
+  </data>
+  <data name="External Traffic (Client)" xml:space="preserve">
+    <value>การจราจรภายนอก (ไคลเอนต์)</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>ล้มเหลว</value>
@@ -63,14 +93,23 @@
   <data name="Go live" xml:space="preserve">
     <value>เข้าสู่โหมดสด</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>สุขภาพดี</value>
+  </data>
   <data name="Live" xml:space="preserve">
     <value>สด</value>
+  </data>
+  <data name="Load Balancer" xml:space="preserve">
+    <value>ตัวจัดสมดุลโหลด</value>
   </data>
   <data name="Loading answer…" xml:space="preserve">
     <value>กำลังโหลดคำตอบ…</value>
   </data>
   <data name="Loading question…" xml:space="preserve">
     <value>กำลังโหลดคำถาม…</value>
+  </data>
+  <data name="No Backend Nodes" xml:space="preserve">
+    <value>ไม่มีโหนดปลายทาง</value>
   </data>
   <data name="No backend override. The client setting is forwarded or translated; when absent, the upstream default applies." xml:space="preserve">
     <value>ไม่มีการตั้งค่าฝั่งเซิร์ฟเวอร์ที่ทับซ้อน ค่าการตั้งค่าจากไคลเอนต์จะถูกส่งต่อหรือแปลงภาษา; หากไม่มีการตั้งค่า ค่าเริ่มต้นจากเซิร์ฟเวอร์ต้นทางจะถูกใช้</value>
@@ -93,11 +132,20 @@
   <data name="Paused" xml:space="preserve">
     <value>หยุดชั่วคราว</value>
   </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>สำรองตามลำดับความสำคัญ</value>
+  </data>
   <data name="Processing" xml:space="preserve">
     <value>กำลังประมวลผล</value>
   </data>
   <data name="Protocols: {0}" xml:space="preserve">
     <value>โปรโตคอล: {0}</value>
+  </data>
+  <data name="Provider {0}" xml:space="preserve">
+    <value>ผู้ให้บริการ {0}</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>พร้อม</value>
   </data>
   <data name="Received" xml:space="preserve">
     <value>รับแล้ว</value>
@@ -116,6 +164,12 @@
   </data>
   <data name="Returning response" xml:space="preserve">
     <value>กำลังส่งคำตอบกลับ</value>
+  </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>Round Robin</value>
+  </data>
+  <data name="Route" xml:space="preserve">
+    <value>เส้นทาง</value>
   </data>
   <data name="Selected backend" xml:space="preserve">
     <value>แบ็กเอนด์ที่เลือก</value>
@@ -138,17 +192,26 @@
   <data name="This question is no longer available." xml:space="preserve">
     <value>คำถามนี้ไม่พร้อมใช้งานอีกต่อไปแล้ว</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>ไม่ทราบ</value>
+  </data>
   <data name="Upstream responded" xml:space="preserve">
     <value>อัพสตรีมตอบกลับแล้ว</value>
   </data>
   <data name="View full question" xml:space="preserve">
     <value>ดูคำถามเต็ม</value>
   </data>
+  <data name="Virtual Service" xml:space="preserve">
+    <value>บริการเสมือน</value>
+  </data>
   <data name="Waiting for a slot" xml:space="preserve">
     <value>กำลังรอช่องว่าง</value>
   </data>
   <data name="Waiting for upstream" xml:space="preserve">
     <value>กำลังรอ upstream</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>สุ่มแบบถ่วงน้ำหนัก</value>
   </data>
 
 </root>

@@ -27,6 +27,9 @@
   <data name="1. Client Request" xml:space="preserve">
     <value>1. 클라이언트 요청</value>
   </data>
+  <data name="10 s fixed" xml:space="preserve">
+    <value>10초 고정</value>
+  </data>
   <data name="2 provider types ≠ 3 wire protocols" xml:space="preserve">
     <value>제공자 유형 2가지 ≠ 와이어 프로토콜 3가지</value>
   </data>
@@ -63,11 +66,17 @@
   <data name="After response headers:" xml:space="preserve">
     <value>응답 헤더 이후:</value>
   </data>
+  <data name="Anonymous API: {0}" xml:space="preserve">
+    <value>익명 API: {0}</value>
+  </data>
   <data name="Any OpenAI-compatible or Ollama-native client sends a request." xml:space="preserve">
     <value>OpenAI 호환 또는 Ollama 네이티브 클라이언트에서 요청을 보냅니다.</value>
   </data>
   <data name="Architecture Guide" xml:space="preserve">
     <value>아키텍처 가이드</value>
+  </data>
+  <data name="Attempt {0}" xml:space="preserve">
+    <value>시도 {0}</value>
   </data>
   <data name="Auth + Rate Limit" xml:space="preserve">
     <value>인증 + 속도 제한</value>
@@ -168,6 +177,9 @@
   <data name="Data Plane" xml:space="preserve">
     <value>데이터 평면</value>
   </data>
+  <data name="Data plane: {0} s" xml:space="preserve">
+    <value>데이터 플레인: {0}초</value>
+  </data>
   <data name="Decoder" xml:space="preserve">
     <value>디코더</value>
   </data>
@@ -189,6 +201,9 @@
   <data name="Dialect contract" xml:space="preserve">
     <value>방언 계약</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>비활성화됨</value>
+  </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
     <value>버퍼가 가득 차면 DropWrite; 요청은 대기열에 추가될 때 절대 차단되지 않음</value>
   </data>
@@ -209,6 +224,9 @@
   </data>
   <data name="Embeddings" xml:space="preserve">
     <value>임베딩</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>사용 중</value>
   </data>
   <data name="Every request is logged asynchronously without blocking the hot path:" xml:space="preserve">
     <value>모든 요청은 핫 패스를 차단하지 않고 비동기적으로 기록됩니다:</value>
@@ -318,6 +336,9 @@
   <data name="Limit" xml:space="preserve">
     <value>제한</value>
   </data>
+  <data name="Limit {0}" xml:space="preserve">
+    <value>제한 {0}</value>
+  </data>
   <data name="Live configuration" xml:space="preserve">
     <value>실시간 설정</value>
   </data>
@@ -378,6 +399,12 @@
   <data name="NumCtx" xml:space="preserve">
     <value>NumCtx</value>
   </data>
+  <data name="OFF" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="ON" xml:space="preserve">
+    <value>ON</value>
+  </data>
   <data name="Observability" xml:space="preserve">
     <value>가시성</value>
   </data>
@@ -422,6 +449,9 @@
   </data>
   <data name="Priority" xml:space="preserve">
     <value>우선순위</value>
+  </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>우선순위 폴백</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>제공자</value>
@@ -510,6 +540,9 @@
   <data name="Return HTTP 429 immediately." xml:space="preserve">
     <value>즉시 HTTP 429를 반환합니다.</value>
   </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>라운드 로빈</value>
+  </data>
   <data name="Runtime" xml:space="preserve">
     <value>런타임</value>
   </data>
@@ -585,11 +618,17 @@
   <data name="USAGE COUNTERS" xml:space="preserve">
     <value>사용량 카운터</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
   <data name="Unknown representable fields survive. The gateway changes owned fields such as physical model identity and configured VM parameters; translated Responses requests use store:false." xml:space="preserve">
     <value>알 수 없는 직렬화 가능한 필드는 유지됩니다. 게이트웨이는 물리적 모델 ID 및 구성된 VM 매개변수와 같은 소유 필드를 변경하며, 번역된 Responses 요청은 store:false를 사용합니다.</value>
   </data>
   <data name="Unlimited" xml:space="preserve">
     <value>무제한</value>
+  </data>
+  <data name="Upstream header budget ≤ {0} s." xml:space="preserve">
+    <value>업스트림 헤더 예산 ≤ {0}초.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
     <value>사용자, 모델, 제공자, 토큰, 지연 시간, 상태 및 대화 필드</value>
@@ -620,6 +659,9 @@
   </data>
   <data name="Web session" xml:space="preserve">
     <value>웹 세션</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>가중 랜덤</value>
   </data>
   <data name="What IS counted" xml:space="preserve">
     <value>타이머에 포함되는 항목</value>
@@ -716,6 +758,9 @@
   </data>
   <data name="waiting" xml:space="preserve">
     <value>대기 중</value>
+  </data>
+  <data name="{0} s" xml:space="preserve">
+    <value>{0}초</value>
   </data>
 
 </root>

@@ -27,6 +27,9 @@
   <data name="Basic Settings" xml:space="preserve">
     <value>إعدادات أساسية</value>
   </data>
+  <data name="Chat" xml:space="preserve">
+    <value>دردشة</value>
+  </data>
   <data name="Context Length (num_ctx)" xml:space="preserve">
     <value>طول السياق (num_ctx)</value>
   </data>
@@ -41,6 +44,9 @@
   </data>
   <data name="Do not override" xml:space="preserve">
     <value>عدم التجاوز</value>
+  </data>
+  <data name="Embedding" xml:space="preserve">
+    <value>تضمين</value>
   </data>
   <data name="Enabled" xml:space="preserve">
     <value>مفعّل</value>
@@ -84,6 +90,9 @@
   <data name="Preferred Backend Protocol" xml:space="preserve">
     <value>بروتوكول الخادم الخلفي المفضل</value>
   </data>
+  <data name="Priority Fallback" xml:space="preserve">
+    <value>التراجع حسب الأولوية</value>
+  </data>
   <data name="Provider" xml:space="preserve">
     <value>مزوّد</value>
   </data>
@@ -95,6 +104,9 @@
   </data>
   <data name="Request Timeout (s)" xml:space="preserve">
     <value>مهلة انتهاء الطلب (ثانية)</value>
+  </data>
+  <data name="Round Robin" xml:space="preserve">
+    <value>الدور الدائري</value>
   </data>
   <data name="Selection Strategy" xml:space="preserve">
     <value>استراتيجية الاختيار</value>
@@ -123,6 +135,9 @@
   <data name="Underlying Model" xml:space="preserve">
     <value>النموذج الأساسي</value>
   </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>استخدم المخرجات الخام</value>
   </data>
@@ -131,6 +146,9 @@
   </data>
   <data name="Virtual Model Name" xml:space="preserve">
     <value>اسم النموذج الافتراضي</value>
+  </data>
+  <data name="Weighted Random" xml:space="preserve">
+    <value>عشوائي مرجّح</value>
   </data>
   <data name="When checked, the &apos;raw: true&apos; parameter is sent to the upstream Ollama API. This tells Ollama to NOT apply any chat templates to your prompt. Use this for pure text completion. If unchecked, Ollama will automatically wrap your prompt in the model&apos;s default chat template, treating it as a conversational question." xml:space="preserve">
     <value>عند تحديد هذا الخيار، يتم إرسال المعلمة &apos;raw: true&apos; إلى واجهة برمجة تطبيقات Ollama الخارجية. يخبر هذا Ollama بعدم تطبيق أي قوالب دردشة على مدخلتك. استخدم هذا لإكمال النصوص النقي. إذا لم يتم تحديده، سيقوم Ollama تلقائيًا بتغليف مدخلتك في قالب الدردشة الافتراضي للنموذج، مع معالجتها كسؤال محادثة.</value>

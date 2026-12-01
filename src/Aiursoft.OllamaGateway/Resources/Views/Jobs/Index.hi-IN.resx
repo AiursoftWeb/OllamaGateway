@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>कार्रवाई</value>
   </data>
+  <data name="Backend Health Monitor" xml:space="preserve">
+    <value>बैकएंड हेल्थ मॉनिटर</value>
+  </data>
   <data name="Background Jobs" xml:space="preserve">
     <value>बैकग्राउंड जॉब्स</value>
   </data>
@@ -30,14 +33,32 @@
   <data name="Cancelled" xml:space="preserve">
     <value>रद्द किया गया</value>
   </data>
+  <data name="Checks the health of all AI provider backends and updates their availability status in the database." xml:space="preserve">
+    <value>सभी AI प्रदाता बैकएंड्स की सेहत की जाँच करता है और डेटाबेस में उनकी उपलब्धता स्थिति को अपडेट करता है।</value>
+  </data>
+  <data name="ClickHouse Log Flush" xml:space="preserve">
+    <value>ClickHouse लॉग फ्लश</value>
+  </data>
   <data name="Creates test jobs in different queues (15-30s sleep, 10% failure rate). Jobs in different queues run in parallel." xml:space="preserve">
     <value>अलग-अलग कतारों में परीक्षण कार्य बनाता है (15-30 सेकंड का नींद, 10% असफलता दर)। अलग-अलग कतारों में कार्य समानांतर रूप से चलते हैं।</value>
+  </data>
+  <data name="Drains the in-memory request log buffer and writes batches to ClickHouse." xml:space="preserve">
+    <value>इन-मेमोरी रिक्वेस्ट लॉग बफ़र को खाली करता है और ClickHouse में बैच लिखता है।</value>
+  </data>
+  <data name="Dummy Job" xml:space="preserve">
+    <value>डमी जॉब</value>
+  </data>
+  <data name="Every {0}, first run in {1}" xml:space="preserve">
+    <value>हर {0}, पहली चालू {1} में</value>
   </data>
   <data name="Failed" xml:space="preserve">
     <value>असफल</value>
   </data>
   <data name="Finished At" xml:space="preserve">
     <value>समाप्त किया गया</value>
+  </data>
+  <data name="Flushes in-memory API usage counters to the database to keep usage statistics up to date." xml:space="preserve">
+    <value>API उपयोग काउंटर को डेटाबेस में फ्लश करता है ताकि उपयोग आँकड़े अप-टू-डेट रहें।</value>
   </data>
   <data name="JOB" xml:space="preserve">
     <value>कार्य</value>
@@ -48,6 +69,9 @@
   <data name="Last run" xml:space="preserve">
     <value>अंतिम चाल</value>
   </data>
+  <data name="Model Warmup" xml:space="preserve">
+    <value>मॉडल वार्मअप</value>
+  </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>बैकग्राउंड जॉब कतारों और उनके निष्पादन स्थिति को मॉनिटर और प्रबंधित करें।</value>
   </data>
@@ -56,6 +80,9 @@
   </data>
   <data name="Never executed" xml:space="preserve">
     <value>कभी निष्पादित नहीं</value>
+  </data>
+  <data name="Never run" xml:space="preserve">
+    <value>कभी चलाया नहीं गया</value>
   </data>
   <data name="New Job A" xml:space="preserve">
     <value>नया कार्य A</value>
@@ -71,6 +98,9 @@
   </data>
   <data name="No jobs have run in the last hour." xml:space="preserve">
     <value>पिछले एक घंटे में कोई कार्य नहीं चलाया गया है।</value>
+  </data>
+  <data name="Orphan Avatar Cleanup" xml:space="preserve">
+    <value>अनाथ अवतार सफाई</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>प्रतीक्षा में</value>
@@ -93,6 +123,15 @@
   <data name="Registered Jobs" xml:space="preserve">
     <value>रजिस्टर्ड जॉब्स</value>
   </data>
+  <data name="Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space." xml:space="preserve">
+    <value>एवेटार स्टोरेज डायरेक्टरी को स्कैन करता है और उन इमेज फ़ाइलों को हटा देता है जो अब किसी भी उपयोगकर्ता खाते द्वारा संदर्भित नहीं की जा रही हैं, जिससे डिस्क स्पेस खाली होती है।</value>
+  </data>
+  <data name="Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM." xml:space="preserve">
+    <value>सभी कॉन्फ़िगर किए गए Ollama प्रोवाइडर को keep-alive अनुरेख भेजता है ताकि GPU/RAM से मॉडल अनलोड होने से रोक सके।</value>
+  </data>
+  <data name="Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly." xml:space="preserve">
+    <value>5 से 15 सेकंड तक कार्य का अनुकरण करता है, जिसमें 10% यादृच्छिक विफलता दर होती है। इसका उपयोग इसकी पुष्टि करने के लिए करें कि बैकग्राउंड जॉब फ्रेमवर्क सही ढंग से काम कर रहा है।</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>स्थिति</value>
   </data>
@@ -102,8 +141,23 @@
   <data name="Trigger Now" xml:space="preserve">
     <value>अभी ट्रिगर करें</value>
   </data>
+  <data name="Usage Flush" xml:space="preserve">
+    <value>उपयोग फ्लश</value>
+  </data>
   <data name="last hour" xml:space="preserve">
     <value>पिछले एक घंटे</value>
+  </data>
+  <data name="{0}d" xml:space="preserve">
+    <value>{0} दिन</value>
+  </data>
+  <data name="{0}h" xml:space="preserve">
+    <value>{0} घंटे</value>
+  </data>
+  <data name="{0}m" xml:space="preserve">
+    <value>{0} मिनट</value>
+  </data>
+  <data name="{0}s" xml:space="preserve">
+    <value>{0} से</value>
   </data>
 
 </root>
