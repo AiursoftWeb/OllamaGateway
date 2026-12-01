@@ -132,11 +132,21 @@ public sealed class AnthropicChatRequestDecoder : IChatRequestDecoder
                     break;
                 case "image":
                     var source = item?["source"];
-                    var isUrl = ChatRequestDecoding.StringValue(source?["type"]) == "url";
-                    parts.Add(new GatewayImageContent(
-                        ChatRequestDecoding.StringValue(isUrl ? source?["url"] : source?["data"]),
-                        ChatRequestDecoding.StringValue(source?["media_type"], null!),
-                        isUrl));
+                    var explicitMediaType = ChatRequestDecoding.StringValue(source?["media_type"], null!);
+                    if (ChatRequestDecoding.StringValue(source?["type"]) == "url")
+                    {
+                        parts.Add(new GatewayImageContent(
+                            ChatRequestDecoding.StringValue(source?["url"]),
+                            explicitMediaType,
+                            true));
+                    }
+                    else
+                    {
+                        var (data, mediaType, isUrl) = ChatRequestDecoding.DecodeBase64OrDataUriImage(
+                            ChatRequestDecoding.StringValue(source?["data"]),
+                            explicitMediaType);
+                        parts.Add(new GatewayImageContent(data, mediaType, isUrl));
+                    }
                     break;
                 default:
                     if (item != null)
