@@ -15,16 +15,19 @@ public sealed class OllamaChatProviderRequestAdapter : IChatProviderRequestAdapt
         VirtualModel virtualModel,
         VirtualModelBackend backend)
     {
-        var body = decoded.SourceDialect == Dialect
+        var sameDialect = decoded.SourceDialect == Dialect;
+        var body = sameDialect
             ? decoded.OriginalBody.DeepClone().AsObject()
             : BuildCrossDialectBody(decoded);
+
+        if (sameDialect) NormalizeOllamaImages(body);
 
         body["model"] = backend.UnderlyingModelName;
         body["stream"] = decoded.Request.Stream;
         // Selected warmup models stay resident even when normal traffic arrives.
         if (backend.Provider!.KeepsModelLoaded(backend.UnderlyingModelName))
             body["keep_alive"] = "-1s";
-        else if (decoded.SourceDialect == Dialect)
+        else if (sameDialect)
             body["keep_alive"] ??= decoded.Request.Options.KeepAlive ?? backend.Provider!.KeepAlive;
         ApplyOptions(body, decoded.Request.Options, virtualModel, backend);
 
@@ -34,6 +37,23 @@ public sealed class OllamaChatProviderRequestAdapter : IChatProviderRequestAdapt
         {
             Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json")
         };
+    }
+
+    private static void NormalizeOllamaImages(JsonObject body)
+    {
+        if (body["messages"] is not JsonArray messages) return;
+        foreach (var message in messages.OfType<JsonObject>())
+        {
+            if (message["images"] is not JsonArray images) continue;
+            for (var i = 0; i < images.Count; i++)
+            {
+                var raw = ChatRequestDecoding.StringValue(images[i]);
+                if (raw.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+                {
+                    images[i] = ChatRequestDecoding.DecodeImage(raw).Data;
+                }
+            }
+        }
     }
 
     private static JsonObject BuildCrossDialectBody(DecodedChatRequest decoded)

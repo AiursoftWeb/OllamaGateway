@@ -34,7 +34,9 @@ public sealed class OllamaChatRequestDecoder : IChatRequestDecoder
                 {
                     foreach (var image in images)
                     {
-                        parts.Add(new GatewayImageContent(ChatRequestDecoding.StringValue(image), null, false));
+                        var (data, mediaType, isUrl) = ChatRequestDecoding.DecodeBase64OrDataUriImage(
+                            ChatRequestDecoding.StringValue(image));
+                        parts.Add(new GatewayImageContent(data, mediaType, isUrl));
                     }
                 }
 

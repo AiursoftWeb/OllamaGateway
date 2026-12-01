@@ -143,12 +143,15 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         }
         foreach (var image in images)
         {
+            var mediaType = !string.IsNullOrWhiteSpace(image.MediaType)
+                ? image.MediaType
+                : ChatRequestDecoding.SniffImageMediaType(image.Data) ?? "image/png";
             content.Add(new JsonObject
             {
                 ["type"] = "input_image",
                 ["image_url"] = image.IsUrl
                     ? image.Data
-                    : $"data:{image.MediaType ?? "image/png"};base64,{image.Data}",
+                    : $"data:{mediaType};base64,{image.Data}",
                 // Responses schemas (including vLLM's OpenAI TypedDict validation) require detail on input_image.
                 ["detail"] = string.IsNullOrWhiteSpace(image.Detail) ? "auto" : image.Detail
             });
@@ -171,8 +174,21 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         if (node is not JsonArray parts) return;
         foreach (var part in parts.OfType<JsonObject>())
         {
-            if (ChatRequestDecoding.StringValue(part["type"]) == "input_image" &&
-                string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(part["detail"], null!)))
+            if (ChatRequestDecoding.StringValue(part["type"]) != "input_image") continue;
+
+            if (part["image_url"] is JsonObject imageUrlObject)
+            {
+                var url = ChatRequestDecoding.StringValue(imageUrlObject["url"]);
+                var nestedDetail = ChatRequestDecoding.StringValue(imageUrlObject["detail"], null!);
+                part["image_url"] = url;
+                if (string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(part["detail"], null!)) &&
+                    !string.IsNullOrWhiteSpace(nestedDetail))
+                {
+                    part["detail"] = nestedDetail;
+                }
+            }
+
+            if (string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(part["detail"], null!)))
             {
                 part["detail"] = "auto";
             }

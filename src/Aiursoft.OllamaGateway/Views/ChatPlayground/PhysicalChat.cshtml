@@ -143,9 +143,11 @@
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section scripts {
+    <script src="~/js/chat-playground-payload.js" asp-append-version="true"></script>
     <script>
         const pageData = document.getElementById('loc-data');
         const isOpenAIProvider = pageData.dataset.openaiProvider === 'true';
+        const payloadHelper = window.ChatPlaygroundPayload;
 
         // Hide Ollama-only params immediately if this is an OpenAI provider
         if (isOpenAIProvider) {
@@ -219,9 +221,9 @@
             if (images && images.length > 0) {
                 const imgContainer = document.createElement('div');
                 imgContainer.className = 'mt-2';
-                images.forEach(imgBase64 => {
+                images.forEach(imgData => {
                     const img = document.createElement('img');
-                    img.src = `data:image/jpeg;base64,${imgBase64}`;
+                    img.src = payloadHelper.toImageDataUrl(imgData);
                     img.className = 'img-thumbnail me-2 mb-2';
                     img.style.maxHeight = '150px';
                     imgContainer.appendChild(img);
@@ -238,12 +240,12 @@
             imagePreviewContainer.innerHTML = '';
             if (pendingImages.length > 0) {
                 imagePreviewContainer.classList.remove('d-none');
-                pendingImages.forEach((imgBase64, index) => {
+                pendingImages.forEach((imgData, index) => {
                     const wrapper = document.createElement('div');
                     wrapper.className = 'position-relative d-inline-block me-2 mb-2';
 
                     const img = document.createElement('img');
-                    img.src = `data:image/jpeg;base64,${imgBase64}`;
+                    img.src = payloadHelper.toImageDataUrl(imgData);
                     img.className = 'img-thumbnail';
                     img.style.maxHeight = '100px';
 
@@ -271,8 +273,8 @@
             }
         }
 
-        function addImageToPreview(base64Str) {
-            pendingImages.push(base64Str);
+        function addImageToPreview(imgData) {
+            pendingImages.push(imgData);
             renderPreviews();
             updateRequired();
         }
@@ -289,8 +291,7 @@
             if (!file || !file.type.startsWith('image/')) return;
             const reader = new FileReader();
             reader.onload = (e) => {
-                const base64 = e.target.result.split(',')[1];
-                addImageToPreview(base64);
+                addImageToPreview(payloadHelper.parseImageDataUrl(e.target.result, file.type));
             };
             reader.readAsDataURL(file);
         }
@@ -377,15 +378,11 @@
                     if (!isNaN(numCtx)) options.num_ctx = numCtx;
                 }
 
-                const body = {
-                    model: pageData.dataset.model,
-                    messages: history,
-                    stream: true,
-                    options: Object.keys(options).length > 0 ? options : undefined
-                };
+                const { endpoint, body } = payloadHelper.buildChatRequest('ollama', pageData.dataset.model, history, true);
+                if (Object.keys(options).length > 0) body.options = options;
                 if (!isOpenAIProvider) body.think = document.getElementById('thinking').checked;
 
-                const response = await fetch('/api/chat', {
+                const response = await fetch(endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(body),

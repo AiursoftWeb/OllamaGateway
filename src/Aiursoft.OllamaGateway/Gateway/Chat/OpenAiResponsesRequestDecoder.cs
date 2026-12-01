@@ -152,8 +152,9 @@ public sealed class OpenAiResponsesRequestDecoder : IChatRequestDecoder
                     parts.Add(new GatewayTextContent(ChatRequestDecoding.StringValue(item["text"])));
                     break;
                 case "input_image":
-                    var source = ChatRequestDecoding.StringValue(item["image_url"] ?? item["url"]);
-                    var detail = ChatRequestDecoding.StringValue(item["detail"], null!);
+                    var imageUrlObject = item["image_url"] as JsonObject;
+                    var source = ChatRequestDecoding.StringValue(imageUrlObject?["url"] ?? item["image_url"] ?? item["url"]);
+                    var detail = ChatRequestDecoding.StringValue(item["detail"] ?? imageUrlObject?["detail"], null!);
                     var (data, mediaType, isUrl) = ChatRequestDecoding.DecodeImage(source);
                     parts.Add(new GatewayImageContent(data, mediaType, isUrl, detail));
                     break;
@@ -187,5 +188,4 @@ public sealed class OpenAiResponsesRequestDecoder : IChatRequestDecoder
         if (item["summary"] is not JsonArray summary) return string.Empty;
         return string.Join("\n", summary.Select(part => ChatRequestDecoding.StringValue(part?["text"] ?? part)));
     }
-
 }

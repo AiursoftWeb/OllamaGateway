@@ -125,6 +125,42 @@ internal static class ChatRequestDecoding
         var metadata = source["data:".Length..comma];
         var semicolon = metadata.IndexOf(';');
         var mediaType = semicolon < 0 ? metadata : metadata[..semicolon];
-        return (source[(comma + 1)..], string.IsNullOrWhiteSpace(mediaType) ? null : mediaType, false);
+        var data = source[(comma + 1)..];
+        var resolvedMediaType = string.IsNullOrWhiteSpace(mediaType) ? SniffImageMediaType(data) : mediaType;
+        return (data, resolvedMediaType, false);
+    }
+
+    public static (string Data, string? MediaType, bool IsUrl) DecodeBase64OrDataUriImage(
+        string source,
+        string? explicitMediaType = null)
+    {
+        if (source.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+        {
+            var (data, mediaType, isUrl) = DecodeImage(source);
+            var resolved = !string.IsNullOrWhiteSpace(explicitMediaType) ? explicitMediaType : mediaType;
+            return (data, resolved, isUrl);
+        }
+
+        if (source.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+            source.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        {
+            return (source, explicitMediaType, true);
+        }
+
+        var inferredMediaType = !string.IsNullOrWhiteSpace(explicitMediaType)
+            ? explicitMediaType
+            : SniffImageMediaType(source);
+        return (source, inferredMediaType, false);
+    }
+
+    public static string? SniffImageMediaType(string base64)
+    {
+        if (string.IsNullOrWhiteSpace(base64)) return null;
+        var trimmed = base64.AsSpan().TrimStart();
+        if (trimmed.StartsWith("iVBOR", StringComparison.Ordinal)) return "image/png";
+        if (trimmed.StartsWith("/9j/", StringComparison.Ordinal)) return "image/jpeg";
+        if (trimmed.StartsWith("R0lGOD", StringComparison.Ordinal)) return "image/gif";
+        if (trimmed.StartsWith("UklGR", StringComparison.Ordinal)) return "image/webp";
+        return null;
     }
 }

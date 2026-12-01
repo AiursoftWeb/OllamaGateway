@@ -15,4 +15,14 @@ public class FrontendResourcesTests : TestBase
         Assert.AreEqual(contentType, response.Content.Headers.ContentType?.MediaType);
         Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
     }
+
+    [TestMethod]
+    public async Task ServesChatPlaygroundPayloadScript()
+    {
+        var response = await Http.GetAsync("/js/chat-playground-payload.js");
+        response.EnsureSuccessStatusCode();
+        Assert.AreEqual("text/javascript", response.Content.Headers.ContentType?.MediaType);
+        var script = await response.Content.ReadAsStringAsync();
+        StringAssert.Contains(script, "ChatPlaygroundPayload");
+    }
 }

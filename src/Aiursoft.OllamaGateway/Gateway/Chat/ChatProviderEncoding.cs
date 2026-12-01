@@ -202,15 +202,19 @@ internal static class ChatProviderEncoding
 
         if (images.Count > 0)
         {
-            var content = new JsonArray
+            var content = new JsonArray();
+            if (!string.IsNullOrEmpty(text))
             {
-                new JsonObject { ["type"] = "text", ["text"] = text }
-            };
+                content.Add(new JsonObject { ["type"] = "text", ["text"] = text });
+            }
             foreach (var image in images)
             {
+                var mediaType = !string.IsNullOrWhiteSpace(image.MediaType)
+                    ? image.MediaType
+                    : ChatRequestDecoding.SniffImageMediaType(image.Data) ?? "image/png";
                 var url = image.IsUrl
                     ? image.Data
-                    : $"data:{image.MediaType ?? "image/png"};base64,{image.Data}";
+                    : $"data:{mediaType};base64,{image.Data}";
                 var imageUrl = new JsonObject { ["url"] = url };
                 if (!string.IsNullOrWhiteSpace(image.Detail)) imageUrl["detail"] = image.Detail;
                 content.Add(new JsonObject

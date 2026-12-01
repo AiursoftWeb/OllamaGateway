@@ -118,6 +118,22 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
             if (node is not JsonObject message) continue;
             message["content"] ??= string.Empty;
             message["role"] ??= "user";
+            if (message["content"] is not JsonArray parts) continue;
+            foreach (var part in parts.OfType<JsonObject>())
+            {
+                if (ChatRequestDecoding.StringValue(part["type"]) == "image_url" &&
+                    part["image_url"] is JsonValue urlValue)
+                {
+                    var normalized = new JsonObject { ["url"] = ChatRequestDecoding.StringValue(urlValue) };
+                    var detail = ChatRequestDecoding.StringValue(part["detail"], null!);
+                    if (!string.IsNullOrWhiteSpace(detail))
+                    {
+                        normalized["detail"] = detail;
+                        part.Remove("detail");
+                    }
+                    part["image_url"] = normalized;
+                }
+            }
         }
     }
 
