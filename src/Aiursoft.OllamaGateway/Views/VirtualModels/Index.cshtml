@@ -53,13 +53,15 @@
                             var isAllBanned = banTimes.Any() && banTimes.All(t => t != null && t > DateTime.UtcNow);
                             var maxBanTime = banTimes.Where(t => t != null).Max();
 
-                            var status = isAllBanned ? "Banned" :
-                                         backends.Any(b => b.IsReady && b.Enabled) ? "Ready" : 
-                                         backends.Any(b => b.IsHealthy && b.Enabled) ? "Healthy" : "Down";
-                            var badgeClass = status == "Banned" ? "bg-danger" : status == "Ready" ? "bg-success" : status == "Healthy" ? "bg-info" : "bg-danger";
+                            var isReady = !isAllBanned && backends.Any(b => b.IsReady && b.Enabled);
+                            var isHealthy = !isAllBanned && !isReady && backends.Any(b => b.IsHealthy && b.Enabled);
+                            var statusText = isAllBanned ? Localizer["Banned"].Value :
+                                             isReady ? Localizer["Ready"].Value :
+                                             isHealthy ? Localizer["Healthy"].Value : Localizer["Down"].Value;
+                            var badgeClass = isAllBanned ? "bg-danger" : isReady ? "bg-success" : isHealthy ? "bg-info" : "bg-danger";
                             <tr>
                                 <td>
-                                    <span class="badge @badgeClass me-1" title="@Localizer[status]">
+                                    <span class="badge @badgeClass me-1" title="@statusText">
                                         @if (isAllBanned && maxBanTime.HasValue)
                                         {
                                             <text>@Localizer["Banned (Till"] </text>
@@ -68,7 +70,7 @@
                                         }
                                         else
                                         {
-                                            @Localizer[status]
+                                            @statusText
                                         }
                                     </span>
                                     <strong>@m.Name</strong>
