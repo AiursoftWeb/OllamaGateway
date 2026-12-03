@@ -66,6 +66,7 @@ public sealed class BackendMonitoringService(BackendMonitor monitor, BackendMoni
                                 ? snapshot.OfflineSince!.Value : snapshot.LastFailure ?? clock.GetUtcNow(),
                             Content = Describe(snapshot, rule, config),
                             InvestigateUrl = providerUrl,
+                            ReferenceUrl = "https://worknote.aiursoft.com/AlertRunbooks/OllamaGatewayBackendHealth.html",
                             Metadata = new JObject { ["source"] = Source, ["modelKey"] = key,
                                 ["provider"] = snapshot.ProviderName, ["model"] = snapshot.Key.Model }
                         });
