@@ -39,6 +39,9 @@
   <data name="How to configure" xml:space="preserve">
     <value>Как настроить</value>
   </data>
+  <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
+    <value>В режиме «Принудительное переопределение» заданное значение имеет приоритет над значением клиента при каждом обращении к бэкенду, включая прямую маршрутизацию запросов одного и того же диалекта. В режиме «По умолчанию, если не задано» заданное усилие рассуждений подставляется только в том случае, если клиент его не указал, при этом сохраняются явно заданные значения клиента, такие как xhigh. Попытки отката используют собственные настройки вновь выбранного бэкенда.</value>
+  </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>Другие совместимые провайдеры</value>
   </data>

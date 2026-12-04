@@ -39,6 +39,9 @@
   <data name="How to configure" xml:space="preserve">
     <value>구성 방법</value>
   </data>
+  <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
+    <value>Force override 모드에서는 모든 백엔드 시도, 동일한 다이얼렉트의 직접 전달을 포함하여, 구성된 값이 클라이언트보다 우선합니다. Default when unset 모드에서는 클라이언트가 추론 노력을 생략한 경우에만 구성된 추론 노력이 주입되며, xhigh와 같은 명시적인 클라이언트 값은 보존됩니다. 폴백 시도는 새로 선택된 백엔드 자체의 설정을 사용합니다.</value>
+  </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>기타 호환 제공업체</value>
   </data>

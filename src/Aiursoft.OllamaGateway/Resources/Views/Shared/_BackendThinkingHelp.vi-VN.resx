@@ -39,6 +39,9 @@
   <data name="How to configure" xml:space="preserve">
     <value>Cách cấu hình</value>
   </data>
+  <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
+    <value>Ở chế độ ghi đè bắt buộc (Force override), giá trị đã cấu hình sẽ ưu tiên hơn giá trị từ client trong mọi lần thử backend, bao gồm cả chuyển tiếp trực tiếp cùng phương ngữ. Ở chế độ mặc định khi chưa đặt (Default when unset), mức độ suy luận đã cấu hình chỉ được chèn vào khi client bỏ qua nó, giữ nguyên các giá trị client tường minh như xhigh. Các lần thử dự phòng sẽ sử dụng cài đặt riêng của backend mới được chọn.</value>
+  </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>Các nhà cung cấp tương thích khác</value>
   </data>

@@ -39,6 +39,9 @@
   <data name="How to configure" xml:space="preserve">
     <value>如何設定</value>
   </data>
+  <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
+    <value>在強制覆寫（Force override）模式下，已設定的值在每次後端嘗試中都會優於客戶端，包括同方言的直接轉發。在未設定時預設（Default when unset）模式下，僅當客戶端未指定時，才會注入已設定的推理努力值，以保留客戶端明確指定的值（例如 xhigh）。回退嘗試將使用新選定後端自身的設定。</value>
+  </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>其他相容供應商</value>
   </data>

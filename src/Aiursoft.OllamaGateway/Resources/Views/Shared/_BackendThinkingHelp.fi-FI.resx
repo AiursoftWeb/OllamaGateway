@@ -39,6 +39,9 @@
   <data name="How to configure" xml:space="preserve">
     <value>Miten määritetään</value>
   </data>
+  <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
+    <value>Force override -tilassa määritetty arvo voittaa asiakkaan jokaisessa backend-yrityksessä, mukaan lukien saman dialektin suora lähetys. Default when unset -tilassa määritetty päättelypanos lisätään vain, jos asiakas jättää sen pois, säilyttäen näin asiakkaan eksplisiittiset arvot, kuten xhigh. Varajärjestelmän yritykset käyttävät uuden backendin omia asetuksia.</value>
+  </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>Muut yhteensopivat palveluntarjoajat</value>
   </data>

@@ -39,6 +39,9 @@
   <data name="How to configure" xml:space="preserve">
     <value>วิธีกำหนดค่า</value>
   </data>
+  <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
+    <value>ในโหมด Force override ค่าที่ตั้งค่าไว้จะชนะค่าจากไคลเอนต์ในทุกการพยายามเชื่อมต่อ backend รวมถึงการส่งต่อโดยตรงภายใน dialect เดียวกัน ในโหมด Default when unset ค่าความพยายามในการให้เหตุผลที่ตั้งค่าไว้จะถูกฉีดเข้าเฉพาะเมื่อไคลเอนต์ไม่ได้ระบุไว้ โดยยังคงรักษาค่าที่ไคลเอนต์ระบุไว้อย่างชัดเจน เช่น xhigh การพยายามเชื่อมต่อแบบ fallback จะใช้ค่าที่ตั้งค่าไว้ของ backend ที่เลือกใหม่เอง</value>
+  </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>ผู้ให้บริการอื่นที่เข้ากันได้</value>
   </data>
