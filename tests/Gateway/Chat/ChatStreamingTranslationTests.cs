@@ -375,6 +375,87 @@ public class ChatStreamingTranslationTests
         Assert.IsTrue(JsonNode.DeepEquals(JsonNode.Parse(data), JsonNode.Parse(output.Split('\n').Single(line => line.StartsWith("data: ", StringComparison.Ordinal))[6..])));
     }
 
+    [TestMethod]
+    public async Task OpenAiResponsesBuffered_FallsBackToReasoningTextContent_WhenSummaryEmpty()
+    {
+        const string json = """
+            {
+              "id": "resp_1",
+              "model": "glm-local",
+              "status": "completed",
+              "output": [
+                {
+                  "type": "reasoning",
+                  "summary": [],
+                  "content": [
+                    { "type": "reasoning_text", "text": "step 1 " },
+                    { "type": "reasoning_text", "text": "step 2" }
+                  ]
+                },
+                {
+                  "type": "message",
+                  "role": "assistant",
+                  "content": [{ "type": "output_text", "text": "26" }]
+                }
+              ],
+              "usage": { "input_tokens": 10, "output_tokens": 20 }
+            }
+            """;
+        await using var source = new MemoryStream(Encoding.UTF8.GetBytes(json));
+        var context = Context();
+        await new OllamaChatClientResponseWriter().WriteTranslatedAsync(
+            new OpenAiResponsesProviderResponseDecoder().DecodeAsync(source, false, CancellationToken.None),
+            Model(), false, context.Response, CancellationToken.None);
+
+        var response = JsonNode.Parse(await Body(context));
+        Assert.AreEqual("step 1 step 2", response?["message"]?["thinking"]?.ToString());
+        Assert.AreEqual("26", response?["message"]?["content"]?.ToString());
+    }
+
+    [TestMethod]
+    public async Task OpenAiResponsesBuffered_PrefersSummaryOverReasoningTextWithoutDuplication()
+    {
+        const string json = """
+            {
+              "id": "resp_2",
+              "model": "glm-local",
+              "status": "completed",
+              "output": [
+                {
+                  "type": "reasoning",
+                  "summary": [{ "type": "summary_text", "text": "clean summary" }],
+                  "content": [{ "type": "reasoning_text", "text": "raw duplicate" }]
+                },
+                {
+                  "type": "message",
+                  "role": "assistant",
+                  "content": [{ "type": "output_text", "text": "ok" }]
+                }
+              ]
+            }
+            """;
+        await using var source = new MemoryStream(Encoding.UTF8.GetBytes(json));
+        var events = new List<GatewayChatEvent>();
+        await foreach (var item in new OpenAiResponsesProviderResponseDecoder().DecodeAsync(source, false, CancellationToken.None))
+            events.Add(item);
+
+        Assert.AreEqual("clean summary", string.Concat(events.OfType<GatewayReasoningDelta>().Select(e => e.Text)));
+    }
+
+    [TestMethod]
+    public async Task ResponsesWire_Buffered_LogsReasoningTextWhenSummaryEmpty()
+    {
+        const string json = """{"id":"resp_3","model":"physical","output":[{"type":"reasoning","summary":[],"content":[{"type":"reasoning_text","text":"deep thought"}]},{"type":"message","content":[{"type":"output_text","text":"42"}]}]}""";
+        using var response = ResponsesWireResponse(json, false);
+        var context = Context();
+        var log = new RequestLogContext();
+        await new OpenAiResponsesWireResponseWriter(new GatewayRequestTracker(log, null!, null!, null!), log)
+            .WriteAsync(response, Model(), false, context);
+
+        Assert.AreEqual("deep thought", log.Log.Thinking);
+        Assert.AreEqual("42", log.Log.Answer);
+    }
+
     private static DefaultHttpContext Context(bool summaryCompatibility = false)
     {
         var context = new DefaultHttpContext();

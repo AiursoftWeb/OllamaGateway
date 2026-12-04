@@ -169,10 +169,29 @@ public sealed class OpenAiResponsesWireResponseWriter(GatewayRequestTracker trac
                             answer.Append(ChatRequestDecoding.StringValue(part?["text"]));
                     }
                 }
-                else if (type == "reasoning" && item?["summary"] is JsonArray summary)
+                else if (type == "reasoning")
                 {
-                    foreach (var part in summary)
-                        reasoning.Append(ChatRequestDecoding.StringValue(part?["text"]));
+                    var observedSummary = false;
+                    if (item?["summary"] is JsonArray summary)
+                    {
+                        foreach (var part in summary)
+                        {
+                            var text = ChatRequestDecoding.StringValue(part?["text"]);
+                            if (!string.IsNullOrEmpty(text))
+                            {
+                                observedSummary = true;
+                                reasoning.Append(text);
+                            }
+                        }
+                    }
+                    if (!observedSummary && item?["content"] is JsonArray reasoningContent)
+                    {
+                        foreach (var part in reasoningContent)
+                        {
+                            if (ChatRequestDecoding.StringValue(part?["type"]) != "reasoning_text") continue;
+                            reasoning.Append(ChatRequestDecoding.StringValue(part?["text"]));
+                        }
+                    }
                 }
             }
         }

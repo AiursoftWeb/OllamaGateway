@@ -168,10 +168,26 @@ public sealed class OpenAiResponsesProviderResponseDecoder : IChatProviderRespon
                         }
                         break;
                     case "reasoning":
+                        var emittedSummary = false;
                         if (item?["summary"] is JsonArray summary)
                         {
                             foreach (var part in summary)
                             {
+                                var text = ChatRequestDecoding.StringValue(part?["text"]);
+                                if (!string.IsNullOrEmpty(text))
+                                {
+                                    emittedSummary = true;
+                                    yield return new GatewayReasoningDelta(text);
+                                }
+                            }
+                        }
+                        // Some local Responses engines (e.g. vLLM) emit reasoning text in item.content
+                        // with type "reasoning_text" while leaving item.summary empty.
+                        if (!emittedSummary && item?["content"] is JsonArray reasoningContent)
+                        {
+                            foreach (var part in reasoningContent)
+                            {
+                                if (ChatRequestDecoding.StringValue(part?["type"]) != "reasoning_text") continue;
                                 var text = ChatRequestDecoding.StringValue(part?["text"]);
                                 if (!string.IsNullOrEmpty(text)) yield return new GatewayReasoningDelta(text);
                             }

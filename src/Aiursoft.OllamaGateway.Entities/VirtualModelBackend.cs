@@ -15,6 +15,24 @@ public enum BackendProtocol
     OpenAiResponses = 2
 }
 
+/// <summary>
+/// Controls how <see cref="VirtualModelBackend.ReasoningEffortOverride"/> is applied
+/// when dispatching requests to OpenAI Chat Completions or Responses backends.
+/// </summary>
+public enum ReasoningEffortOverrideMode
+{
+    /// <summary>
+    /// Always overwrite the client's reasoning effort (including same-dialect requests).
+    /// </summary>
+    ForceOverride = 0,
+
+    /// <summary>
+    /// Only inject the configured reasoning effort when the client did not specify one.
+    /// Ideal for giving Open WebUI a high default while preserving Copilot CLI's explicit --effort=xhigh.
+    /// </summary>
+    DefaultWhenUnset = 1
+}
+
 [ExcludeFromCodeCoverage]
 public class VirtualModelBackend
 {
@@ -38,6 +56,8 @@ public class VirtualModelBackend
 
     [MaxLength(100)]
     public string? ReasoningEffortOverride { get; set; }
+
+    public ReasoningEffortOverrideMode ReasoningEffortMode { get; set; } = ReasoningEffortOverrideMode.ForceOverride;
 
     public int Priority { get; set; }
 

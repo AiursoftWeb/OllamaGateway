@@ -166,7 +166,13 @@
                                         </td>
                                         <td>
                                             <span class="backend-effort-unavailable text-muted small" hidden="@(!isOllama)">@Localizer["Not applicable"]</span>
-                                            <input name="reasoningEffortOverride" form="@updateFormId" value="@b.ReasoningEffortOverride" class="form-control form-control-sm backend-reasoning-override" style="min-width: 150px;" maxlength="100" aria-label="@Localizer["Reasoning Effort Override"]" placeholder="@Localizer["Do not override"]" hidden="@isOllama" disabled="@isOllama" />
+                                            <div class="input-group input-group-sm backend-effort-settings" style="min-width: 240px;" hidden="@isOllama">
+                                                <select name="reasoningEffortMode" form="@updateFormId" class="form-select form-select-sm backend-reasoning-mode" style="max-width: 145px;" aria-label="@Localizer["Reasoning Effort Mode"]" hidden="@isOllama" disabled="@isOllama">
+                                                    <option value="0" selected="@(b.ReasoningEffortMode == ReasoningEffortOverrideMode.ForceOverride)">@Localizer["Force override"]</option>
+                                                    <option value="1" selected="@(b.ReasoningEffortMode == ReasoningEffortOverrideMode.DefaultWhenUnset)">@Localizer["Default when unset"]</option>
+                                                </select>
+                                                <input name="reasoningEffortOverride" form="@updateFormId" value="@b.ReasoningEffortOverride" class="form-control form-control-sm backend-reasoning-override" style="min-width: 95px;" maxlength="100" aria-label="@Localizer["Reasoning Effort Override"]" placeholder="@Localizer["Do not override"]" hidden="@isOllama" disabled="@isOllama" />
+                                            </div>
                                         </td>
                                         <td><input type="number" name="priority" form="@updateFormId" value="@b.Priority" class="form-control form-control-sm" style="width: 70px;" aria-label="@Localizer["Priority"]" /></td>
                                         <td><input type="number" name="weight" form="@updateFormId" value="@b.Weight" class="form-control form-control-sm" style="width: 70px;" aria-label="@Localizer["Weight"]" /></td>
@@ -254,7 +260,13 @@
                         </div>
                         <div class="col-md-6 backend-effort-settings" hidden="@(Model.Protocol == BackendProtocol.OllamaNative)">
                             <label class="form-label small mb-1">@Localizer["Reasoning Effort Override"]</label><button type="button" class="btn btn-link btn-sm p-0 ms-1" data-bs-toggle="modal" data-bs-target="#backend-thinking-help" aria-label="@Localizer["Thinking settings help"]"><i data-lucide="help-circle" style="width:14px;height:14px;"></i></button>
-                            <input name="reasoningEffortOverride" class="form-control form-control-sm backend-reasoning-override" maxlength="100" aria-label="@Localizer["Reasoning Effort Override"]" placeholder="@Localizer["Do not override"]" hidden="@(Model.Protocol == BackendProtocol.OllamaNative)" disabled="@(Model.Protocol == BackendProtocol.OllamaNative)" />
+                            <div class="input-group input-group-sm">
+                                <select name="reasoningEffortMode" class="form-select form-select-sm backend-reasoning-mode" style="max-width: 165px;" aria-label="@Localizer["Reasoning Effort Mode"]" hidden="@(Model.Protocol == BackendProtocol.OllamaNative)" disabled="@(Model.Protocol == BackendProtocol.OllamaNative)">
+                                    <option value="0">@Localizer["Force override"]</option>
+                                    <option value="1">@Localizer["Default when unset"]</option>
+                                </select>
+                                <input name="reasoningEffortOverride" class="form-control form-control-sm backend-reasoning-override" maxlength="100" aria-label="@Localizer["Reasoning Effort Override"]" placeholder="@Localizer["Do not override"]" hidden="@(Model.Protocol == BackendProtocol.OllamaNative)" disabled="@(Model.Protocol == BackendProtocol.OllamaNative)" />
+                            </div>
                         </div>
                         <div class="col-12 text-end d-flex align-items-end">
                             <button type="submit" class="btn btn-sm btn-success w-100">@Localizer["Add Backend"]</button>

@@ -748,6 +748,93 @@ public class ChatRequestCompilerTests
         _ => throw new ArgumentOutOfRangeException(nameof(target), target, null)
     };
 
+    [TestMethod]
+    [DataRow(ProtocolDialect.OpenAiChatCompletions, BackendProtocol.OpenAiChatCompletions)]
+    [DataRow(ProtocolDialect.OpenAiResponses, BackendProtocol.OpenAiResponses)]
+    [DataRow(ProtocolDialect.OpenAiChatCompletions, BackendProtocol.OpenAiResponses)]
+    [DataRow(ProtocolDialect.OpenAiResponses, BackendProtocol.OpenAiChatCompletions)]
+    [DataRow(ProtocolDialect.OllamaNative, BackendProtocol.OpenAiChatCompletions)]
+    [DataRow(ProtocolDialect.OllamaNative, BackendProtocol.OpenAiResponses)]
+    [DataRow(ProtocolDialect.AnthropicMessages, BackendProtocol.OpenAiChatCompletions)]
+    [DataRow(ProtocolDialect.AnthropicMessages, BackendProtocol.OpenAiResponses)]
+    public async Task OpenAiBackend_DefaultWhenUnsetMode_AppliesOnlyWhenClientOmitsEffort(ProtocolDialect source, BackendProtocol target)
+    {
+        var unsetRaw = source == ProtocolDialect.OpenAiResponses
+            ? """{"model":"virtual","input":"hi"}"""
+            : """{"model":"virtual","messages":[{"role":"user","content":"hi"}]}""";
+        var backend = Backend(ProviderType.OpenAI, "physical");
+        backend.Protocol = target;
+        backend.ReasoningEffortOverride = "high";
+        backend.ReasoningEffortMode = ReasoningEffortOverrideMode.DefaultWhenUnset;
+
+        // When client omits effort (e.g. Open WebUI over /api/chat), default "high" is injected.
+        using (var unsetReq = _compiler.CreateProviderRequest(_compiler.Decode(source, unsetRaw), Model(), backend))
+        {
+            var body = JsonNode.Parse(await unsetReq.Content!.ReadAsStringAsync())!;
+            var actual = target == BackendProtocol.OpenAiResponses ? body["reasoning"]?["effort"] : body["reasoning_effort"];
+            Assert.AreEqual("high", actual?.ToString());
+        }
+
+        // When client explicitly specifies effort (e.g. Copilot CLI --effort=xhigh), it must be preserved.
+        if (source != ProtocolDialect.AnthropicMessages)
+        {
+            var explicitRaw = source switch
+            {
+                ProtocolDialect.OpenAiResponses => """{"model":"virtual","input":"hi","reasoning":{"effort":"xhigh"}}""",
+                ProtocolDialect.OllamaNative => """{"model":"virtual","messages":[{"role":"user","content":"hi"}],"think":"xhigh"}""",
+                _ => """{"model":"virtual","messages":[{"role":"user","content":"hi"}],"reasoning_effort":"xhigh"}"""
+            };
+            using var explicitReq = _compiler.CreateProviderRequest(_compiler.Decode(source, explicitRaw), Model(), backend);
+            var body = JsonNode.Parse(await explicitReq.Content!.ReadAsStringAsync())!;
+            var actual = target == BackendProtocol.OpenAiResponses ? body["reasoning"]?["effort"] : body["reasoning_effort"];
+            Assert.AreEqual("xhigh", actual?.ToString());
+        }
+    }
+
+    [TestMethod]
+    [DataRow(ProtocolDialect.OllamaNative)]
+    [DataRow(ProtocolDialect.OpenAiChatCompletions)]
+    [DataRow(ProtocolDialect.AnthropicMessages)]
+    public async Task OpenAiResponsesBackend_CrossDialect_RequestsAutoReasoningSummaryWhenReasoningActive(ProtocolDialect source)
+    {
+        const string raw = """{"model":"virtual","messages":[{"role":"user","content":"hi"}]}""";
+        var backend = Backend(ProviderType.OpenAI, "physical");
+        backend.Protocol = BackendProtocol.OpenAiResponses;
+
+        // Plain non-reasoning request without override must not invent a reasoning object.
+        using (var plainReq = _compiler.CreateProviderRequest(_compiler.Decode(source, raw), Model(), backend))
+        {
+            var plainBody = JsonNode.Parse(await plainReq.Content!.ReadAsStringAsync())!;
+            Assert.IsNull(plainBody["reasoning"]);
+        }
+
+        // Active reasoning depth requests summary="auto" so cross-dialect clients (like Open WebUI) receive thoughts.
+        backend.ReasoningEffortOverride = "high";
+        backend.ReasoningEffortMode = ReasoningEffortOverrideMode.DefaultWhenUnset;
+        using (var highReq = _compiler.CreateProviderRequest(_compiler.Decode(source, raw), Model(), backend))
+        {
+            var highBody = JsonNode.Parse(await highReq.Content!.ReadAsStringAsync())!;
+            Assert.AreEqual("high", highBody["reasoning"]?["effort"]?.ToString());
+            Assert.AreEqual("auto", highBody["reasoning"]?["summary"]?.ToString());
+        }
+
+        // Disabled thinking or effort="none" must not request summaries.
+        backend.OpenAiThinkOverride = false;
+        using (var offReq = _compiler.CreateProviderRequest(_compiler.Decode(source, raw), Model(), backend))
+        {
+            var offBody = JsonNode.Parse(await offReq.Content!.ReadAsStringAsync())!;
+            Assert.IsNull(offBody["reasoning"]?["summary"]);
+        }
+
+        backend.OpenAiThinkOverride = null;
+        backend.ReasoningEffortOverride = "none";
+        using (var noneReq = _compiler.CreateProviderRequest(_compiler.Decode(source, raw), Model(), backend))
+        {
+            var noneBody = JsonNode.Parse(await noneReq.Content!.ReadAsStringAsync())!;
+            Assert.IsNull(noneBody["reasoning"]?["summary"]);
+        }
+    }
+
     private static VirtualModel Model(float? temperature = null, float? repeatPenalty = null)
     {
         return new VirtualModel

@@ -176,6 +176,82 @@ public class VirtualModelsControllerTests : TestBase
     }
 
     [TestMethod]
+    public async Task CreateAddAndUpdateBackend_PersistsReasoningEffortModeAndClearsForOllama()
+    {
+        await LoginAsAdmin();
+        var name = $"effort-mode-{Guid.NewGuid():N}:latest";
+        int providerId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var provider = new OllamaProvider { Name = "Effort mode provider", BaseUrl = "https://example.test", ProviderType = ProviderType.OpenAI };
+            db.OllamaProviders.Add(provider);
+            await db.SaveChangesAsync();
+            providerId = provider.Id;
+        }
+
+        var created = await PostForm("/VirtualModels/Create", new Dictionary<string, string>
+        {
+            ["Name"] = name,
+            ["ProviderId"] = providerId.ToString(),
+            ["UnderlyingModel"] = "one",
+            ["Protocol"] = "2",
+            ["ReasoningEffortOverride"] = "high",
+            ["ReasoningEffortMode"] = "1"
+        });
+        Assert.AreEqual(HttpStatusCode.Found, created.StatusCode);
+
+        int modelId;
+        int backendId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var model = await db.VirtualModels.Include(m => m.VirtualModelBackends).SingleAsync(m => m.Name == name);
+            modelId = model.Id;
+            var first = model.VirtualModelBackends.Single();
+            backendId = first.Id;
+            Assert.AreEqual("high", first.ReasoningEffortOverride);
+            Assert.AreEqual(ReasoningEffortOverrideMode.DefaultWhenUnset, first.ReasoningEffortMode);
+        }
+
+        var added = await PostForm($"/VirtualModels/AddBackend/{modelId}", new Dictionary<string, string>
+        {
+            ["providerId"] = providerId.ToString(),
+            ["underlyingModel"] = "two",
+            ["protocol"] = "1",
+            ["reasoningEffortOverride"] = "medium",
+            ["reasoningEffortMode"] = "1"
+        }, tokenUrl: $"/VirtualModels/Edit/{modelId}");
+        Assert.AreEqual(HttpStatusCode.Found, added.StatusCode);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var second = await db.VirtualModelBackends.SingleAsync(b => b.VirtualModelId == modelId && b.UnderlyingModelName == "two");
+            Assert.AreEqual("medium", second.ReasoningEffortOverride);
+            Assert.AreEqual(ReasoningEffortOverrideMode.DefaultWhenUnset, second.ReasoningEffortMode);
+        }
+
+        // Switching to OllamaNative resets both ReasoningEffortOverride and ReasoningEffortMode.
+        var toOllama = await PostForm($"/VirtualModels/UpdateBackend/{backendId}", new Dictionary<string, string>
+        {
+            ["protocol"] = "0",
+            ["priority"] = "1",
+            ["weight"] = "1",
+            ["reasoningEffortOverride"] = "high",
+            ["reasoningEffortMode"] = "1"
+        }, tokenUrl: $"/VirtualModels/Edit/{modelId}");
+        Assert.AreEqual(HttpStatusCode.Found, toOllama.StatusCode);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var backend = await scope.ServiceProvider.GetRequiredService<TemplateDbContext>().VirtualModelBackends.FindAsync(backendId);
+            Assert.IsNull(backend!.ReasoningEffortOverride);
+            Assert.AreEqual(ReasoningEffortOverrideMode.ForceOverride, backend.ReasoningEffortMode);
+        }
+    }
+
+    [TestMethod]
     public async Task GetIndex_Authenticated_ReturnsSuccess()
     {
         await LoginAsAdmin();

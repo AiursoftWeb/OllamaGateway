@@ -212,6 +212,50 @@ public class DashboardControllerTests : TestBase
     }
 
     [TestMethod]
+    public async Task GetMonitor_RendersDefaultWhenUnsetDepthLabel()
+    {
+        await LoginAsAdmin();
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var provider = new OllamaProvider
+        {
+            Name = "default-effort-" + Guid.NewGuid(),
+            BaseUrl = "http://localhost:1",
+            ProviderType = ProviderType.OpenAI,
+            SupportsOpenAiResponses = true
+        };
+        var model = new VirtualModel
+        {
+            Name = $"default-effort-{Guid.NewGuid()}",
+            Type = ModelType.Chat,
+            VirtualModelBackends =
+            [
+                new VirtualModelBackend
+                {
+                    Provider = provider,
+                    UnderlyingModelName = "model-a",
+                    Protocol = BackendProtocol.OpenAiResponses,
+                    ReasoningEffortOverride = "high",
+                    ReasoningEffortMode = ReasoningEffortOverrideMode.DefaultWhenUnset,
+                    Enabled = true,
+                    IsHealthy = true
+                }
+            ]
+        };
+        db.VirtualModels.Add(model);
+        await db.SaveChangesAsync();
+
+        var response = await Http.GetAsync("/Dashboard/Monitor");
+        response.EnsureSuccessStatusCode();
+        var html = System.Net.WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
+        var backendId = model.VirtualModelBackends.Single().Id;
+        var label = Regex.Match(html, $"backend-route-{backendId}'>(.*?)</span></span>", RegexOptions.Singleline).Value;
+        Assert.Contains("Depth: default high", label);
+        var detail = Regex.Match(html, $"data-backend-id=\"{backendId}\">(.*?)</span>", RegexOptions.Singleline).Value;
+        Assert.Contains("explicit client reasoning effort is preserved", detail);
+    }
+
+    [TestMethod]
     public async Task GetGuide_DescribesCurrentSemanticIrArchitecture()
     {
         await LoginAsAdmin();

@@ -33,18 +33,15 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
             ApplyVirtualModelOptions(body, virtualModel);
         else
             ApplyOptions(body, decoded.Request.Options, virtualModel);
-        if (!string.IsNullOrWhiteSpace(backend.ReasoningEffortOverride))
-            body["reasoning_effort"] = backend.ReasoningEffortOverride;
+
+        ApplyReasoningEffort(body, backend);
+
         if (backend.OpenAiThinkOverride.HasValue)
         {
             var templateArguments = body["chat_template_kwargs"] as JsonObject ?? new JsonObject();
             templateArguments["enable_thinking"] = backend.OpenAiThinkOverride.Value;
             body["chat_template_kwargs"] = templateArguments;
         }
-        // Explicit template effort otherwise takes precedence over the standard API field in vLLM.
-        if (!string.IsNullOrWhiteSpace(backend.ReasoningEffortOverride)
-            && body["chat_template_kwargs"] is JsonObject arguments && arguments.ContainsKey("reasoning_effort"))
-            arguments["reasoning_effort"] = backend.ReasoningEffortOverride;
 
         NormalizeMessages(body);
 
@@ -54,6 +51,31 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
         {
             Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json")
         };
+    }
+
+    private static void ApplyReasoningEffort(JsonObject body, VirtualModelBackend backend)
+    {
+        if (string.IsNullOrWhiteSpace(backend.ReasoningEffortOverride)) return;
+
+        if (backend.ReasoningEffortMode == ReasoningEffortOverrideMode.DefaultWhenUnset)
+        {
+            if (!HasClientReasoningEffort(body))
+                body["reasoning_effort"] = backend.ReasoningEffortOverride;
+            return;
+        }
+
+        body["reasoning_effort"] = backend.ReasoningEffortOverride;
+        // Explicit template effort otherwise takes precedence over the standard API field in vLLM.
+        if (body["chat_template_kwargs"] is JsonObject arguments && arguments.ContainsKey("reasoning_effort"))
+            arguments["reasoning_effort"] = backend.ReasoningEffortOverride;
+    }
+
+    private static bool HasClientReasoningEffort(JsonObject body)
+    {
+        if (!string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(body["reasoning_effort"])))
+            return true;
+        return body["chat_template_kwargs"] is JsonObject arguments
+            && !string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(arguments["reasoning_effort"]));
     }
 
     private static JsonObject BuildCrossDialectBody(DecodedChatRequest decoded)
