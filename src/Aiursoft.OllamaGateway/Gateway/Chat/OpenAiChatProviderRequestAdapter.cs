@@ -141,6 +141,17 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
             message["content"] ??= string.Empty;
             message["role"] ??= "user";
             if (message["content"] is not JsonArray parts) continue;
+
+            // Strict upstreams reject empty {"type":"text","text":""} blocks alongside images or other parts.
+            if (parts.OfType<JsonObject>().Any(part => !IsEmptyTextPart(part)))
+            {
+                for (var i = parts.Count - 1; i >= 0; i--)
+                {
+                    if (parts[i] is JsonObject part && IsEmptyTextPart(part))
+                        parts.RemoveAt(i);
+                }
+            }
+
             foreach (var part in parts.OfType<JsonObject>())
             {
                 if (ChatRequestDecoding.StringValue(part["type"]) == "image_url" &&
@@ -158,6 +169,10 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
             }
         }
     }
+
+    private static bool IsEmptyTextPart(JsonObject part) =>
+        ChatRequestDecoding.StringValue(part["type"]) == "text" &&
+        string.IsNullOrEmpty(ChatRequestDecoding.StringValue(part["text"]));
 
     private static void ApplyVirtualModelOptions(JsonObject body, VirtualModel virtualModel)
     {

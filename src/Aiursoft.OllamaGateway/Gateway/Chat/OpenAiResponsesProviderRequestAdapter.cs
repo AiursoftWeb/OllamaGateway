@@ -139,30 +139,18 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         {
             if (message.Role is "system" or "developer") continue;
 
-            var role = string.IsNullOrWhiteSpace(message.Role) ? "user" : message.Role;
             var ordinary = message.Content
                 .Where(part => part is GatewayTextContent or GatewayImageContent)
                 .ToList();
-            var hasImages = ordinary.Any(part => part is GatewayImageContent);
-            var hasNonEmptyText = ordinary
-                .OfType<GatewayTextContent>()
-                .Any(part => !string.IsNullOrEmpty(part.Text));
-            var hasToolItems = message.Content
-                .Any(part => part is GatewayToolCallContent or GatewayToolResultContent);
-
-            // Cross-dialect clients (such as Open WebUI over /api/chat) send assistant tool-call
-            // turns with content: "". Emitting a spurious empty {"type":"message","role":"assistant","content":""}
-            // before function_call causes strict upstream Responses translators (e.g. Claude/Vertex)
-            // to reject the empty text block with 400 (Field required).
-            var shouldEmitMessage = ordinary.Count > 0
-                && (hasImages || hasNonEmptyText || (!hasToolItems && role != "assistant"));
-            if (shouldEmitMessage)
+            // GatewayChatRequestNormalizer guarantees empty text parts are already stripped from
+            // assistant turns, multimodal turns, and tool-call/result turns.
+            if (ordinary.Count > 0)
             {
                 var item = new JsonObject
                 {
                     ["type"] = "message",
-                    ["role"] = role,
-                    ["content"] = BuildContent(ordinary, role)
+                    ["role"] = message.Role,
+                    ["content"] = BuildContent(ordinary, message.Role)
                 };
                 result.Add(item);
             }
@@ -208,9 +196,7 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         }
         foreach (var image in images)
         {
-            var mediaType = !string.IsNullOrWhiteSpace(image.MediaType)
-                ? image.MediaType
-                : ChatRequestDecoding.SniffImageMediaType(image.Data) ?? "image/png";
+            var mediaType = string.IsNullOrWhiteSpace(image.MediaType) ? "image/png" : image.MediaType;
             content.Add(new JsonObject
             {
                 ["type"] = "input_image",

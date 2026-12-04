@@ -8,7 +8,8 @@ public sealed class ChatRequestCompiler(
 {
     public DecodedChatRequest Decode(ProtocolDialect clientDialect, string body)
     {
-        return requestDecoders.Single(decoder => decoder.Dialect == clientDialect).Decode(body);
+        var decoded = requestDecoders.Single(decoder => decoder.Dialect == clientDialect).Decode(body);
+        return GatewayChatRequestNormalizer.Normalize(decoded);
     }
 
     public HttpRequestMessage CreateProviderRequest(

@@ -209,9 +209,7 @@ internal static class ChatProviderEncoding
             }
             foreach (var image in images)
             {
-                var mediaType = !string.IsNullOrWhiteSpace(image.MediaType)
-                    ? image.MediaType
-                    : ChatRequestDecoding.SniffImageMediaType(image.Data) ?? "image/png";
+                var mediaType = string.IsNullOrWhiteSpace(image.MediaType) ? "image/png" : image.MediaType;
                 var url = image.IsUrl
                     ? image.Data
                     : $"data:{mediaType};base64,{image.Data}";
