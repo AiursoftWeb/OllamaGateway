@@ -107,7 +107,13 @@
                         </div>
                         <div class="mb-3 backend-effort-settings" hidden="@(Model.Protocol == BackendProtocol.OllamaNative)">
                             <label asp-for="ReasoningEffortOverride" class="form-label">@Localizer["Reasoning Effort Override"]</label><button type="button" class="btn btn-link btn-sm p-0 ms-1" data-bs-toggle="modal" data-bs-target="#backend-thinking-help" aria-label="@Localizer["Thinking settings help"]"><i data-lucide="help-circle" style="width:14px;height:14px;"></i></button>
-                            <input asp-for="ReasoningEffortOverride" class="form-control backend-reasoning-override" aria-label="@Localizer["Reasoning Effort Override"]" placeholder="@Localizer["Do not override"]" hidden="@(Model.Protocol == BackendProtocol.OllamaNative)" disabled="@(Model.Protocol == BackendProtocol.OllamaNative)" />
+                            <div class="input-group">
+                                <select asp-for="ReasoningEffortMode" class="form-select backend-reasoning-mode" style="max-width: 190px;" aria-label="@Localizer["Reasoning Effort Mode"]" hidden="@(Model.Protocol == BackendProtocol.OllamaNative)" disabled="@(Model.Protocol == BackendProtocol.OllamaNative)">
+                                    <option value="0">@Localizer["Force override"]</option>
+                                    <option value="1">@Localizer["Default when unset"]</option>
+                                </select>
+                                <input asp-for="ReasoningEffortOverride" class="form-control backend-reasoning-override" aria-label="@Localizer["Reasoning Effort Override"]" placeholder="@Localizer["Do not override"]" hidden="@(Model.Protocol == BackendProtocol.OllamaNative)" disabled="@(Model.Protocol == BackendProtocol.OllamaNative)" />
+                            </div>
                             <span asp-validation-for="OllamaThinkOverride" class="text-danger"></span>
                             <span asp-validation-for="ReasoningEffortOverride" class="text-danger"></span>
                         </div>

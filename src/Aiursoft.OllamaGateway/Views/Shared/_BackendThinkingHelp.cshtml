@@ -8,7 +8,7 @@
             <div class="modal-body">
                 <h6>@Localizer["What is forwarded or overridden?"]</h6>
                 <p>@Localizer["Do not override leaves that setting to the client, or to the upstream default when absent. Same-dialect requests retain their original fields; cross-dialect requests use the gateway's protocol translation."]</p>
-                <p>@Localizer["A configured override wins over the client on every backend attempt, including same-dialect direct forwarding. Fallback attempts use the newly selected backend's own settings."]</p>
+                <p>@Localizer["In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend's own settings."]</p>
                 <h6>@Localizer["Thinking switch"]</h6>
                 <p>@Localizer["For Ollama-native backends, Force on or Force off sends boolean think. For OpenAI Chat or Responses backends, it writes chat_template_kwargs.enable_thinking. Other template arguments are preserved. This is a vLLM-style extension, not a universal OpenAI switch; leave it unconfigured for providers that do not support it."]</p>
                 <h6>@Localizer["Reasoning depth"]</h6>

@@ -39,6 +39,8 @@ public class CreateViewModel : UiStackLayoutViewModel
     [MaxLength(100)]
     public string? ReasoningEffortOverride { get; set; }
 
+    public ReasoningEffortOverrideMode ReasoningEffortMode { get; set; } = ReasoningEffortOverrideMode.ForceOverride;
+
     public int? NumCtx { get; set; }
 
     public float? Temperature { get; set; }

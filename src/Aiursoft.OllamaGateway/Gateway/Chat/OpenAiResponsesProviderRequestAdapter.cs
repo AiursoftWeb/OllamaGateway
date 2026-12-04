@@ -31,12 +31,7 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         else
             ApplyOptions(body, decoded.Request.Options, virtualModel);
 
-        if (!string.IsNullOrWhiteSpace(backend.ReasoningEffortOverride))
-        {
-            var reasoning = body["reasoning"] as JsonObject ?? new JsonObject();
-            reasoning["effort"] = backend.ReasoningEffortOverride;
-            body["reasoning"] = reasoning;
-        }
+        ApplyReasoningEffort(body, backend);
 
         if (backend.OpenAiThinkOverride.HasValue)
         {
@@ -44,10 +39,9 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
             templateArguments["enable_thinking"] = backend.OpenAiThinkOverride.Value;
             body["chat_template_kwargs"] = templateArguments;
         }
-        // Explicit template effort otherwise takes precedence over the standard API field in vLLM.
-        if (!string.IsNullOrWhiteSpace(backend.ReasoningEffortOverride)
-            && body["chat_template_kwargs"] is JsonObject arguments && arguments.ContainsKey("reasoning_effort"))
-            arguments["reasoning_effort"] = backend.ReasoningEffortOverride;
+
+        if (!sameDialect)
+            EnsureCrossDialectReasoningSummary(body, decoded.Request.Options, backend);
 
         return new HttpRequestMessage(
             HttpMethod.Post,
@@ -55,6 +49,63 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         {
             Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json")
         };
+    }
+
+    private static void ApplyReasoningEffort(JsonObject body, VirtualModelBackend backend)
+    {
+        if (string.IsNullOrWhiteSpace(backend.ReasoningEffortOverride)) return;
+
+        if (backend.ReasoningEffortMode == ReasoningEffortOverrideMode.DefaultWhenUnset)
+        {
+            if (!HasClientReasoningEffort(body))
+            {
+                var reasoning = body["reasoning"] as JsonObject ?? new JsonObject();
+                reasoning["effort"] = backend.ReasoningEffortOverride;
+                body["reasoning"] = reasoning;
+            }
+            return;
+        }
+
+        var overrideReasoning = body["reasoning"] as JsonObject ?? new JsonObject();
+        overrideReasoning["effort"] = backend.ReasoningEffortOverride;
+        body["reasoning"] = overrideReasoning;
+        // Explicit template effort otherwise takes precedence over the standard API field in vLLM.
+        if (body["chat_template_kwargs"] is JsonObject arguments && arguments.ContainsKey("reasoning_effort"))
+            arguments["reasoning_effort"] = backend.ReasoningEffortOverride;
+    }
+
+    private static bool HasClientReasoningEffort(JsonObject body)
+    {
+        if (!string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(body["reasoning"]?["effort"])))
+            return true;
+        return body["chat_template_kwargs"] is JsonObject arguments
+            && !string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(arguments["reasoning_effort"]));
+    }
+
+    private static void EnsureCrossDialectReasoningSummary(
+        JsonObject body,
+        GatewayChatOptions options,
+        VirtualModelBackend backend)
+    {
+        var thinkingDisabled = backend.OpenAiThinkOverride == false
+            || (!backend.OpenAiThinkOverride.HasValue && options.Thinking == false);
+        if (thinkingDisabled) return;
+
+        var effort = ChatRequestDecoding.StringValue(body["reasoning"]?["effort"]);
+        if (string.Equals(effort, "none", StringComparison.OrdinalIgnoreCase)) return;
+
+        // Cross-dialect clients (such as Open WebUI over /api/chat or /v1/chat/completions)
+        // cannot pass Responses-specific reasoning.summary. Request "auto" whenever reasoning
+        // is active so upstream Responses endpoints emit thought summaries instead of silence.
+        if (body["reasoning"] is JsonObject reasoningObj)
+        {
+            if (string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(reasoningObj["summary"])))
+                reasoningObj["summary"] = "auto";
+        }
+        else if (options.Thinking == true || backend.OpenAiThinkOverride == true)
+        {
+            body["reasoning"] = new JsonObject { ["summary"] = "auto" };
+        }
     }
 
     private static JsonObject BuildCrossDialectBody(DecodedChatRequest decoded)

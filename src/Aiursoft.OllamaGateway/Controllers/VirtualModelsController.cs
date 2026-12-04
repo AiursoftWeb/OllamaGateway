@@ -223,6 +223,7 @@ public class VirtualModelsController(
                     OllamaThinkOverride = model.Protocol == BackendProtocol.OllamaNative ? model.OllamaThinkOverride : null,
                     OpenAiThinkOverride = model.Protocol == BackendProtocol.OllamaNative ? null : model.OpenAiThinkOverride,
                     ReasoningEffortOverride = model.Protocol == BackendProtocol.OllamaNative ? null : NormalizeEffort(model.ReasoningEffortOverride),
+                    ReasoningEffortMode = model.Protocol == BackendProtocol.OllamaNative || !Enum.IsDefined(model.ReasoningEffortMode) ? ReasoningEffortOverrideMode.ForceOverride : model.ReasoningEffortMode,
                     Enabled = true,
                     IsHealthy = true,
                     Priority = 1,
@@ -355,7 +356,8 @@ public class VirtualModelsController(
         int priority = 1,
         int weight = 1,
         bool? ollamaThinkOverride = null,
-        string? reasoningEffortOverride = null, bool? openAiThinkOverride = null)
+        string? reasoningEffortOverride = null, bool? openAiThinkOverride = null,
+        ReasoningEffortOverrideMode reasoningEffortMode = ReasoningEffortOverrideMode.ForceOverride)
     {
         var virtualModel = await dbContext.VirtualModels.FindAsync(id);
         if (virtualModel == null) return NotFound();
@@ -365,7 +367,7 @@ public class VirtualModelsController(
             : await dbContext.OllamaProviders.AsNoTracking().Include(item => item.VirtualModelBackends).FirstOrDefaultAsync(item => item.Id == providerId);
         protocol ??= provider == null ? null : DefaultProtocol(provider);
 
-        if (!ModelState.IsValid || reasoningEffortOverride?.Length > 100 || string.IsNullOrEmpty(underlyingModel) || provider == null || !protocol.HasValue || !Enum.IsDefined(protocol.Value))
+        if (!ModelState.IsValid || reasoningEffortOverride?.Length > 100 || !Enum.IsDefined(reasoningEffortMode) || string.IsNullOrEmpty(underlyingModel) || provider == null || !protocol.HasValue || !Enum.IsDefined(protocol.Value))
         {
             if (string.IsNullOrEmpty(underlyingModel))
             {
@@ -381,6 +383,8 @@ public class VirtualModelsController(
             }
             if (reasoningEffortOverride?.Length > 100)
                 ModelState.AddModelError(nameof(reasoningEffortOverride), "Reasoning effort must be at most 100 characters.");
+            if (!Enum.IsDefined(reasoningEffortMode))
+                ModelState.AddModelError(nameof(reasoningEffortMode), "A valid reasoning effort mode is required.");
             return await Edit(id, providerId);
         }
 
@@ -393,6 +397,7 @@ public class VirtualModelsController(
             OllamaThinkOverride = protocol == BackendProtocol.OllamaNative ? ollamaThinkOverride : null,
             OpenAiThinkOverride = protocol == BackendProtocol.OllamaNative ? null : openAiThinkOverride,
             ReasoningEffortOverride = protocol == BackendProtocol.OllamaNative ? null : NormalizeEffort(reasoningEffortOverride),
+            ReasoningEffortMode = protocol == BackendProtocol.OllamaNative ? ReasoningEffortOverrideMode.ForceOverride : reasoningEffortMode,
             Priority = priority,
             Weight = weight,
             Enabled = true,
@@ -405,7 +410,7 @@ public class VirtualModelsController(
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> UpdateBackend(int id, BackendProtocol? protocol, int priority, int weight, bool? ollamaThinkOverride = null, string? reasoningEffortOverride = null, bool? openAiThinkOverride = null)
+    public async Task<IActionResult> UpdateBackend(int id, BackendProtocol? protocol, int priority, int weight, bool? ollamaThinkOverride = null, string? reasoningEffortOverride = null, bool? openAiThinkOverride = null, ReasoningEffortOverrideMode reasoningEffortMode = ReasoningEffortOverrideMode.ForceOverride)
     {
         var backend = await dbContext.VirtualModelBackends.Include(item => item.Provider).FirstOrDefaultAsync(item => item.Id == id);
         if (backend == null) return NotFound();
@@ -413,6 +418,7 @@ public class VirtualModelsController(
         if (protocol.HasValue && !Enum.IsDefined(protocol.Value)) return BadRequest("A valid backend protocol is required.");
 
         if (reasoningEffortOverride?.Length > 100) return BadRequest("Reasoning effort must be at most 100 characters.");
+        if (!Enum.IsDefined(reasoningEffortMode)) return BadRequest("A valid reasoning effort mode is required.");
 
         backend.Priority = priority;
         backend.Weight = weight;
@@ -426,6 +432,9 @@ public class VirtualModelsController(
         backend.ReasoningEffortOverride = BackendProtocolResolver.Resolve(backend) == BackendProtocol.OllamaNative
             ? null
             : NormalizeEffort(reasoningEffortOverride);
+        backend.ReasoningEffortMode = BackendProtocolResolver.Resolve(backend) == BackendProtocol.OllamaNative
+            ? ReasoningEffortOverrideMode.ForceOverride
+            : reasoningEffortMode;
         await dbContext.SaveChangesAsync();
         return RedirectToAction(nameof(Edit), new { id = backend.VirtualModelId });
     }
