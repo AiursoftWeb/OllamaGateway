@@ -39,6 +39,9 @@
   <data name="How to configure" xml:space="preserve">
     <value>設定方法</value>
   </data>
+  <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
+    <value>強制オーバーライドモードでは、設定された値がクライアントよりも優先され、同じダイアレクトの直接フォワーディングを含むすべてのバックエンド試行で適用されます。未設定時にデフォルトモードでは、クライアントが推論努力を省略した場合にのみ、設定された推論努力が注入され、xhigh などの明示的なクライアント値は保持されます。フォールバック試行では、新しく選択されたバックエンド自体の設定が使用されます。</value>
+  </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>その他の互換プロバイダー</value>
   </data>

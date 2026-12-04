@@ -39,6 +39,9 @@
   <data name="How to configure" xml:space="preserve">
     <value>如何配置</value>
   </data>
+  <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
+    <value>在强制覆盖模式下，配置的值在每次后端尝试中均优先于客户端，包括同方言直接转发。在默认（未设置时）模式下，仅当客户端未指定推理强度时，才会注入配置的推理强度，从而保留客户端显式指定的值（如 xhigh）。回退尝试将使用新选定的后端自身的设置。</value>
+  </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>其他兼容提供商</value>
   </data>

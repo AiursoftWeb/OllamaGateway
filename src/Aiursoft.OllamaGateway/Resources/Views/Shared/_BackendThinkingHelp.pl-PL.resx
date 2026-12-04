@@ -39,6 +39,9 @@
   <data name="How to configure" xml:space="preserve">
     <value>Jak skonfigurować</value>
   </data>
+  <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
+    <value>W trybie wymuszonego nadpisywania (Force override) skonfigurowana wartość ma pierwszeństwo przed wartością zdefiniowaną przez klienta przy każdej próbie połączenia z zapleczem, w tym przy bezpośrednim przekazywaniu w tym samym dialekcie. W trybie domyślnym, gdy wartość nie jest ustawiona (Default when unset), skonfigurowany poziom wysiłku rozumowania jest wstrzykiwany tylko wtedy, gdy klient go pominie, co zachowuje jawnie podane przez klienta wartości, takie jak xhigh. Próby awaryjne (fallback) używają własnych ustawień nowo wybranego zaplecza.</value>
+  </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>Inni kompatybilni dostawcy</value>
   </data>
