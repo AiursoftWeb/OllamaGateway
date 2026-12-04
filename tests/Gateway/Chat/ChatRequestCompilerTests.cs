@@ -835,6 +835,131 @@ public class ChatRequestCompilerTests
         }
     }
 
+    [TestMethod]
+    public async Task OllamaToOpenAiResponses_OmitsEmptyAssistantMessageBeforeToolCall()
+    {
+        const string body = """
+        {
+          "model":"virtual",
+          "messages":[
+            {"role":"system","content":"You are helpful."},
+            {"role":"user","content":"hi"},
+            {"role":"assistant","content":"","tool_calls":[{
+              "id":"call_mem_1",
+              "function":{"name":"search_memory","arguments":{"query":"hi"}}
+            }]},
+            {"role":"tool","tool_call_id":"call_mem_1","content":"<memory_context>ok</memory_context>"}
+          ],
+          "stream":true
+        }
+        """;
+        var decoded = _compiler.Decode(ProtocolDialect.OllamaNative, body);
+        var backend = Backend(ProviderType.OpenAI, "claude-opus-physical");
+        backend.Protocol = BackendProtocol.OpenAiResponses;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var json = JsonNode.Parse(await request.Content!.ReadAsStringAsync())!;
+        var input = json["input"]?.AsArray();
+
+        Assert.IsNotNull(input);
+        Assert.AreEqual(3, input.Count, json.ToJsonString());
+        Assert.AreEqual("message", input[0]?["type"]?.ToString());
+        Assert.AreEqual("user", input[0]?["role"]?.ToString());
+        Assert.AreEqual("hi", input[0]?["content"]?.ToString());
+        Assert.AreEqual("function_call", input[1]?["type"]?.ToString());
+        Assert.AreEqual("call_mem_1", input[1]?["call_id"]?.ToString());
+        Assert.AreEqual("search_memory", input[1]?["name"]?.ToString());
+        Assert.AreEqual("function_call_output", input[2]?["type"]?.ToString());
+        Assert.AreEqual("call_mem_1", input[2]?["call_id"]?.ToString());
+        Assert.AreEqual("<memory_context>ok</memory_context>", input[2]?["output"]?.ToString());
+    }
+
+    [TestMethod]
+    [DataRow("\"\"")]
+    [DataRow("null")]
+    [DataRow("[{\"type\":\"text\",\"text\":\"\"}]")]
+    public async Task OpenAiChatToOpenAiResponses_OmitsEmptyAssistantMessageBeforeToolCall(string assistantContentJson)
+    {
+        var body = $$$"""{"model":"virtual","messages":[{"role":"user","content":"list files"},{"role":"assistant","content":{{{assistantContentJson}}},"tool_calls":[{"id":"call_1","type":"function","function":{"name":"ls","arguments":"{}"}}]},{"role":"tool","tool_call_id":"call_1","content":"a.txt"}]}""";
+        var decoded = _compiler.Decode(ProtocolDialect.OpenAiChatCompletions, body);
+        var backend = Backend(ProviderType.OpenAI, "claude-opus-physical");
+        backend.Protocol = BackendProtocol.OpenAiResponses;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var json = JsonNode.Parse(await request.Content!.ReadAsStringAsync())!;
+        var input = json["input"]?.AsArray();
+
+        Assert.IsNotNull(input);
+        Assert.AreEqual(3, input.Count, json.ToJsonString());
+        Assert.AreEqual("message", input[0]?["type"]?.ToString());
+        Assert.AreEqual("function_call", input[1]?["type"]?.ToString());
+        Assert.AreEqual("call_1", input[1]?["call_id"]?.ToString());
+        Assert.AreEqual("function_call_output", input[2]?["type"]?.ToString());
+    }
+
+    [TestMethod]
+    public async Task CrossDialectToOpenAiResponses_PreservesNonEmptyAssistantTextBeforeToolCall()
+    {
+        const string body = """
+        {
+          "model":"virtual",
+          "messages":[
+            {"role":"user","content":"list files"},
+            {"role":"assistant","content":"Let me check.","tool_calls":[{
+              "id":"call_1",
+              "function":{"name":"ls","arguments":{}}
+            }]},
+            {"role":"tool","tool_call_id":"call_1","content":"a.txt"}
+          ]
+        }
+        """;
+        var decoded = _compiler.Decode(ProtocolDialect.OllamaNative, body);
+        var backend = Backend(ProviderType.OpenAI, "claude-opus-physical");
+        backend.Protocol = BackendProtocol.OpenAiResponses;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var json = JsonNode.Parse(await request.Content!.ReadAsStringAsync())!;
+        var input = json["input"]?.AsArray();
+
+        Assert.IsNotNull(input);
+        Assert.AreEqual(4, input.Count, json.ToJsonString());
+        Assert.AreEqual("message", input[0]?["type"]?.ToString());
+        Assert.AreEqual("message", input[1]?["type"]?.ToString());
+        Assert.AreEqual("assistant", input[1]?["role"]?.ToString());
+        Assert.AreEqual("Let me check.", input[1]?["content"]?.ToString());
+        Assert.AreEqual("function_call", input[2]?["type"]?.ToString());
+        Assert.AreEqual("function_call_output", input[3]?["type"]?.ToString());
+    }
+
+    [TestMethod]
+    public async Task OllamaToOpenAiResponses_OmitsEmptyAssistantTurnAndPreservesImageOnlyUserMessage()
+    {
+        const string body = """
+        {
+          "model":"virtual",
+          "messages":[
+            {"role":"user","content":"","images":["AQID"]},
+            {"role":"assistant","content":""},
+            {"role":"user","content":"continue"}
+          ]
+        }
+        """;
+        var decoded = _compiler.Decode(ProtocolDialect.OllamaNative, body);
+        var backend = Backend(ProviderType.OpenAI, "claude-opus-physical");
+        backend.Protocol = BackendProtocol.OpenAiResponses;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var json = JsonNode.Parse(await request.Content!.ReadAsStringAsync())!;
+        var input = json["input"]?.AsArray();
+
+        Assert.IsNotNull(input);
+        Assert.AreEqual(2, input.Count, json.ToJsonString());
+        Assert.AreEqual("user", input[0]?["role"]?.ToString());
+        Assert.AreEqual("input_image", input[0]?["content"]?[0]?["type"]?.ToString());
+        Assert.AreEqual("user", input[1]?["role"]?.ToString());
+        Assert.AreEqual("continue", input[1]?["content"]?.ToString());
+    }
+
     private static VirtualModel Model(float? temperature = null, float? repeatPenalty = null)
     {
         return new VirtualModel

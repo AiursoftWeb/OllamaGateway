@@ -139,16 +139,30 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         {
             if (message.Role is "system" or "developer") continue;
 
+            var role = string.IsNullOrWhiteSpace(message.Role) ? "user" : message.Role;
             var ordinary = message.Content
                 .Where(part => part is GatewayTextContent or GatewayImageContent)
                 .ToList();
-            if (ordinary.Count > 0)
+            var hasImages = ordinary.Any(part => part is GatewayImageContent);
+            var hasNonEmptyText = ordinary
+                .OfType<GatewayTextContent>()
+                .Any(part => !string.IsNullOrEmpty(part.Text));
+            var hasToolItems = message.Content
+                .Any(part => part is GatewayToolCallContent or GatewayToolResultContent);
+
+            // Cross-dialect clients (such as Open WebUI over /api/chat) send assistant tool-call
+            // turns with content: "". Emitting a spurious empty {"type":"message","role":"assistant","content":""}
+            // before function_call causes strict upstream Responses translators (e.g. Claude/Vertex)
+            // to reject the empty text block with 400 (Field required).
+            var shouldEmitMessage = ordinary.Count > 0
+                && (hasImages || hasNonEmptyText || (!hasToolItems && role != "assistant"));
+            if (shouldEmitMessage)
             {
                 var item = new JsonObject
                 {
                     ["type"] = "message",
-                    ["role"] = string.IsNullOrWhiteSpace(message.Role) ? "user" : message.Role,
-                    ["content"] = BuildContent(ordinary, message.Role)
+                    ["role"] = role,
+                    ["content"] = BuildContent(ordinary, role)
                 };
                 result.Add(item);
             }
