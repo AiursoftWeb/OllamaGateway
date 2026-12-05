@@ -9,4 +9,7 @@ namespace Aiursoft.OllamaGateway.Gateway.Chat;
 public sealed record DecodedChatRequest(
     ProtocolDialect SourceDialect,
     GatewayChatRequest Request,
-    JsonObject OriginalBody);
+    JsonObject OriginalBody)
+{
+    public string RequestedModel => ChatRequestDecoding.StringValue(OriginalBody["model"]);
+}
