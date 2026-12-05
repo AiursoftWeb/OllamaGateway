@@ -5,6 +5,8 @@ namespace Aiursoft.OllamaGateway.Gateway.Embeddings;
 
 public interface IEmbeddingGatewayService
 {
+    Task ExecuteAsync(ProtocolDialect clientDialect, HttpContext httpContext);
+
     Task ExecuteAsync(
         ProtocolDialect clientDialect,
         JsonObject clientBody,

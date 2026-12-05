@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Aiursoft.OllamaGateway.Entities;
 using Aiursoft.OllamaGateway.Gateway.Execution;
@@ -9,13 +10,94 @@ namespace Aiursoft.OllamaGateway.Gateway.Embeddings;
 public sealed class EmbeddingGatewayService(
     IEnumerable<IEmbeddingClientAdapter> clientAdapters,
     IEnumerable<IEmbeddingProviderAdapter> providerAdapters,
+    IGatewayModelResolver modelResolver,
+    GatewayRequestTracker requestTracker,
     IBackendInvoker backendInvoker,
-    RequestLogContext logContext) : IEmbeddingGatewayService
+    RequestLogContext logContext,
+    ILogger<EmbeddingGatewayService> logger) : IEmbeddingGatewayService
 {
-    private static readonly HashSet<string> HeaderBlacklist = new(StringComparer.OrdinalIgnoreCase)
+    public async Task ExecuteAsync(ProtocolDialect clientDialect, HttpContext httpContext)
     {
-        "Transfer-Encoding", "Content-Length", "Connection", "Keep-Alive", "Upgrade", "Host", "Accept-Ranges"
-    };
+        GatewayHttpHeaders.SetRequestLogIdentity(logContext, httpContext.User);
+
+        try
+        {
+            JsonObject? clientBody;
+            try
+            {
+                if (httpContext.Request.Body.CanSeek)
+                    httpContext.Request.Body.Position = 0;
+                clientBody = (await JsonNode.ParseAsync(httpContext.Request.Body, cancellationToken: httpContext.RequestAborted))?.AsObject();
+            }
+            catch (Exception ex) when (ex is JsonException or InvalidOperationException)
+            {
+                clientBody = null;
+            }
+
+            if (clientBody == null)
+            {
+                httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
+                logContext.Log.StatusCode = StatusCodes.Status400BadRequest;
+                logContext.Log.Success = false;
+                const string invalidBody = "Request body is empty or invalid JSON.";
+                logContext.Log.Answer = invalidBody;
+                await httpContext.Response.WriteAsync(invalidBody, httpContext.RequestAborted);
+                return;
+            }
+
+            var requestedModel = clientBody["model"]?.ToString() ?? string.Empty;
+            var resolution = await modelResolver.ResolveEmbeddingAsync(
+                requestedModel,
+                httpContext.User,
+                httpContext.RequestAborted);
+            if (!resolution.IsSuccess)
+            {
+                httpContext.Response.StatusCode = resolution.Error!.StatusCode;
+                logContext.Log.StatusCode = resolution.Error.StatusCode;
+                logContext.Log.Success = false;
+                logContext.Log.Answer = resolution.Error.Message;
+                await httpContext.Response.WriteAsync(resolution.Error.Message, httpContext.RequestAborted);
+                return;
+            }
+
+            var virtualModel = resolution.VirtualModel!;
+            var backend = resolution.Backend!;
+            if (backend.Provider == null)
+                throw new InvalidOperationException("Resolved backend has no provider.");
+
+            var inputSummary = clientBody["input"]?.ToString()
+                               ?? clientBody["prompt"]?.ToString()
+                               ?? string.Empty;
+            requestTracker.Begin(virtualModel, inputSummary, 1, httpContext);
+
+            await ExecuteAsync(clientDialect, clientBody, virtualModel, backend, httpContext);
+        }
+        catch (OperationCanceledException) when (httpContext.RequestAborted.IsCancellationRequested)
+        {
+            logger.LogDebug("{Dialect} embedding request canceled by the client", clientDialect);
+            logContext.Log.Success = false;
+            logContext.Log.Answer = "Client canceled the request.";
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error processing {Dialect} embedding request", clientDialect);
+            logContext.Log.Success = false;
+            logContext.Log.Answer = ex.Message;
+            if (httpContext.RequestAborted.IsCancellationRequested || httpContext.Response.HasStarted)
+            {
+                httpContext.Abort();
+                return;
+            }
+
+            httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            logContext.Log.StatusCode = StatusCodes.Status500InternalServerError;
+            await httpContext.Response.WriteAsync("Internal Server Error in Gateway.");
+        }
+        finally
+        {
+            requestTracker.Complete();
+        }
+    }
 
     public async Task ExecuteAsync(
         ProtocolDialect clientDialect,
@@ -37,9 +119,11 @@ public sealed class EmbeddingGatewayService(
         if (result == null)
         {
             httpContext.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
-            await httpContext.Response.WriteAsync(
-                $"No available backend for model '{virtualModel.Name}'.",
-                httpContext.RequestAborted);
+            logContext.Log.StatusCode = StatusCodes.Status503ServiceUnavailable;
+            logContext.Log.Success = false;
+            var msg = $"No available backend for model '{virtualModel.Name}'.";
+            logContext.Log.Answer = msg;
+            await httpContext.Response.WriteAsync(msg, httpContext.RequestAborted);
             return;
         }
 
@@ -55,7 +139,7 @@ public sealed class EmbeddingGatewayService(
             if (clientDialect == ProtocolDialect.OllamaNative &&
                 providerAdapter.Dialect == ProtocolDialect.OllamaNative)
             {
-                CopyHeaders(upstreamResponse, httpContext.Response);
+                GatewayHttpHeaders.CopySafeHeaders(upstreamResponse, httpContext.Response);
             }
 
             var responseBody = await upstreamResponse.Content.ReadAsStringAsync(httpContext.RequestAborted);
@@ -82,7 +166,7 @@ public sealed class EmbeddingGatewayService(
                     httpContext.Response,
                     httpContext.RequestAborted);
             }
-            catch (Exception exception) when (exception is System.Text.Json.JsonException or InvalidOperationException)
+            catch (Exception exception) when (exception is JsonException or InvalidOperationException)
             {
                 await httpContext.Response.WriteAsync(responseBody, httpContext.RequestAborted);
             }
@@ -94,24 +178,5 @@ public sealed class EmbeddingGatewayService(
         var providerType = backend.Provider?.ProviderType
                            ?? throw new InvalidOperationException("Cannot encode an embedding request without a provider.");
         return providerAdapters.Single(adapter => adapter.ProviderType == providerType);
-    }
-
-    private static void CopyHeaders(HttpResponseMessage source, HttpResponse target)
-    {
-        foreach (var header in source.Headers)
-        {
-            if (!HeaderBlacklist.Contains(header.Key))
-            {
-                target.Headers[header.Key] = header.Value.ToArray();
-            }
-        }
-
-        foreach (var header in source.Content.Headers)
-        {
-            if (!HeaderBlacklist.Contains(header.Key))
-            {
-                target.Headers[header.Key] = header.Value.ToArray();
-            }
-        }
     }
 }

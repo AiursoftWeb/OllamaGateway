@@ -24,10 +24,7 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         // Same-dialect requests retain the client's exact storage semantics.
         if (!sameDialect) body["store"] = false;
         if (sameDialect)
-        {
             ApplyVirtualModelOptions(body, virtualModel);
-            EnsureInputImageDetail(body);
-        }
         else
             ApplyOptions(body, decoded.Request.Options, virtualModel);
 
@@ -42,6 +39,8 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
 
         if (!sameDialect)
             EnsureCrossDialectReasoningSummary(body, decoded.Request.Options, backend);
+
+        GatewayOutboundRequestSanitizer.Sanitize(Protocol, body);
 
         return new HttpRequestMessage(
             HttpMethod.Post,
@@ -208,42 +207,6 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
             });
         }
         return content;
-    }
-
-    private static void EnsureInputImageDetail(JsonObject body)
-    {
-        if (body["input"] is not JsonArray input) return;
-        foreach (var item in input.OfType<JsonObject>())
-        {
-            EnsureInputImageDetailInParts(item["content"]);
-            EnsureInputImageDetailInParts(item["output"]);
-        }
-    }
-
-    private static void EnsureInputImageDetailInParts(JsonNode? node)
-    {
-        if (node is not JsonArray parts) return;
-        foreach (var part in parts.OfType<JsonObject>())
-        {
-            if (ChatRequestDecoding.StringValue(part["type"]) != "input_image") continue;
-
-            if (part["image_url"] is JsonObject imageUrlObject)
-            {
-                var url = ChatRequestDecoding.StringValue(imageUrlObject["url"]);
-                var nestedDetail = ChatRequestDecoding.StringValue(imageUrlObject["detail"], null!);
-                part["image_url"] = url;
-                if (string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(part["detail"], null!)) &&
-                    !string.IsNullOrWhiteSpace(nestedDetail))
-                {
-                    part["detail"] = nestedDetail;
-                }
-            }
-
-            if (string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(part["detail"], null!)))
-            {
-                part["detail"] = "auto";
-            }
-        }
     }
 
     private static JsonArray BuildTools(IReadOnlyList<GatewayToolDefinition> tools)

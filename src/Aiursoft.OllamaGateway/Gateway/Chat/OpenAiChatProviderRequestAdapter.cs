@@ -43,7 +43,7 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
             body["chat_template_kwargs"] = templateArguments;
         }
 
-        NormalizeMessages(body);
+        GatewayOutboundRequestSanitizer.Sanitize(Protocol, body);
 
         return new HttpRequestMessage(
             HttpMethod.Post,
@@ -131,48 +131,6 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
         if (thinking.HasValue)
             body["chat_template_kwargs"] = new JsonObject { ["enable_thinking"] = thinking.Value };
     }
-
-    private static void NormalizeMessages(JsonObject body)
-    {
-        if (body["messages"] is not JsonArray messages) return;
-        foreach (var node in messages)
-        {
-            if (node is not JsonObject message) continue;
-            message["content"] ??= string.Empty;
-            message["role"] ??= "user";
-            if (message["content"] is not JsonArray parts) continue;
-
-            // Strict upstreams reject empty {"type":"text","text":""} blocks alongside images or other parts.
-            if (parts.OfType<JsonObject>().Any(part => !IsEmptyTextPart(part)))
-            {
-                for (var i = parts.Count - 1; i >= 0; i--)
-                {
-                    if (parts[i] is JsonObject part && IsEmptyTextPart(part))
-                        parts.RemoveAt(i);
-                }
-            }
-
-            foreach (var part in parts.OfType<JsonObject>())
-            {
-                if (ChatRequestDecoding.StringValue(part["type"]) == "image_url" &&
-                    part["image_url"] is JsonValue urlValue)
-                {
-                    var normalized = new JsonObject { ["url"] = ChatRequestDecoding.StringValue(urlValue) };
-                    var detail = ChatRequestDecoding.StringValue(part["detail"], null!);
-                    if (!string.IsNullOrWhiteSpace(detail))
-                    {
-                        normalized["detail"] = detail;
-                        part.Remove("detail");
-                    }
-                    part["image_url"] = normalized;
-                }
-            }
-        }
-    }
-
-    private static bool IsEmptyTextPart(JsonObject part) =>
-        ChatRequestDecoding.StringValue(part["type"]) == "text" &&
-        string.IsNullOrEmpty(ChatRequestDecoding.StringValue(part["text"]));
 
     private static void ApplyVirtualModelOptions(JsonObject body, VirtualModel virtualModel)
     {

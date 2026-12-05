@@ -55,6 +55,11 @@ public sealed class AnthropicChatClientResponseWriter : IChatClientResponseWrite
             switch (item)
             {
                 case GatewayReasoningDelta reasoning:
+                    if (textIndex.HasValue && openBlocks.Remove(textIndex.Value))
+                    {
+                        await WriteBlockStopAsync(response, textIndex.Value, cancellationToken);
+                        textIndex = null;
+                    }
                     if (thinkingIndex == null)
                     {
                         thinkingIndex = nextBlockIndex++;
@@ -81,7 +86,10 @@ public sealed class AnthropicChatClientResponseWriter : IChatClientResponseWrite
 
                 case GatewayTextDelta text:
                     if (thinkingIndex.HasValue && openBlocks.Remove(thinkingIndex.Value))
+                    {
                         await WriteBlockStopAsync(response, thinkingIndex.Value, cancellationToken);
+                        thinkingIndex = null;
+                    }
                     if (textIndex == null)
                     {
                         textIndex = nextBlockIndex++;
@@ -102,6 +110,16 @@ public sealed class AnthropicChatClientResponseWriter : IChatClientResponseWrite
                     break;
 
                 case GatewayToolCallStarted tool:
+                    if (thinkingIndex.HasValue && openBlocks.Remove(thinkingIndex.Value))
+                    {
+                        await WriteBlockStopAsync(response, thinkingIndex.Value, cancellationToken);
+                        thinkingIndex = null;
+                    }
+                    if (textIndex.HasValue && openBlocks.Remove(textIndex.Value))
+                    {
+                        await WriteBlockStopAsync(response, textIndex.Value, cancellationToken);
+                        textIndex = null;
+                    }
                     var blockIndex = nextBlockIndex++;
                     toolBlocks[tool.Index] = blockIndex;
                     openBlocks.Add(blockIndex);

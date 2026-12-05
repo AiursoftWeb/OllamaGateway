@@ -27,6 +27,7 @@ public sealed class OpenAiResponsesProviderResponseDecoder : IChatProviderRespon
         var started = false;
         var completed = false;
         var startedTools = new HashSet<int>();
+        var completedTools = new HashSet<int>();
         await foreach (var frame in SseFrameReader.ReadAsync(responseStream, cancellationToken))
         {
             if (string.IsNullOrWhiteSpace(frame.Data)) continue;
@@ -107,7 +108,8 @@ public sealed class OpenAiResponsesProviderResponseDecoder : IChatProviderRespon
                         if (!string.IsNullOrEmpty(arguments))
                             yield return new GatewayToolArgumentsDelta(doneIndex, arguments);
                     }
-                    yield return new GatewayToolCallCompleted(doneIndex);
+                    if (completedTools.Add(doneIndex))
+                        yield return new GatewayToolCallCompleted(doneIndex);
                     break;
                 case "response.completed":
                     var response = data["response"] ?? data;
@@ -117,8 +119,12 @@ public sealed class OpenAiResponsesProviderResponseDecoder : IChatProviderRespon
                         yield return ResponseStarted(response);
                     }
                     if (response["usage"] != null) yield return Usage(response["usage"]!);
-                    foreach (var index in startedTools) yield return new GatewayToolCallCompleted(index);
-                    yield return new GatewayResponseCompleted(MapFinishReason(response));
+                    foreach (var index in startedTools)
+                    {
+                        if (completedTools.Add(index))
+                            yield return new GatewayToolCallCompleted(index);
+                    }
+                    yield return new GatewayResponseCompleted(MapFinishReason(response, startedTools.Count > 0));
                     completed = true;
                     break;
                 case "response.failed":
@@ -143,12 +149,22 @@ public sealed class OpenAiResponsesProviderResponseDecoder : IChatProviderRespon
             }
         }
 
-        if (!completed) yield return new GatewayResponseCompleted(GatewayFinishReason.Stop);
+        if (!completed)
+        {
+            foreach (var index in startedTools)
+            {
+                if (completedTools.Add(index))
+                    yield return new GatewayToolCallCompleted(index);
+            }
+            yield return new GatewayResponseCompleted(
+                startedTools.Count > 0 ? GatewayFinishReason.ToolCalls : GatewayFinishReason.Stop);
+        }
     }
 
     private static IEnumerable<GatewayChatEvent> DecodeResponse(JsonNode root)
     {
         yield return ResponseStarted(root);
+        var hasToolCalls = false;
         if (root["output"] is JsonArray output)
         {
             for (var index = 0; index < output.Count; index++)
@@ -194,6 +210,7 @@ public sealed class OpenAiResponsesProviderResponseDecoder : IChatProviderRespon
                         }
                         break;
                     case "function_call":
+                        hasToolCalls = true;
                         yield return new GatewayToolCallStarted(
                             index,
                             ChatRequestDecoding.StringValue(item?["call_id"] ?? item?["id"]),
@@ -208,7 +225,7 @@ public sealed class OpenAiResponsesProviderResponseDecoder : IChatProviderRespon
         }
 
         if (root["usage"] != null) yield return Usage(root["usage"]!);
-        yield return new GatewayResponseCompleted(MapFinishReason(root));
+        yield return new GatewayResponseCompleted(MapFinishReason(root, hasToolCalls));
     }
 
     private static GatewayResponseStarted ResponseStarted(JsonNode root) => new(
@@ -220,13 +237,19 @@ public sealed class OpenAiResponsesProviderResponseDecoder : IChatProviderRespon
         usage["input_tokens"]?.GetValue<long>() ?? 0,
         usage["output_tokens"]?.GetValue<long>() ?? 0);
 
-    private static GatewayFinishReason MapFinishReason(JsonNode response)
+    private static GatewayFinishReason MapFinishReason(JsonNode response, bool hasToolCalls)
     {
         var status = ChatRequestDecoding.StringValue(response["status"]);
         if (status == "failed" || response["error"] != null) return GatewayFinishReason.Error;
         var reason = ChatRequestDecoding.StringValue(response["incomplete_details"]?["reason"]);
-        return reason is "max_output_tokens" or "max_tokens"
-            ? GatewayFinishReason.Length
-            : GatewayFinishReason.Stop;
+        if (reason is "max_output_tokens" or "max_tokens")
+            return GatewayFinishReason.Length;
+        if (hasToolCalls || HasFunctionCallOutput(response))
+            return GatewayFinishReason.ToolCalls;
+        return GatewayFinishReason.Stop;
     }
+
+    private static bool HasFunctionCallOutput(JsonNode response) =>
+        response["output"] is JsonArray output &&
+        output.Any(item => ChatRequestDecoding.StringValue(item?["type"]) == "function_call");
 }
