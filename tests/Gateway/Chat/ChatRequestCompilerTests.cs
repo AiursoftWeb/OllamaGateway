@@ -43,11 +43,23 @@ public class ChatRequestCompilerTests
             backend.ReasoningEffortOverride = effort;
             using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
             var body = JsonNode.Parse(await request.Content!.ReadAsStringAsync())!;
-            Assert.AreEqual(forced ?? false, body["chat_template_kwargs"]?["enable_thinking"]?.GetValue<bool>());
-            var actualEffort = target == BackendProtocol.OpenAiResponses ? body["reasoning"]?["effort"] : body["reasoning_effort"];
-            Assert.AreEqual(effort ?? (source is ProtocolDialect.OpenAiChatCompletions or ProtocolDialect.OpenAiResponses ? "low" : null), actualEffort?.ToString());
             var sameDialect = (source == ProtocolDialect.OpenAiResponses && target == BackendProtocol.OpenAiResponses)
                 || (source == ProtocolDialect.OpenAiChatCompletions && target == BackendProtocol.OpenAiChatCompletions);
+            if (forced.HasValue)
+            {
+                Assert.AreEqual(forced.Value, body["chat_template_kwargs"]?["enable_thinking"]?.GetValue<bool>());
+            }
+            else if (sameDialect)
+            {
+                Assert.AreEqual(false, body["chat_template_kwargs"]?["enable_thinking"]?.GetValue<bool>());
+            }
+            else
+            {
+                // Cross-dialect requests must never synthesize vLLM-proprietary chat_template_kwargs onto OpenAI/Codex backends.
+                Assert.IsNull(body["chat_template_kwargs"], body.ToJsonString());
+            }
+            var actualEffort = target == BackendProtocol.OpenAiResponses ? body["reasoning"]?["effort"] : body["reasoning_effort"];
+            Assert.AreEqual(effort ?? (source is ProtocolDialect.OpenAiChatCompletions or ProtocolDialect.OpenAiResponses ? "low" : null), actualEffort?.ToString());
             if (sameDialect)
             {
                 Assert.AreEqual(42, body["chat_template_kwargs"]?["vendor_flag"]?.GetValue<int>());
@@ -268,7 +280,7 @@ public class ChatRequestCompilerTests
 
         Assert.AreEqual(0.3, json?["temperature"]?.GetValue<double>());
         Assert.AreEqual(0.8, json?["top_p"]?.GetValue<double>());
-        Assert.AreEqual(true, json?["chat_template_kwargs"]?["enable_thinking"]?.GetValue<bool>());
+        Assert.IsNull(json?["chat_template_kwargs"]);
         Assert.IsNull(json?["top_k"]);
         Assert.IsNull(json?["num_ctx"]);
         Assert.IsNull(json?["repeat_penalty"]);

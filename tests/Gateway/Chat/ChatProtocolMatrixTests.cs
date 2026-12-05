@@ -9,8 +9,8 @@ namespace Aiursoft.OllamaGateway.Tests.Gateway.Chat;
 /// <summary>
 /// Full 4 source dialects x 3 target backend protocols matrix with strict outgoing wire-schema
 /// assertions. Catches cross-dialect protocol regressions (such as empty assistant message items
-/// before function_call, missing input_image.detail, or invalid tool arguments) before they reach
-/// strict upstreams like Vertex/Claude or vLLM.
+/// before function_call, missing input_image.detail, leaked vLLM chat_template_kwargs, or invalid
+/// tool arguments) before they reach strict upstreams like OpenAI/Codex, Vertex/Claude, or vLLM.
 /// </summary>
 [TestClass]
 public class ChatProtocolMatrixTests
@@ -68,6 +68,43 @@ public class ChatProtocolMatrixTests
 
         AssertValidUpstreamSchema(target, body);
         Assert.AreEqual("upstream-physical", body["model"]?.ToString());
+    }
+
+    [TestMethod]
+    [DynamicData(nameof(AllDialectPairs))]
+    public async Task ThinkingEnabled_AllDialectsToAllBackends_SatisfiesStrictSchemaWithoutVllmLeak(
+        ProtocolDialect source,
+        BackendProtocol target)
+    {
+        var raw = BuildThinkingPayload(source);
+        var decoded = _compiler.Decode(source, raw);
+        var backend = Backend(target);
+        backend.ReasoningEffortOverride = "high";
+        backend.ReasoningEffortMode = ReasoningEffortOverrideMode.DefaultWhenUnset;
+
+        using var request = _compiler.CreateProviderRequest(decoded, Model(), backend);
+        var body = JsonNode.Parse(await request.Content!.ReadAsStringAsync())!.AsObject();
+
+        // Standard OpenAI/Codex backends (OpenAiThinkOverride == null) must never acquire vLLM chat_template_kwargs.
+        AssertValidUpstreamSchema(target, body);
+
+        switch (target)
+        {
+            case BackendProtocol.OllamaNative:
+                Assert.IsNotNull(body["think"], body.ToJsonString());
+                break;
+            case BackendProtocol.OpenAiChatCompletions:
+                Assert.AreEqual("high", body["reasoning_effort"]?.ToString());
+                Assert.IsNull(body["chat_template_kwargs"], body.ToJsonString());
+                break;
+            case BackendProtocol.OpenAiResponses:
+                Assert.AreEqual("high", body["reasoning"]?["effort"]?.ToString());
+                Assert.AreEqual("auto", body["reasoning"]?["summary"]?.ToString());
+                Assert.IsNull(body["chat_template_kwargs"], body.ToJsonString());
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(target), target, null);
+        }
     }
 
     [TestMethod]
@@ -308,7 +345,7 @@ public class ChatProtocolMatrixTests
         }
     }
 
-    private static void AssertValidUpstreamSchema(BackendProtocol target, JsonObject body)
+    private static void AssertValidUpstreamSchema(BackendProtocol target, JsonObject body, bool allowVendorTemplateKwargs = false)
     {
         Assert.IsFalse(string.IsNullOrWhiteSpace(body["model"]?.ToString()), $"Missing model: {body.ToJsonString()}");
         Assert.IsNotNull(body["stream"], $"Missing stream: {body.ToJsonString()}");
@@ -319,10 +356,10 @@ public class ChatProtocolMatrixTests
                 AssertValidOllamaChatSchema(body);
                 break;
             case BackendProtocol.OpenAiChatCompletions:
-                AssertValidOpenAiChatSchema(body);
+                AssertValidOpenAiChatSchema(body, allowVendorTemplateKwargs);
                 break;
             case BackendProtocol.OpenAiResponses:
-                AssertValidOpenAiResponsesSchema(body);
+                AssertValidOpenAiResponsesSchema(body, allowVendorTemplateKwargs);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(target), target, null);
@@ -334,6 +371,7 @@ public class ChatProtocolMatrixTests
         Assert.IsNull(body["response_format"], body.ToJsonString());
         Assert.IsNull(body["reasoning_effort"], body.ToJsonString());
         Assert.IsNull(body["input"], body.ToJsonString());
+        Assert.IsNull(body["thinking"], body.ToJsonString());
 
         var messages = body["messages"]?.AsArray();
         Assert.IsNotNull(messages, body.ToJsonString());
@@ -371,13 +409,16 @@ public class ChatProtocolMatrixTests
         }
     }
 
-    private static void AssertValidOpenAiChatSchema(JsonObject body)
+    private static void AssertValidOpenAiChatSchema(JsonObject body, bool allowVendorTemplateKwargs)
     {
         Assert.IsNull(body["options"], body.ToJsonString());
         Assert.IsNull(body["keep_alive"], body.ToJsonString());
         Assert.IsNull(body["think"], body.ToJsonString());
+        Assert.IsNull(body["thinking"], body.ToJsonString());
         Assert.IsNull(body["format"], body.ToJsonString());
         Assert.IsNull(body["input"], body.ToJsonString());
+        if (!allowVendorTemplateKwargs)
+            Assert.IsNull(body["chat_template_kwargs"], $"Unexpected vLLM chat_template_kwargs on standard OpenAI Chat request: {body.ToJsonString()}");
 
         var messages = body["messages"]?.AsArray();
         Assert.IsNotNull(messages, body.ToJsonString());
@@ -434,13 +475,16 @@ public class ChatProtocolMatrixTests
         }
     }
 
-    private static void AssertValidOpenAiResponsesSchema(JsonObject body)
+    private static void AssertValidOpenAiResponsesSchema(JsonObject body, bool allowVendorTemplateKwargs)
     {
         Assert.IsNull(body["messages"], body.ToJsonString());
         Assert.IsNull(body["options"], body.ToJsonString());
         Assert.IsNull(body["keep_alive"], body.ToJsonString());
         Assert.IsNull(body["think"], body.ToJsonString());
+        Assert.IsNull(body["thinking"], body.ToJsonString());
         Assert.IsNull(body["reasoning_effort"], body.ToJsonString());
+        if (!allowVendorTemplateKwargs)
+            Assert.IsNull(body["chat_template_kwargs"], $"Unexpected vLLM chat_template_kwargs on standard OpenAI Responses request: {body.ToJsonString()}");
 
         var input = body["input"];
         Assert.IsNotNull(input, body.ToJsonString());
@@ -538,6 +582,19 @@ public class ChatProtocolMatrixTests
             """{"model":"virtual","stream":false,"instructions":"Be concise.","input":[{"type":"message","role":"user","content":"hi"}]}""",
         ProtocolDialect.AnthropicMessages =>
             """{"model":"virtual","stream":false,"max_tokens":128,"system":"Be concise.","messages":[{"role":"user","content":"hi"}]}""",
+        _ => throw new ArgumentOutOfRangeException(nameof(source), source, null)
+    };
+
+    private static string BuildThinkingPayload(ProtocolDialect source) => source switch
+    {
+        ProtocolDialect.OllamaNative =>
+            """{"model":"virtual","stream":false,"think":true,"messages":[{"role":"system","content":"Be concise."},{"role":"user","content":"hi"}]}""",
+        ProtocolDialect.OpenAiChatCompletions =>
+            """{"model":"virtual","stream":false,"reasoning_effort":"high","messages":[{"role":"system","content":"Be concise."},{"role":"user","content":"hi"}]}""",
+        ProtocolDialect.OpenAiResponses =>
+            """{"model":"virtual","stream":false,"reasoning":{"effort":"high","summary":"auto"},"instructions":"Be concise.","input":[{"type":"message","role":"user","content":"hi"}]}""",
+        ProtocolDialect.AnthropicMessages =>
+            """{"model":"virtual","stream":false,"max_tokens":4096,"thinking":{"type":"enabled","budget_tokens":2048},"system":"Be concise.","messages":[{"role":"user","content":"hi"}]}""",
         _ => throw new ArgumentOutOfRangeException(nameof(source), source, null)
     };
 
