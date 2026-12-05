@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>Penyedia kompatibel lainnya</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough meneruskan pesan system/developer dan instruksi Responses tanpa perubahan. Strip menghapus semua prompt system/developer dan instruksi sepenuhnya. Convert to User Prompt menggabungkan prompt system/developer dan instruksi ke dalam pesan pengguna sehingga filter OAuth/langganan hulu pada bidang system dilewati, sementara aturan ruang kerja coding-agent tetap dipertahankan.</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Kedalaman penalaran</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>Kedalaman yang didukung dan apakah thinking dapat dinonaktifkan bergantung pada model dan penyedia. Ekstensi yang tidak didukung mungkin ditolak atau diabaikan. Periksa dokumentasi penyedia; gerbang tidak menyimpulkan kemampuan dari namanya.</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>Kebijakan prompt sistem</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>Saklar dan kedalaman bersifat independen. Dengan vLLM, nilai enable_thinking yang eksplisit memiliki prioritas lebih tinggi daripada aktivasi otomatis berdasarkan kedalaman. Hindari pengaturan yang saling bertentangan, seperti Force off dengan kedalaman tinggi, atau Force on dengan kedalaman {0}. Kedalaman saja tidak memaksa berpikir menjadi aktif melawan saklar klien yang eksplisit.</value>

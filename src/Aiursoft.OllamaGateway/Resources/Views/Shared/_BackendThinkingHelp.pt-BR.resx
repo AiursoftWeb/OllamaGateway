@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>Outros provedores compatíveis</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough encaminha mensagens system/developer e instruções de Responses sem alterações. Strip remove completamente todos os prompts e instruções system/developer. Convert to User Prompt mescla prompts e instruções system/developer em mensagens de usuário, permitindo que os filtros de OAuth/assinatura upstream em campos system sejam contornados, mantendo as regras do workspace do agente de código intactas.</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Profundidade de raciocínio</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>As profundidades suportadas e se o raciocínio pode ser desativado dependem do modelo e do provedor. Extensões não suportadas podem ser rejeitadas ou ignoradas. Consulte a documentação do provedor; o gateway não infere capacidades a partir do seu nome.</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>Política de prompt do sistema</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>O interruptor e a profundidade são independentes. Com vLLM, um valor explícito de enable_thinking tem precedência sobre a ativação automática por profundidade. Evite configurações conflitantes, como Forçar desativado com uma profundidade alta, ou Forçar ativado com profundidade {0}. Apenas uma profundidade não força o pensamento ativado contra um interruptor explícito do cliente.</value>

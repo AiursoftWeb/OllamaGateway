@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>अन्य संगत प्रदाता</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough सिस्टम/डेवलपर संदेशों और Responses निर्देशों को अपरिवर्तित अग्रेषित करता है। Strip सभी सिस्टम/डेवलपर प्रॉम्प्ट और निर्देशों को पूरी तरह हटा देता है। Convert to User Prompt सिस्टम/डेवलपर प्रॉम्प्ट और निर्देशों को यूज़र संदेशों में मर्ज करता है, ताकि सिस्टम फ़ील्ड्स पर अपस्ट्रीम OAuth/सब्सक्रिप्शन फ़िल्टर बायपास हो जाएं, जबकि कोडिंग-एजेंट वर्कस्पेस नियम अखंड रहें।</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>तर्क गहराई</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>समर्थित गहराई और सोच को अक्षम किया जा सकता है या नहीं, यह मॉडल और प्रदाता पर निर्भर करता है। असमर्थित विस्तारों को अस्वीकार या नज़रअंदाज किया जा सकता है। प्रदाता के दस्तावेज़ीकरण की जाँच करें; गेटवे अपने नाम से क्षमताओं का अनुमान नहीं लगाता है।</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>सिस्टम प्रॉम्प्ट नीति</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>स्विच और डेप्थ स्वतंत्र हैं। vLLM के साथ, एक स्पष्ट enable_thinking मान, डेप्थ द्वारा स्वचालित सक्रियण पर प्रथमिकता रखता है। ऐसे टकराव वाले सेटिंग्स से बचें जैसे कि उच्च डेप्थ के साथ Force off, या डेप्थ {0} के साथ Force on। केवल डेप्थ एक स्पष्ट क्लाइंट स्विच के विरुद्ध सोच (thinking) को अनिवार्य रूप से चालू नहीं करता है।</value>

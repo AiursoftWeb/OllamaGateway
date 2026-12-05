@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>Diğer uyumlu sağlayıcılar</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough, sistem/geliştirici mesajlarını ve Responses talimatlarını değiştirmeden iletir. Strip, tüm sistem/geliştirici istemlerini ve talimatlarını tamamen kaldırır. Convert to User Prompt, sistem/geliştirici istemlerini ve talimatlarını kullanıcı mesajlarıyla birleştirir; böylece sistem alanlarındaki üst akış OAuth/abonelik filtreleri atlanırken kodlama-ajanı çalışma alanı kuralları korunur.</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Mantıksal derinlik</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>Desteklenen derinlikler ve düşünme özelliğinin devre dışı bırakılıp bırakılamayacağı, model ve sağlayıcıya bağlıdır. Desteklenmeyen uzantılar reddedilebilir veya yok sayılabilir. Sağlayıcının dokümantasyonunu kontrol edin; ağ geçidi yetenekleri adından çıkarsamaz.</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>Sistem istemi politikası</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>Anahtar ve derinlik bağımsızdır. vLLM ile açık bir enable_thinking değeri, derinlik tarafından otomatik etkinleştirmeye öncelik kazanır. Yüksek derinlikle Zorla Kapat veya {0} derinliğiyle Zorla Aç gibi çelişkili ayarları önleyin. Yalnızca bir derinlik, açık bir istemci anahtarına karşı düşünmeyi zorlamaz.</value>

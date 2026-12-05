@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>Andere compatibele providers</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough doorstuurt systeem-/ontwikkelaarsberichten en Responses-instructies ongewijzigd. Strip verwijdert alle systeem-/ontwikkelaarsprompts en instructies volledig. Convert to User Prompt voegt systeem-/ontwikkelaarsprompts en instructies samen in gebruikersberichten, zodat upstream OAuth-/abonnementfilters op systeemvelden worden omzeild terwijl de werkruimteregels van de coding-agent intact blijven.</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Redeneringsdiepte</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>De ondersteunde dieptes en of denken kan worden uitgeschakeld, hangen af van het model en de provider. Niet-ondersteunde extensies kunnen worden afgewezen of genegeerd. Raadpleeg de documentatie van de provider; de gateway leidt mogelijkheden niet af uit de naam.</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>Systeempromptbeleid</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>De schakelaar en de diepte zijn onafhankelijk van elkaar. Met vLLM heeft een expliciete enable_thinking-waarde voorrang op de automatische activering via diepte. Vermijd tegenstrijdige instellingen, zoals Force off met een hoge diepte, of Force on met diepte {0}. Een diepte alleen dwingt thinking niet aan tegen een expliciete client-schakelaar.</value>

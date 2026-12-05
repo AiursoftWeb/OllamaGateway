@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>Muut yhteensopivat palveluntarjoajat</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough-vaihtoehdossa järjestelmä- ja kehittäjäviestit sekä Responses-ohjeet siirretään muuttumattomina. Strip-vaihtoehdossa kaikki järjestelmä- ja kehittäjäohjeet poistetaan kokonaan. Convert to User Prompt -vaihtoehdossa järjestelmä- ja kehittäjäohjeet yhdistetään käyttäjäviesteihin, jolloin ylävirtaisten OAuth-/tilausjärjestelmien suodattimet järjestelmäkentille ohitetaan, mutta koodausagentin työtilasäännöt säilyvät ehjinä.</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Päätelysyvyys</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>Tuetetut syvyydet ja se, voidaanko miettiminen poistaa käytöstä, riippuvat mallista ja palveluntarjoajasta. Tuetut laajennukset voivat hylätä tai ohittaa tuettuja laajennuksia. Tarkista palveluntarjoajan dokumentaatio; välittäjä ei päättele kykyjä sen nimen perusteella.</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>Järjestelmäpromptin käytäntö</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>Kytkin ja syvyys ovat itsenäisiä. vLLM:ssä eksplisiittinen enable_thinking-arvo on etusijalla syvyyden perusteella tapahtuvaan automaattiseen aktivoimiseen nähden. Vältä ristiriitaisia asetuksia, kuten Force off korkealla syvyydellä tai Force on syvyydellä {0}. Pelkkä syvyys ei pakota ajattelua päälle, jos asiakkaalla on eksplisiittinen kytkin.</value>

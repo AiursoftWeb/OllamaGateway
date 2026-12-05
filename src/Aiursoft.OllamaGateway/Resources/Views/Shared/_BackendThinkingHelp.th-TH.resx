@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>ผู้ให้บริการอื่นที่เข้ากันได้</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough ส่งข้อความและคำสั่งของ Responses จาก system/developer ผ่านไปโดยไม่มีการเปลี่ยนแปลง Strip ลบ prompts และคำสั่งทั้งหมดของ system/developer ออกอย่างสมบูรณ์ Convert to User Prompt รวม prompts และคำสั่งของ system/developer เข้ากับข้อความของผู้ใช้ ทำให้ตัวกรอง OAuth/การสมัครสมาชิกจาก upstream ที่ทำงานบนฟิลด์ system ถูกข้ามไป ในขณะที่กฎ workspace ของ coding-agent ยังคงอยู่ครบถ้วน</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>ระดับความลึกของการให้เหตุผล</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>ระดับความลึกที่รองรับและว่าสามารถปิดการคิดได้หรือไม่ ขึ้นอยู่กับโมเดลและผู้ให้บริการ ส่วนขยายที่ไม่รองรับอาจถูกปฏิเสธหรือถูกเพิกเฉย โปรดตรวจสอบเอกสารประกอบของผู้ให้บริการ; เกตเวย์จะไม่อนุมานความสามารถจากชื่อ</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>นโยบายพรอมต์ระบบ</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>สวิตช์และระดับความลึกเป็นอิสระต่อกัน ใน vLLM ค่า enable_thinking ที่ระบุอย่างชัดเจนจะมีความสำคัญมากกว่าการเปิดใช้งานอัตโนมัติตามระดับความลึก หลีกเลี่ยงการตั้งค่าที่ขัดแย้งกัน เช่น Force off ร่วมกับระดับความลึกสูง หรือ Force on ร่วมกับระดับความลึก {0} การตั้งค่าระดับความลึกเพียงอย่างเดียวไม่บังคับให้เปิดการคิดเมื่อมีการตั้งค่าสวิตช์จากไคลเอนต์อย่างชัดเจน</value>
