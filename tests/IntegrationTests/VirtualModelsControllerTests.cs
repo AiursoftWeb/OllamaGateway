@@ -344,4 +344,90 @@ public class VirtualModelsControllerTests : TestBase
             Assert.AreNotEqual(HttpStatusCode.InternalServerError, addBackendResponse.StatusCode, "AddBackend returned 500 when underlyingModel was empty!");
         }
     }
+
+    [TestMethod]
+    public async Task CreateAddAndUpdateBackend_PersistsSystemPromptPolicyAcrossProtocols()
+    {
+        await LoginAsAdmin();
+        var name = $"sys-policy-{Guid.NewGuid():N}:latest";
+        int providerId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var provider = new OllamaProvider
+            {
+                Name = "System policy provider",
+                BaseUrl = "https://example.test",
+                ProviderType = ProviderType.OpenAI
+            };
+            db.OllamaProviders.Add(provider);
+            await db.SaveChangesAsync();
+            providerId = provider.Id;
+        }
+
+        var created = await PostForm("/VirtualModels/Create", new Dictionary<string, string>
+        {
+            ["Name"] = name,
+            ["ProviderId"] = providerId.ToString(),
+            ["UnderlyingModel"] = "primary-model",
+            ["Protocol"] = "1",
+            ["SystemPromptPolicy"] = "2"
+        });
+        Assert.AreEqual(HttpStatusCode.Found, created.StatusCode);
+
+        int modelId;
+        int backendId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var model = await db.VirtualModels.Include(m => m.VirtualModelBackends).SingleAsync(m => m.Name == name);
+            modelId = model.Id;
+            var first = model.VirtualModelBackends.Single();
+            backendId = first.Id;
+            Assert.AreEqual(SystemPromptPolicy.ConvertToUser, first.SystemPromptPolicy);
+        }
+
+        var editHtml = await Http.GetStringAsync($"/VirtualModels/Edit/{modelId}");
+        Assert.Contains("name=\"systemPromptPolicy\"", editHtml);
+        Assert.Contains("Convert to User Prompt", editHtml);
+
+        var added = await PostForm($"/VirtualModels/AddBackend/{modelId}", new Dictionary<string, string>
+        {
+            ["providerId"] = providerId.ToString(),
+            ["underlyingModel"] = "secondary-model",
+            ["protocol"] = "2",
+            ["systemPromptPolicy"] = "1"
+        }, tokenUrl: $"/VirtualModels/Edit/{modelId}");
+        Assert.AreEqual(HttpStatusCode.Found, added.StatusCode);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var second = await db.VirtualModelBackends.SingleAsync(
+                b => b.VirtualModelId == modelId && b.UnderlyingModelName == "secondary-model");
+            Assert.AreEqual(SystemPromptPolicy.Strip, second.SystemPromptPolicy);
+        }
+
+        // SystemPromptPolicy applies across all protocols (including OllamaNative), so switching protocol preserves it.
+        foreach (var (protocol, policyValue, expected) in new[]
+                 {
+                     ("0", "1", SystemPromptPolicy.Strip),
+                     ("2", "2", SystemPromptPolicy.ConvertToUser),
+                     ("1", "0", SystemPromptPolicy.Passthrough)
+                 })
+        {
+            var updated = await PostForm($"/VirtualModels/UpdateBackend/{backendId}", new Dictionary<string, string>
+            {
+                ["protocol"] = protocol,
+                ["priority"] = "1",
+                ["weight"] = "1",
+                ["systemPromptPolicy"] = policyValue
+            }, tokenUrl: $"/VirtualModels/Edit/{modelId}");
+            Assert.AreEqual(HttpStatusCode.Found, updated.StatusCode);
+
+            using var scope = Server!.Services.CreateScope();
+            var saved = await scope.ServiceProvider.GetRequiredService<TemplateDbContext>().VirtualModelBackends.FindAsync(backendId);
+            Assert.AreEqual(expected, saved!.SystemPromptPolicy);
+        }
+    }
 }

@@ -366,6 +366,9 @@ namespace Aiursoft.OllamaGateway.MySql.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<int>("SystemPromptPolicy")
+                        .HasColumnType("int");
+
                     b.Property<string>("UnderlyingModelName")
                         .IsRequired()
                         .HasMaxLength(100)

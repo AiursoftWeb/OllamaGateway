@@ -117,6 +117,16 @@
                             <span asp-validation-for="OllamaThinkOverride" class="text-danger"></span>
                             <span asp-validation-for="ReasoningEffortOverride" class="text-danger"></span>
                         </div>
+                        <div class="mb-3">
+                            <label asp-for="SystemPromptPolicy" class="form-label">@Localizer["System Prompt Policy"]</label><button type="button" class="btn btn-link btn-sm p-0 ms-1" data-bs-toggle="modal" data-bs-target="#backend-thinking-help" aria-label="@Localizer["Thinking settings help"]"><i data-lucide="help-circle" style="width:14px;height:14px;"></i></button>
+                            <select asp-for="SystemPromptPolicy" class="form-select">
+                                <option value="0">@Localizer["Passthrough (Default)"]</option>
+                                <option value="1">@Localizer["Strip (Remove)"]</option>
+                                <option value="2">@Localizer["Convert to User Prompt"]</option>
+                            </select>
+                            <div class="form-text small">@Localizer["Controls how system/developer prompts and Responses instructions are sent to this backend."]</div>
+                            <span asp-validation-for="SystemPromptPolicy" class="text-danger"></span>
+                        </div>
 
                         <hr />
                         <h6 class="card-subtitle mb-2 text-muted">@Localizer["Optional Model Overrides"]</h6>

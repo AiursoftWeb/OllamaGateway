@@ -375,4 +375,74 @@ public class DashboardControllerTests : TestBase
         Assert.IsTrue(content.Contains("virtualSvcBusy"), "Mermaid code should contain virtualSvcBusy class when a model is busy.");
         Assert.IsTrue(content.Contains("physicalBusy"), "Mermaid code should contain physicalBusy class when a physical model is busy.");
     }
+
+    [TestMethod]
+    public async Task GetMonitor_RendersSystemPromptPolicyLabel()
+    {
+        await LoginAsAdmin();
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var provider = new OllamaProvider
+        {
+            Name = "sysprompt-monitor-" + Guid.NewGuid(),
+            BaseUrl = "http://localhost:1",
+            ProviderType = ProviderType.OpenAI,
+            SupportsOpenAiChatCompletions = true,
+            SupportsOpenAiResponses = true
+        };
+        var passthroughBackend = new VirtualModelBackend
+        {
+            Provider = provider,
+            UnderlyingModelName = "model-passthrough",
+            Protocol = BackendProtocol.OpenAiChatCompletions,
+            SystemPromptPolicy = SystemPromptPolicy.Passthrough,
+            Enabled = true,
+            IsHealthy = true
+        };
+        var stripBackend = new VirtualModelBackend
+        {
+            Provider = provider,
+            UnderlyingModelName = "model-strip",
+            Protocol = BackendProtocol.OpenAiResponses,
+            SystemPromptPolicy = SystemPromptPolicy.Strip,
+            Enabled = true,
+            IsHealthy = true
+        };
+        var convertBackend = new VirtualModelBackend
+        {
+            Provider = provider,
+            UnderlyingModelName = "model-convert",
+            Protocol = BackendProtocol.OpenAiChatCompletions,
+            SystemPromptPolicy = SystemPromptPolicy.ConvertToUser,
+            Enabled = true,
+            IsHealthy = true
+        };
+        var model = new VirtualModel
+        {
+            Name = $"sysprompt-monitor-{Guid.NewGuid()}",
+            Type = ModelType.Chat,
+            VirtualModelBackends = [passthroughBackend, stripBackend, convertBackend]
+        };
+        db.VirtualModels.Add(model);
+        await db.SaveChangesAsync();
+
+        var response = await Http.GetAsync("/Dashboard/Monitor");
+        response.EnsureSuccessStatusCode();
+        var html = System.Net.WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
+
+        var passthroughLabel = Regex.Match(html, $"backend-route-{passthroughBackend.Id}'>(.*?)</span></span>", RegexOptions.Singleline).Value;
+        Assert.DoesNotContain("System prompt:", passthroughLabel);
+        var passthroughDetail = Regex.Match(html, $"data-backend-id=\"{passthroughBackend.Id}\">(.*?)</span>", RegexOptions.Singleline).Value;
+        Assert.Contains("System prompt: passthrough", passthroughDetail);
+
+        var stripLabel = Regex.Match(html, $"backend-route-{stripBackend.Id}'>(.*?)</span></span>", RegexOptions.Singleline).Value;
+        Assert.Contains("System prompt: strip", stripLabel);
+        var stripDetail = Regex.Match(html, $"data-backend-id=\"{stripBackend.Id}\">(.*?)</span>", RegexOptions.Singleline).Value;
+        Assert.Contains("System prompt: strip", stripDetail);
+
+        var convertLabel = Regex.Match(html, $"backend-route-{convertBackend.Id}'>(.*?)</span></span>", RegexOptions.Singleline).Value;
+        Assert.Contains("System prompt: convert to user", convertLabel);
+        var convertDetail = Regex.Match(html, $"data-backend-id=\"{convertBackend.Id}\">(.*?)</span>", RegexOptions.Singleline).Value;
+        Assert.Contains("System prompt: convert to user", convertDetail);
+    }
 }

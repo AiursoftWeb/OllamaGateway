@@ -33,6 +33,29 @@ public enum ReasoningEffortOverrideMode
     DefaultWhenUnset = 1
 }
 
+/// <summary>
+/// Controls how incoming system prompts (<c>system</c>, <c>developer</c>, and Responses <c>instructions</c>)
+/// are handled when dispatching requests to this physical backend.
+/// </summary>
+public enum SystemPromptPolicy
+{
+    /// <summary>
+    /// Forward system/developer prompts and instructions untouched (default).
+    /// </summary>
+    Passthrough = 0,
+
+    /// <summary>
+    /// Remove all system/developer messages and top-level instructions before sending upstream.
+    /// </summary>
+    Strip = 1,
+
+    /// <summary>
+    /// Extract system/developer prompts and top-level instructions and merge them into user messages
+    /// so upstream OAuth/subscription filters on system fields are bypassed while preserving agent context.
+    /// </summary>
+    ConvertToUser = 2
+}
+
 [ExcludeFromCodeCoverage]
 public class VirtualModelBackend
 {
@@ -58,6 +81,8 @@ public class VirtualModelBackend
     public string? ReasoningEffortOverride { get; set; }
 
     public ReasoningEffortOverrideMode ReasoningEffortMode { get; set; } = ReasoningEffortOverrideMode.ForceOverride;
+
+    public SystemPromptPolicy SystemPromptPolicy { get; set; } = SystemPromptPolicy.Passthrough;
 
     public int Priority { get; set; }
 
