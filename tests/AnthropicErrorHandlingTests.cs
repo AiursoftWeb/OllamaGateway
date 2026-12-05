@@ -1,10 +1,11 @@
+using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Aiursoft.OllamaGateway.Controllers;
 using Aiursoft.OllamaGateway.Entities;
 using Aiursoft.OllamaGateway.Gateway;
 using Aiursoft.OllamaGateway.Gateway.Chat;
 using Aiursoft.OllamaGateway.Models;
-using Aiursoft.OllamaGateway.Models.AnthropicViewModels;
 using Aiursoft.OllamaGateway.Services;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
@@ -15,14 +16,53 @@ namespace Aiursoft.OllamaGateway.Tests;
 [TestClass]
 public class AnthropicErrorHandlingTests
 {
-    [TestMethod]
-    [DataRow(false)]
-    [DataRow(true)]
-    public async Task ClientCancellation_DoesNotWriteErrorResponse(bool started)
-    {
-        var (controller, context, log, lifetime) = CreateController(started, true, new TaskCanceledException());
+    private static readonly ProtocolDialect[] AllDialects =
+    [
+        ProtocolDialect.OllamaNative,
+        ProtocolDialect.OpenAiChatCompletions,
+        ProtocolDialect.OpenAiResponses,
+        ProtocolDialect.AnthropicMessages
+    ];
 
-        await controller.Messages(new AnthropicMessageRequest());
+    public static IEnumerable<object[]> CancellationCases()
+    {
+        foreach (var dialect in AllDialects)
+        {
+            yield return [dialect, false];
+            yield return [dialect, true];
+        }
+    }
+
+    public static IEnumerable<object[]> StartedFailureCases()
+    {
+        foreach (var dialect in AllDialects)
+        {
+            yield return [dialect, false];
+            yield return [dialect, true];
+        }
+    }
+
+    public static IEnumerable<object[]> DialectCases() =>
+        AllDialects.Select(d => new object[] { d });
+
+    [TestMethod]
+    [DynamicData(nameof(CancellationCases))]
+    public async Task ClientCancellation_DoesNotWriteErrorResponse(ProtocolDialect dialect, bool started)
+    {
+        var (gateway, context, log, lifetime) = CreateGateway(started, true, new TaskCanceledException());
+
+        if (dialect == ProtocolDialect.AnthropicMessages)
+        {
+            var controller = new AnthropicController(gateway)
+            {
+                ControllerContext = new ControllerContext { HttpContext = context }
+            };
+            await controller.Messages();
+        }
+        else
+        {
+            await gateway.ExecuteAsync(dialect, context);
+        }
 
         Assert.AreEqual(200, context.Response.StatusCode);
         Assert.AreEqual(0L, context.Response.Body.Length);
@@ -32,16 +72,15 @@ public class AnthropicErrorHandlingTests
     }
 
     [TestMethod]
-    [DataRow(false)]
-    [DataRow(true)]
-    public async Task StartedResponseFailure_AbortsWithoutChangingStatusOrAppendingJson(bool timeout)
+    [DynamicData(nameof(StartedFailureCases))]
+    public async Task StartedResponseFailure_AbortsWithoutChangingStatusOrAppendingJson(ProtocolDialect dialect, bool timeout)
     {
         Exception error = timeout ? new TaskCanceledException("upstream failed") : new IOException("upstream failed");
-        var (controller, context, log, lifetime) = CreateController(true, false, error);
-        await context.Response.WriteAsync("event: message_start\n\n");
+        var (gateway, context, log, lifetime) = CreateGateway(true, false, error);
+        await context.Response.WriteAsync("data: {\"partial\":true}\n\n");
         var length = context.Response.Body.Length;
 
-        await controller.Messages(new AnthropicMessageRequest());
+        await gateway.ExecuteAsync(dialect, context);
 
         Assert.AreEqual(200, context.Response.StatusCode);
         Assert.AreEqual(length, context.Response.Body.Length);
@@ -51,41 +90,76 @@ public class AnthropicErrorHandlingTests
     }
 
     [TestMethod]
-    public async Task UnstartedFailure_ReturnsJson500()
+    [DynamicData(nameof(DialectCases))]
+    public async Task UnstartedFailure_Returns500(ProtocolDialect dialect)
     {
-        // 未由客户端取消的超时仍应作为服务器异常处理。
-        var (controller, context, log, lifetime) = CreateController(false, false, new TaskCanceledException("upstream timeout"));
+        // Uncanceled upstream timeouts before headers are sent must be surfaced as 500 server errors, never 200 OK.
+        var (gateway, context, log, lifetime) = CreateGateway(false, false, new TaskCanceledException("upstream timeout"));
 
-        await controller.Messages(new AnthropicMessageRequest());
+        await gateway.ExecuteAsync(dialect, context);
 
         Assert.AreEqual(500, context.Response.StatusCode);
         Assert.AreEqual(500, log.Log.StatusCode);
-        Assert.AreEqual("application/json", context.Response.ContentType);
         Assert.IsFalse(log.Log.Success);
         Assert.IsFalse(lifetime.Aborted);
         context.Response.Body.Position = 0;
-        var json = await JsonNode.ParseAsync(context.Response.Body);
-        Assert.AreEqual("error", json!["type"]!.GetValue<string>());
-        Assert.AreEqual("internal_error", json["error"]!["type"]!.GetValue<string>());
+
+        if (dialect == ProtocolDialect.AnthropicMessages)
+        {
+            Assert.AreEqual("application/json", context.Response.ContentType);
+            var json = await JsonNode.ParseAsync(context.Response.Body);
+            Assert.AreEqual("error", json!["type"]!.GetValue<string>());
+            Assert.AreEqual("internal_error", json["error"]!["type"]!.GetValue<string>());
+        }
+        else if (dialect == ProtocolDialect.OpenAiResponses)
+        {
+            Assert.AreEqual("application/json", context.Response.ContentType);
+            var json = await JsonNode.ParseAsync(context.Response.Body);
+            Assert.AreEqual("internal_error", json!["error"]!["code"]!.GetValue<string>());
+        }
+        else
+        {
+            using var reader = new StreamReader(context.Response.Body, Encoding.UTF8);
+            var text = await reader.ReadToEndAsync();
+            StringAssert.Contains(text, "Internal Server Error");
+        }
     }
 
-    private static (AnthropicController Controller, DefaultHttpContext Context, RequestLogContext Log, TestLifetimeFeature Lifetime)
-        CreateController(bool started, bool canceled, Exception error)
+    [TestMethod]
+    [DynamicData(nameof(DialectCases))]
+    public async Task MalformedJson_Returns400(ProtocolDialect dialect)
+    {
+        var (gateway, context, log, lifetime) = CreateGateway(false, false, new JsonException("Malformed payload"));
+
+        await gateway.ExecuteAsync(dialect, context);
+
+        Assert.AreEqual(400, context.Response.StatusCode);
+        Assert.AreEqual(400, log.Log.StatusCode);
+        Assert.IsFalse(log.Log.Success);
+        Assert.IsFalse(lifetime.Aborted);
+    }
+
+    private static (ChatGatewayService Gateway, DefaultHttpContext Context, RequestLogContext Log, TestLifetimeFeature Lifetime)
+        CreateGateway(bool started, bool canceled, Exception error)
     {
         var context = new DefaultHttpContext();
         context.Features.Set<IHttpResponseFeature>(new TestResponseFeature(started));
         var lifetime = new TestLifetimeFeature { RequestAborted = new CancellationToken(canceled) };
         context.Features.Set<IHttpRequestLifetimeFeature>(lifetime);
-        context.Request.Body = new MemoryStream();
+        context.Request.Body = new MemoryStream(Encoding.UTF8.GetBytes("{}"));
         context.Response.Body = new MemoryStream();
         var log = new RequestLogContext();
         var tracker = new GatewayRequestTracker(log, null!, null!, null!);
-        var controller = new AnthropicController(log, NullLogger<AnthropicController>.Instance,
-            tracker, null!, null!, new ThrowingCompiler(error), null!)
-        {
-            ControllerContext = new ControllerContext { HttpContext = context }
-        };
-        return (controller, context, log, lifetime);
+        var gateway = new ChatGatewayService(
+            log,
+            NullLogger<ChatGatewayService>.Instance,
+            tracker,
+            null!,
+            null!,
+            null!,
+            new ThrowingCompiler(error),
+            null!);
+        return (gateway, context, log, lifetime);
     }
 
     private sealed class TestResponseFeature(bool started) : HttpResponseFeature, IHttpResponseFeature

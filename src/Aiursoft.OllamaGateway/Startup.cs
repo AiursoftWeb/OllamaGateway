@@ -100,6 +100,7 @@ public class Startup : IWebStartup
         services.AddScoped<Gateway.Chat.IChatWireResponseWriter, Gateway.Chat.OpenAiResponsesWireResponseWriter>();
         services.AddScoped<Gateway.Chat.IChatWireResponseWriter, Gateway.Chat.OllamaChatWireResponseWriter>();
         services.AddScoped<Gateway.Chat.IChatResponseDispatcher, Gateway.Chat.ChatResponseDispatcher>();
+        services.AddScoped<Gateway.Chat.IChatGatewayService, Gateway.Chat.ChatGatewayService>();
         services.AddAssemblyDependencies(typeof(Startup).Assembly);
         services.AddSingleton<NavigationState<Startup>>();
         services.AddScoped<Models.RequestLogContext>();

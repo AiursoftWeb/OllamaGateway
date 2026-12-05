@@ -1,19 +1,18 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Diagnostics.CodeAnalysis;
 using Aiursoft.OllamaGateway.Authorization;
 using Aiursoft.OllamaGateway.Entities;
 using Aiursoft.OllamaGateway.Gateway;
 using Aiursoft.OllamaGateway.Gateway.Chat;
 using Aiursoft.OllamaGateway.Gateway.Embeddings;
 using Aiursoft.OllamaGateway.Gateway.Execution;
+using Aiursoft.OllamaGateway.Models;
 using Aiursoft.OllamaGateway.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Aiursoft.OllamaGateway.Middlewares;
-using Aiursoft.OllamaGateway.Models;
 
 namespace Aiursoft.OllamaGateway.Controllers;
 
@@ -84,149 +83,31 @@ public class ProxyController(
     GatewayRequestTracker requestTracker,
     IBackendInvoker backendInvoker,
     IGatewayModelResolver modelResolver,
-    IEmbeddingGatewayService embeddingGatewayService,
-    IChatRequestCompiler chatRequestCompiler,
-    IChatResponseDispatcher chatResponseDispatcher) : ControllerBase
+    IChatGatewayService chatGatewayService,
+    IEmbeddingGatewayService embeddingGatewayService) : ControllerBase
 {
-    private static readonly HashSet<string> HeaderBlacklist = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "Transfer-Encoding", "Content-Length", "Connection", "Keep-Alive", "Upgrade", "Host", "Accept-Ranges"
-    };
-
     // OUTBOUND serialization to Ollama/upstream — System.Text.Json with SnakeCaseLower.
     // Used when serializing C# model objects (e.g. OllamaRequestModel) into the JSON body
     // that is forwarded to the real Ollama instance. SnakeCaseLower converts "NumCtx" → "num_ctx"
     // automatically, matching the Ollama API wire format.
-    // STJ is also used throughout this controller for mutable DOM manipulation of streaming
-    // NDJSON/SSE chunks (JsonNode), which has no ergonomic equivalent in Newtonsoft.
     private static readonly JsonSerializerOptions OllamaJsonOptions = new()
     {
         DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
     };
 
-
     [HttpPost("chat")]
-    [EnableBodyBuffering]
-    public async Task Chat([FromBody] OllamaRequestModel input)
-    {
-        logContext.Log.UserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "Anonymous";
-        logContext.Log.ApiKeyName = User.FindFirst("ApiKeyName")?.Value ??
-                                    (User.Identity?.IsAuthenticated == true ? "Web Session" : "Anonymous");
+    public Task Chat() =>
+        chatGatewayService.ExecuteAsync(ProtocolDialect.OllamaNative, HttpContext);
 
-        try
-        {
-            var resolution = await modelResolver.ResolveChatAsync(
-                input.Model,
-                User,
-                HttpContext.RequestAborted);
-            if (!resolution.IsSuccess)
-            {
-                Response.StatusCode = resolution.Error!.StatusCode;
-                await Response.WriteAsync(resolution.Error.Message, HttpContext.RequestAborted);
-                return;
-            }
-
-            var virtualModel = resolution.VirtualModel!;
-            var backend = resolution.Backend!;
-            if (backend.Provider == null)
-                throw new InvalidOperationException("Resolved backend has no provider.");
-
-            Request.Body.Position = 0;
-            using var bodyReader = new StreamReader(Request.Body, Encoding.UTF8, leaveOpen: true);
-            var rawBody = await bodyReader.ReadToEndAsync(HttpContext.RequestAborted);
-            var decodedRequest = chatRequestCompiler.Decode(ProtocolDialect.OllamaNative, rawBody);
-            TrackChatRequest(input, virtualModel, decodedRequest.Request.LastUserText, decodedRequest.Request.Stream);
-
-            var result = await backendInvoker.SendAsync(
-                virtualModel,
-                backend,
-                decodedRequest.Request.RequiredCapabilities,
-                candidate => chatRequestCompiler.CreateProviderRequest(decodedRequest, virtualModel, candidate),
-                HttpContext.RequestAborted,
-                decodedRequest.Request.PreferredCapabilities);
-
-            if (result == null)
-            {
-                var error = $"No available backend for model '{virtualModel.Name}' supports the required request capabilities.";
-                Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
-                logContext.Log.StatusCode = Response.StatusCode;
-                logContext.Log.Success = false;
-                logContext.Log.Answer = error;
-                await Response.WriteAsync(error, HttpContext.RequestAborted);
-                return;
-            }
-
-            await using (result)
-            {
-                var upstreamResponse = result.Response;
-                logContext.Log.BackendId = result.Backend.Id;
-                Response.StatusCode = (int)upstreamResponse.StatusCode;
-                CopyHeaders(upstreamResponse);
-                logContext.Log.StatusCode = Response.StatusCode;
-                logContext.Log.Success = upstreamResponse.IsSuccessStatusCode;
-                logger.LogInformation(
-                    "[{TraceId}] Received response from upstream: {StatusCode} for chat request for model {Model}",
-                    HttpContext.TraceIdentifier,
-                    (int)upstreamResponse.StatusCode,
-                    virtualModel.Name);
-
-                if (!upstreamResponse.IsSuccessStatusCode)
-                {
-                    var error = await upstreamResponse.Content.ReadAsStringAsync(HttpContext.RequestAborted);
-                    logContext.Log.Answer = error;
-                    await Response.WriteAsync(error, HttpContext.RequestAborted);
-                    return;
-                }
-
-                await chatResponseDispatcher.WriteAsync(
-                    ProtocolDialect.OllamaNative,
-                    upstreamResponse,
-                    virtualModel,
-                    result.Backend,
-                    decodedRequest.Request.Stream,
-                    HttpContext);
-            }
-        }
-        catch (OperationCanceledException ex)
-        {
-            logger.LogWarning("Chat request to Ollama was canceled by the client or timed out.");
-            logContext.Log.Success = false;
-            logContext.Log.Answer = ex.ToString();
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Error in ProxyController.Chat");
-            logContext.Log.Success = false;
-            logContext.Log.Answer = ex.ToString();
-            if (!Response.HasStarted)
-            {
-                Response.StatusCode = StatusCodes.Status500InternalServerError;
-                await Response.WriteAsync("Internal Server Error in Gateway.");
-            }
-        }
-        finally
-        {
-            requestTracker.Complete();
-        }
-    }
-
-    private void TrackChatRequest(
-        OllamaRequestModel input,
-        VirtualModel virtualModel, string displayQuestion, bool streaming)
-    {
-        requestTracker.Begin(
-            virtualModel,
-            input.Messages?.LastOrDefault()?.Content ?? string.Empty,
-            input.Messages?.Count ?? 0,
-            HttpContext, displayQuestion, streaming);
-    }
+    [HttpPost("embed")]
+    public Task Embed() =>
+        embeddingGatewayService.ExecuteAsync(ProtocolDialect.OllamaNative, HttpContext);
 
     [HttpPost("generate")]
     public async Task Generate([FromBody] OllamaRequestModel input)
     {
-        logContext.Log.UserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "Anonymous";
-        logContext.Log.ApiKeyName = User.FindFirst("ApiKeyName")?.Value ?? (User.Identity?.IsAuthenticated == true ? "Web Session" : "Anonymous");
+        GatewayHttpHeaders.SetRequestLogIdentity(logContext, User);
 
         try
         {
@@ -300,7 +181,7 @@ public class ProxyController(
                 logContext.Log.BackendId = backend.Id;
 
                 Response.StatusCode = (int)response.StatusCode;
-                CopyHeaders(response);
+                GatewayHttpHeaders.CopySafeHeaders(response, Response);
 
                 logContext.Log.StatusCode = Response.StatusCode;
                 logContext.Log.Success = response.IsSuccessStatusCode;
@@ -402,118 +283,30 @@ public class ProxyController(
                 }
             }
         }
-        catch (OperationCanceledException ex)
+        catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)
         {
-            logger.LogWarning("Generate request to Ollama was canceled by the client or timed out.");
+            logger.LogDebug("Generate request to Ollama was canceled by the client");
             logContext.Log.Success = false;
-            logContext.Log.Answer = ex.ToString();
+            logContext.Log.Answer = "Client canceled the request.";
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in ProxyController.Generate");
             logContext.Log.Success = false;
-            logContext.Log.Answer = ex.ToString();
-            if (!Response.HasStarted)
+            logContext.Log.Answer = ex.Message;
+            if (HttpContext.RequestAborted.IsCancellationRequested || Response.HasStarted)
             {
-                Response.StatusCode = 500;
-                await Response.WriteAsync("Internal Server Error in Gateway.");
-            }
-        }
-        finally
-        {
-            requestTracker.Complete();
-        }
-    }
-
-    [HttpPost("embed")]
-    public async Task Embed()
-    {
-        JsonNode? inputNode;
-        try
-        {
-            inputNode = await JsonNode.ParseAsync(Request.Body, cancellationToken: HttpContext.RequestAborted);
-        }
-        catch
-        {
-            inputNode = null;
-        }
-
-        if (inputNode == null)
-        {
-            Response.StatusCode = 400;
-            await Response.WriteAsync("Request body is empty or invalid JSON.");
-            return;
-        }
-
-        logContext.Log.UserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "Anonymous";
-        logContext.Log.ApiKeyName = User.FindFirst("ApiKeyName")?.Value ?? (User.Identity?.IsAuthenticated == true ? "Web Session" : "Anonymous");
-
-        try
-        {
-            var modelName = inputNode["model"]?.GetValue<string>();
-            var resolution = await modelResolver.ResolveEmbeddingAsync(
-                modelName,
-                User,
-                HttpContext.RequestAborted);
-            if (!resolution.IsSuccess)
-            {
-                Response.StatusCode = resolution.Error!.StatusCode;
-                await Response.WriteAsync(resolution.Error.Message, HttpContext.RequestAborted);
+                HttpContext.Abort();
                 return;
             }
 
-            var virtualModel = resolution.VirtualModel!;
-            var backend = resolution.Backend!;
-            if (backend.Provider == null) throw new InvalidOperationException("Resolved backend has no provider.");
-
-            requestTracker.Begin(
-                virtualModel,
-                inputNode["input"]?.ToString() ?? inputNode["prompt"]?.ToString() ?? string.Empty,
-                1,
-                HttpContext);
-
-            await embeddingGatewayService.ExecuteAsync(
-                ProtocolDialect.OllamaNative,
-                inputNode.AsObject(),
-                virtualModel,
-                backend,
-                HttpContext);
-        }
-        catch (OperationCanceledException ex)
-        {
-            logger.LogWarning("Embedding request to Ollama was canceled by the client or timed out.");
-            logContext.Log.Success = false;
-            logContext.Log.Answer = ex.ToString();
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Error in ProxyController.Embed");
-            logContext.Log.Success = false;
-            logContext.Log.Answer = ex.ToString();
-            if (!Response.HasStarted)
-            {
-                Response.StatusCode = 500;
-                await Response.WriteAsync("Internal Server Error in Gateway.");
-            }
+            Response.StatusCode = 500;
+            logContext.Log.StatusCode = 500;
+            await Response.WriteAsync("Internal Server Error in Gateway.");
         }
         finally
         {
             requestTracker.Complete();
-        }
-    }
-
-    private void CopyHeaders(HttpResponseMessage response)
-    {
-        foreach (var header in response.Headers)
-        {
-            if (!HeaderBlacklist.Contains(header.Key))
-                Response.Headers[header.Key] = header.Value.ToArray();
-        }
-
-        foreach (var header in response.Content.Headers)
-        {
-            if (!HeaderBlacklist.Contains(header.Key))
-                Response.Headers[header.Key] = header.Value.ToArray();
         }
     }
 
@@ -532,7 +325,7 @@ public class ProxyController(
             Model = vm.Name,
             ModifiedAt = vm.CreatedAt,
             Details = new OllamaService.OllamaModelDetails
-            {
+        {
                 Format = "gguf",
                 Family = vm.Type == ModelType.Chat ? "llama" : "bert",
                 ParameterSize = "Unknown",
