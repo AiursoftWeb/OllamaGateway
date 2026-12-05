@@ -6,13 +6,19 @@ namespace Aiursoft.OllamaGateway.Gateway.Chat;
 /// <summary>
 /// Shared post-build wire-format hygiene gate applied to outgoing upstream JSON payloads
 /// regardless of whether they came from same-dialect passthrough or cross-dialect IR translation.
-/// Vendor extension fields are intentionally preserved; only invalid protocol structures and
-/// leaked foreign-dialect envelope keys are repaired.
+/// Vendor extension fields are intentionally preserved; only invalid protocol structures,
+/// leaked foreign-dialect envelope keys, and configured backend system-prompt policies are applied.
 /// </summary>
 public static class GatewayOutboundRequestSanitizer
 {
-    public static void Sanitize(BackendProtocol protocol, JsonObject body)
+    public static void Sanitize(
+        BackendProtocol protocol,
+        JsonObject body,
+        SystemPromptPolicy systemPromptPolicy = SystemPromptPolicy.Passthrough)
     {
+        if (systemPromptPolicy != SystemPromptPolicy.Passthrough)
+            ApplySystemPromptPolicy(protocol, body, systemPromptPolicy);
+
         switch (protocol)
         {
             case BackendProtocol.OllamaNative:
@@ -28,6 +34,351 @@ public static class GatewayOutboundRequestSanitizer
                 throw new ArgumentOutOfRangeException(nameof(protocol), protocol, null);
         }
     }
+
+    private static void ApplySystemPromptPolicy(
+        BackendProtocol protocol,
+        JsonObject body,
+        SystemPromptPolicy policy)
+    {
+        switch (protocol)
+        {
+            case BackendProtocol.OllamaNative:
+                ApplyMessagesSystemPromptPolicy(body, policy, allowPartArrays: false);
+                break;
+            case BackendProtocol.OpenAiChatCompletions:
+                ApplyMessagesSystemPromptPolicy(body, policy, allowPartArrays: true);
+                break;
+            case BackendProtocol.OpenAiResponses:
+                ApplyResponsesSystemPromptPolicy(body, policy);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(protocol), protocol, null);
+        }
+    }
+
+    private static void ApplyMessagesSystemPromptPolicy(
+        JsonObject body,
+        SystemPromptPolicy policy,
+        bool allowPartArrays)
+    {
+        var pending = ExtractAndRemoveTopLevelSystemPrompts(body);
+
+        if (policy == SystemPromptPolicy.Strip)
+        {
+            if (body["messages"] is not JsonArray stripMessages) return;
+            for (var i = stripMessages.Count - 1; i >= 0; i--)
+            {
+                if (stripMessages[i] is JsonObject item &&
+                    IsSystemOrDeveloperRole(ChatRequestDecoding.StringValue(item["role"])))
+                {
+                    stripMessages.RemoveAt(i);
+                }
+            }
+            return;
+        }
+
+        if (body["messages"] is not JsonArray messages)
+        {
+            if (pending.Count == 0) return;
+            messages = new JsonArray();
+            body["messages"] = messages;
+        }
+
+        for (var i = 0; i < messages.Count; i++)
+        {
+            if (messages[i] is not JsonObject message) continue;
+            var role = ChatRequestDecoding.StringValue(message["role"]);
+            if (IsSystemOrDeveloperRole(role))
+            {
+                var extracted = ExtractMessageText(message["content"]);
+                if (!string.IsNullOrWhiteSpace(extracted))
+                    pending.Add(extracted);
+                messages.RemoveAt(i);
+                i--;
+                continue;
+            }
+
+            if (pending.Count == 0) continue;
+
+            var combined = string.Join("\n\n", pending);
+            pending.Clear();
+
+            if (IsUserRole(role))
+            {
+                PrependTextToChatMessage(message, combined, allowPartArrays);
+            }
+            else if (i > 0 &&
+                     messages[i - 1] is JsonObject prev &&
+                     IsUserRole(ChatRequestDecoding.StringValue(prev["role"])))
+            {
+                AppendTextToChatMessage(prev, combined, allowPartArrays);
+            }
+            else
+            {
+                messages.Insert(i, new JsonObject { ["role"] = "user", ["content"] = combined });
+                i++;
+            }
+        }
+
+        if (pending.Count == 0) return;
+
+        var trailing = string.Join("\n\n", pending);
+        if (messages.Count > 0 &&
+            messages[^1] is JsonObject last &&
+            IsUserRole(ChatRequestDecoding.StringValue(last["role"])))
+        {
+            AppendTextToChatMessage(last, trailing, allowPartArrays);
+        }
+        else
+        {
+            messages.Add(new JsonObject { ["role"] = "user", ["content"] = trailing });
+        }
+    }
+
+    private static void ApplyResponsesSystemPromptPolicy(JsonObject body, SystemPromptPolicy policy)
+    {
+        var pending = ExtractAndRemoveTopLevelSystemPrompts(body);
+
+        if (policy == SystemPromptPolicy.Strip)
+        {
+            if (body["input"] is not JsonArray stripInput) return;
+            for (var i = stripInput.Count - 1; i >= 0; i--)
+            {
+                if (stripInput[i] is JsonObject item &&
+                    IsResponsesMessageItem(item) &&
+                    IsSystemOrDeveloperRole(ChatRequestDecoding.StringValue(item["role"])))
+                {
+                    stripInput.RemoveAt(i);
+                }
+            }
+            return;
+        }
+
+        if (body["input"] is JsonValue inputValue)
+        {
+            if (pending.Count > 0)
+            {
+                body["input"] = CombinePromptText(
+                    string.Join("\n\n", pending),
+                    ChatRequestDecoding.StringValue(inputValue));
+            }
+            return;
+        }
+
+        if (body["input"] is not JsonArray input)
+        {
+            if (pending.Count == 0) return;
+            input = new JsonArray();
+            body["input"] = input;
+        }
+
+        for (var i = 0; i < input.Count; i++)
+        {
+            if (input[i] is not JsonObject item) continue;
+            if (IsResponsesMessageItem(item) &&
+                IsSystemOrDeveloperRole(ChatRequestDecoding.StringValue(item["role"])))
+            {
+                var extracted = ExtractMessageText(item["content"]);
+                if (!string.IsNullOrWhiteSpace(extracted))
+                    pending.Add(extracted);
+                input.RemoveAt(i);
+                i--;
+                continue;
+            }
+
+            if (pending.Count == 0) continue;
+
+            var combined = string.Join("\n\n", pending);
+            pending.Clear();
+
+            if (IsResponsesUserMessage(item))
+            {
+                PrependTextToResponsesUserItem(item, combined);
+            }
+            else if (i > 0 &&
+                     input[i - 1] is JsonObject prev &&
+                     IsResponsesUserMessage(prev))
+            {
+                AppendTextToResponsesUserItem(prev, combined);
+            }
+            else
+            {
+                input.Insert(i, new JsonObject
+                {
+                    ["type"] = "message",
+                    ["role"] = "user",
+                    ["content"] = combined
+                });
+                i++;
+            }
+        }
+
+        if (pending.Count == 0) return;
+
+        var trailing = string.Join("\n\n", pending);
+        if (input.Count > 0 &&
+            input[^1] is JsonObject last &&
+            IsResponsesUserMessage(last))
+        {
+            AppendTextToResponsesUserItem(last, trailing);
+        }
+        else
+        {
+            input.Add(new JsonObject
+            {
+                ["type"] = "message",
+                ["role"] = "user",
+                ["content"] = trailing
+            });
+        }
+    }
+
+    private static List<string> ExtractAndRemoveTopLevelSystemPrompts(JsonObject body)
+    {
+        var result = new List<string>();
+        foreach (var key in new[] { "instructions", "system" })
+        {
+            if (!body.TryGetPropertyValue(key, out var node)) continue;
+            var extracted = ExtractMessageText(node);
+            if (!string.IsNullOrWhiteSpace(extracted))
+                result.Add(extracted);
+            body.Remove(key);
+        }
+        return result;
+    }
+
+    private static string ExtractMessageText(JsonNode? node)
+    {
+        if (node is null) return string.Empty;
+        if (node is JsonValue) return ChatRequestDecoding.StringValue(node);
+        if (node is not JsonArray array) return string.Empty;
+
+        var segments = new List<string>();
+        foreach (var element in array)
+        {
+            if (element is JsonValue)
+            {
+                var value = ChatRequestDecoding.StringValue(element);
+                if (!string.IsNullOrWhiteSpace(value)) segments.Add(value);
+                continue;
+            }
+
+            if (element is not JsonObject part) continue;
+            var partType = ChatRequestDecoding.StringValue(part["type"]);
+            if (string.IsNullOrEmpty(partType) || partType is "text" or "input_text" or "output_text")
+            {
+                var text = ChatRequestDecoding.StringValue(part["text"]);
+                if (!string.IsNullOrWhiteSpace(text)) segments.Add(text);
+            }
+        }
+
+        return string.Join("\n", segments);
+    }
+
+    private static void PrependTextToChatMessage(JsonObject message, string text, bool allowPartArrays)
+    {
+        if (allowPartArrays && message["content"] is JsonArray parts)
+        {
+            var firstText = parts.OfType<JsonObject>()
+                .FirstOrDefault(part => ChatRequestDecoding.StringValue(part["type"]) == "text");
+            if (firstText != null)
+            {
+                firstText["text"] = CombinePromptText(text, ChatRequestDecoding.StringValue(firstText["text"]));
+            }
+            else
+            {
+                parts.Insert(0, new JsonObject { ["type"] = "text", ["text"] = text });
+            }
+            return;
+        }
+
+        message["content"] = CombinePromptText(text, ChatRequestDecoding.StringValue(message["content"]));
+    }
+
+    private static void AppendTextToChatMessage(JsonObject message, string text, bool allowPartArrays)
+    {
+        if (allowPartArrays && message["content"] is JsonArray parts)
+        {
+            var lastText = parts.OfType<JsonObject>()
+                .LastOrDefault(part => ChatRequestDecoding.StringValue(part["type"]) == "text");
+            if (lastText != null)
+            {
+                lastText["text"] = CombinePromptText(ChatRequestDecoding.StringValue(lastText["text"]), text);
+            }
+            else
+            {
+                parts.Add(new JsonObject { ["type"] = "text", ["text"] = text });
+            }
+            return;
+        }
+
+        message["content"] = CombinePromptText(ChatRequestDecoding.StringValue(message["content"]), text);
+    }
+
+    private static void PrependTextToResponsesUserItem(JsonObject item, string text)
+    {
+        if (item["content"] is JsonArray parts)
+        {
+            var firstText = parts.OfType<JsonObject>()
+                .FirstOrDefault(part => ChatRequestDecoding.StringValue(part["type"]) is "input_text" or "text");
+            if (firstText != null)
+            {
+                firstText["text"] = CombinePromptText(text, ChatRequestDecoding.StringValue(firstText["text"]));
+            }
+            else
+            {
+                parts.Insert(0, new JsonObject { ["type"] = "input_text", ["text"] = text });
+            }
+            return;
+        }
+
+        item["content"] = CombinePromptText(text, ChatRequestDecoding.StringValue(item["content"]));
+    }
+
+    private static void AppendTextToResponsesUserItem(JsonObject item, string text)
+    {
+        if (item["content"] is JsonArray parts)
+        {
+            var lastText = parts.OfType<JsonObject>()
+                .LastOrDefault(part => ChatRequestDecoding.StringValue(part["type"]) is "input_text" or "text");
+            if (lastText != null)
+            {
+                lastText["text"] = CombinePromptText(ChatRequestDecoding.StringValue(lastText["text"]), text);
+            }
+            else
+            {
+                parts.Add(new JsonObject { ["type"] = "input_text", ["text"] = text });
+            }
+            return;
+        }
+
+        item["content"] = CombinePromptText(ChatRequestDecoding.StringValue(item["content"]), text);
+    }
+
+    private static string CombinePromptText(string first, string second)
+    {
+        if (string.IsNullOrWhiteSpace(first)) return second;
+        if (string.IsNullOrWhiteSpace(second)) return first;
+        return $"{first}\n\n{second}";
+    }
+
+    private static bool IsSystemOrDeveloperRole(string role) =>
+        string.Equals(role, "system", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(role, "developer", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsUserRole(string role) =>
+        string.Equals(role, "user", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsResponsesMessageItem(JsonObject item)
+    {
+        var type = ChatRequestDecoding.StringValue(item["type"], "message");
+        return (string.IsNullOrEmpty(type) || type is "message" or "easy_input_message") &&
+               !string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(item["role"]));
+    }
+
+    private static bool IsResponsesUserMessage(JsonObject item) =>
+        IsResponsesMessageItem(item) &&
+        IsUserRole(ChatRequestDecoding.StringValue(item["role"]));
 
     private static void SanitizeOllamaChat(JsonObject body)
     {
@@ -143,7 +494,6 @@ public static class GatewayOutboundRequestSanitizer
     private static void SanitizeResponsesParts(JsonNode? node)
     {
         if (node is not JsonArray parts) return;
-
         if (parts.OfType<JsonObject>().Any(part => !IsEmptyResponsesTextPart(part)))
         {
             for (var i = parts.Count - 1; i >= 0; i--)

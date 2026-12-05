@@ -13,6 +13,8 @@
                 <p>@Localizer["For Ollama-native backends, Force on or Force off sends boolean think. For OpenAI Chat or Responses backends, it writes chat_template_kwargs.enable_thinking. Other template arguments are preserved. This is a vLLM-style extension, not a universal OpenAI switch; leave it unconfigured for providers that do not support it."]</p>
                 <h6>@Localizer["Reasoning depth"]</h6>
                 <p>@Localizer["A non-empty value is sent verbatim as reasoning_effort for Chat Completions or reasoning.effort for Responses. An existing chat_template_kwargs.reasoning_effort is also overridden so it cannot take priority over your depth setting. No depth names are translated into booleans."]</p>
+                <h6>@Localizer["System prompt policy"]</h6>
+                <p>@Localizer["Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact."]</p>
                 <div class="table-responsive">
                     <table class="table table-sm">
                         <thead><tr><th>@Localizer["Backend examples"]</th><th>@Localizer["How to configure"]</th></tr></thead>

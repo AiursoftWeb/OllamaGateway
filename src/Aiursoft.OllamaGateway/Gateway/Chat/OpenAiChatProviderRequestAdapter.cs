@@ -43,7 +43,7 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
             body["chat_template_kwargs"] = templateArguments;
         }
 
-        GatewayOutboundRequestSanitizer.Sanitize(Protocol, body);
+        GatewayOutboundRequestSanitizer.Sanitize(Protocol, body, backend.SystemPromptPolicy);
 
         return new HttpRequestMessage(
             HttpMethod.Post,

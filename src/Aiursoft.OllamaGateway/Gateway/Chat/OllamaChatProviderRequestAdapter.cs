@@ -29,7 +29,7 @@ public sealed class OllamaChatProviderRequestAdapter : IChatProviderRequestAdapt
             body["keep_alive"] ??= decoded.Request.Options.KeepAlive ?? backend.Provider!.KeepAlive;
         ApplyOptions(body, decoded.Request.Options, virtualModel, backend);
 
-        GatewayOutboundRequestSanitizer.Sanitize(Protocol, body);
+        GatewayOutboundRequestSanitizer.Sanitize(Protocol, body, backend.SystemPromptPolicy);
 
         return new HttpRequestMessage(
             HttpMethod.Post,

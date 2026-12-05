@@ -1633,4 +1633,141 @@ public class OpenAIBackendProviderTests : TestBase
         Assert.IsFalse(firstDataLine.Contains($"\"{PhysicalModelName}\""),
             "Physical model name must not appear in the response");
     }
+
+    [TestMethod]
+    public async Task SystemPromptPolicy_PerBackendAttemptFallback_ConvertsPrimaryAndPassthroughsFallbackWithoutPollutingLastQuestion()
+    {
+        TestStartup.ClickhouseStub.IsEnabled = true;
+        var modelName = $"sys-policy-fallback-{Guid.NewGuid():N}:latest";
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var primaryProvider = new OllamaProvider
+            {
+                Name = "Primary OAuth Proxy",
+                BaseUrl = "http://oauth-primary-proxy.test",
+                ProviderType = ProviderType.OpenAI,
+                SupportsOpenAiChatCompletions = true
+            };
+            var fallbackProvider = new OllamaProvider
+            {
+                Name = "Fallback Official Responses",
+                BaseUrl = "http://official-fallback-responses.test",
+                ProviderType = ProviderType.OpenAI,
+                SupportsOpenAiResponses = true
+            };
+            db.OllamaProviders.AddRange(primaryProvider, fallbackProvider);
+            await db.SaveChangesAsync();
+
+            var vm = new VirtualModel
+            {
+                Name = modelName,
+                Type = ModelType.Chat,
+                SelectionStrategy = SelectionStrategy.PriorityFallback,
+                MaxRetries = 3
+            };
+            vm.VirtualModelBackends.Add(new VirtualModelBackend
+            {
+                ProviderId = primaryProvider.Id,
+                UnderlyingModelName = "gemini-3-pro",
+                Protocol = BackendProtocol.OpenAiChatCompletions,
+                SystemPromptPolicy = SystemPromptPolicy.ConvertToUser,
+                Priority = 0,
+                Enabled = true,
+                IsHealthy = true
+            });
+            vm.VirtualModelBackends.Add(new VirtualModelBackend
+            {
+                ProviderId = fallbackProvider.Id,
+                UnderlyingModelName = "gpt-5.4",
+                Protocol = BackendProtocol.OpenAiResponses,
+                SystemPromptPolicy = SystemPromptPolicy.Passthrough,
+                Priority = 1,
+                Enabled = true,
+                IsHealthy = true
+            });
+            db.VirtualModels.Add(vm);
+            await db.SaveChangesAsync();
+        }
+
+        var buffer = Server!.Services.GetRequiredService<RequestLogBuffer>();
+        buffer.Drain([]);
+
+        var attempts = new List<(string Host, string Path, JsonObject Body)>();
+        MockUpstreamState.Handler = async (request, cancellationToken) =>
+        {
+            var raw = await request.Content!.ReadAsStringAsync(cancellationToken);
+            attempts.Add((
+                request.RequestUri?.Host ?? string.Empty,
+                request.RequestUri?.AbsolutePath ?? string.Empty,
+                JsonNode.Parse(raw)!.AsObject()));
+
+            if (request.RequestUri?.Host == "oauth-primary-proxy.test")
+            {
+                return new HttpResponseMessage(HttpStatusCode.InternalServerError)
+                {
+                    Content = new StringContent(
+                        "{\"error\":\"temporary proxy upstream failure\"}",
+                        Encoding.UTF8,
+                        "application/json")
+                };
+            }
+
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(
+                    "{\"id\":\"resp_ok\",\"object\":\"response\",\"status\":\"completed\",\"model\":\"gpt-5.4\",\"output\":[{\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"Fallback succeeded cleanly.\"}]}],\"usage\":{\"input_tokens\":15,\"output_tokens\":5,\"total_tokens\":20}}",
+                    Encoding.UTF8,
+                    "application/json")
+            };
+        };
+
+        var payload = $$$"""
+        {
+          "model": "{{{modelName}}}",
+          "max_tokens": 1024,
+          "system": [{"type": "text", "text": "You are Claude Code, Anthropic's official CLI."}],
+          "messages": [{"role": "user", "content": "Fix the bug in Program.cs"}],
+          "stream": false
+        }
+        """;
+
+        var response = await Http.SendAsync(AuthedPost("/v1/messages", payload));
+        var responseText = await response.Content.ReadAsStringAsync();
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, responseText);
+        Assert.AreEqual(2, attempts.Count);
+
+        // Attempt 1 (ConvertToUser -> OpenAiChatCompletions): no system role, merged into single user message.
+        Assert.AreEqual("oauth-primary-proxy.test", attempts[0].Host);
+        Assert.AreEqual("/v1/chat/completions", attempts[0].Path);
+        var primaryMessages = attempts[0].Body["messages"]!.AsArray();
+        Assert.AreEqual(1, primaryMessages.Count);
+        Assert.AreEqual("user", primaryMessages[0]!["role"]?.ToString());
+        Assert.AreEqual(
+            "You are Claude Code, Anthropic's official CLI.\n\nFix the bug in Program.cs",
+            primaryMessages[0]!["content"]?.ToString());
+
+        // Attempt 2 (Passthrough -> OpenAiResponses): decoded IR was NOT mutated by Attempt 1, so instructions stay intact!
+        Assert.AreEqual("official-fallback-responses.test", attempts[1].Host);
+        Assert.AreEqual("/v1/responses", attempts[1].Path);
+        Assert.AreEqual(
+            "You are Claude Code, Anthropic's official CLI.",
+            attempts[1].Body["instructions"]?.ToString());
+        var fallbackInput = attempts[1].Body["input"]!.AsArray();
+        Assert.AreEqual(1, fallbackInput.Count);
+        Assert.AreEqual("user", fallbackInput[0]!["role"]?.ToString());
+        Assert.AreEqual(
+            "Fix the bug in Program.cs",
+            (fallbackInput[0]!["content"] is JsonArray arr ? arr[0]?["text"]?.ToString() : fallbackInput[0]!["content"]?.ToString()));
+
+        // ActiveRequestTracker and ClickHouse LastQuestion stay clean (only the user's question, never system prompt).
+        var tracker = Server.Services.GetRequiredService<ActiveRequestTracker>();
+        var recent = tracker.GetRecentRequests().First(r => r.ModelName == modelName);
+        Assert.AreEqual("Fix the bug in Program.cs", recent.FullQuestion);
+
+        var logs = new List<RequestLog>();
+        buffer.Drain(logs);
+        var log = logs.Single(l => l.Model == modelName);
+        Assert.AreEqual("Fix the bug in Program.cs", log.LastQuestion);
+    }
 }

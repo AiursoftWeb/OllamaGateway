@@ -351,6 +351,9 @@ namespace Aiursoft.OllamaGateway.Sqlite.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("SystemPromptPolicy")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("UnderlyingModelName")
                         .IsRequired()
                         .HasMaxLength(100)

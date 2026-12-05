@@ -41,6 +41,8 @@ public class CreateViewModel : UiStackLayoutViewModel
 
     public ReasoningEffortOverrideMode ReasoningEffortMode { get; set; } = ReasoningEffortOverrideMode.ForceOverride;
 
+    public SystemPromptPolicy SystemPromptPolicy { get; set; } = SystemPromptPolicy.Passthrough;
+
     public int? NumCtx { get; set; }
 
     public float? Temperature { get; set; }
