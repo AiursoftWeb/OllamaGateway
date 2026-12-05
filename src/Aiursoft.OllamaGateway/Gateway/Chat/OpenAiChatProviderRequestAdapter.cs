@@ -126,10 +126,6 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
             }
             catch (System.Text.Json.JsonException) { /* Ignore an invalid optional format. */ }
         }
-
-        var thinking = options.Thinking;
-        if (thinking.HasValue)
-            body["chat_template_kwargs"] = new JsonObject { ["enable_thinking"] = thinking.Value };
     }
 
     private static void ApplyVirtualModelOptions(JsonObject body, VirtualModel virtualModel)

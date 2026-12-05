@@ -236,8 +236,6 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         if (virtualModel.Temperature.HasValue) body["temperature"] = virtualModel.Temperature.Value;
         if (virtualModel.TopP.HasValue) body["top_p"] = virtualModel.TopP.Value;
         if (virtualModel.NumPredict.HasValue) body["max_output_tokens"] = virtualModel.NumPredict.Value;
-        if (options.Thinking.HasValue)
-            body["chat_template_kwargs"] = new JsonObject { ["enable_thinking"] = options.Thinking.Value };
         if (!string.IsNullOrWhiteSpace(options.ReasoningEffort))
             body["reasoning"] = new JsonObject { ["effort"] = options.ReasoningEffort };
         if (!string.IsNullOrWhiteSpace(options.StructuredOutputJson))

@@ -1070,12 +1070,99 @@ public class OpenAIBackendProviderTests : TestBase
         Assert.AreEqual("/v1/chat/completions", MockUpstreamState.LastRequest?.RequestUri?.AbsolutePath);
         var upstream = JsonNode.Parse(MockUpstreamState.LastRequestBody!);
         Assert.AreEqual(PhysicalModelName, upstream?["model"]?.ToString());
-        Assert.AreEqual(true, upstream?["chat_template_kwargs"]?["enable_thinking"]?.GetValue<bool>());
+        Assert.IsNull(upstream?["chat_template_kwargs"]);
+        Assert.IsNull(upstream?["thinking"]);
         Assert.IsNull(upstream?["metadata"]);
         Assert.IsNull(upstream?["service_tier"]);
 
         var result = JsonNode.Parse(await response.Content.ReadAsStringAsync());
         Assert.AreEqual("Claude Code works", result?["content"]?[0]?["text"]?.ToString());
+    }
+
+    [TestMethod]
+    [DataRow("{\"type\":\"enabled\",\"budget_tokens\":16000}")]
+    [DataRow("{\"type\":\"adaptive\"}")]
+    public async Task ClaudeCodeWithThinking_ToOpenAiResponsesCodexBackend_NeverSendsChatTemplateKwargs(string thinkingJson)
+    {
+        var modelName = $"codex-claude-{Guid.NewGuid():N}:latest";
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var provider = new OllamaProvider
+            {
+                Name = modelName,
+                BaseUrl = "http://strict-codex-responses.test",
+                ProviderType = ProviderType.OpenAI,
+                SupportsOpenAiResponses = true
+            };
+            db.OllamaProviders.Add(provider);
+            var vm = new VirtualModel { Name = modelName, Type = ModelType.Chat };
+            vm.VirtualModelBackends.Add(new VirtualModelBackend
+            {
+                Provider = provider,
+                UnderlyingModelName = "gpt-6.2-sol",
+                Protocol = BackendProtocol.OpenAiResponses,
+                Enabled = true,
+                IsHealthy = true,
+                OpenAiThinkOverride = null,
+                ReasoningEffortOverride = "high",
+                ReasoningEffortMode = ReasoningEffortOverrideMode.DefaultWhenUnset
+            });
+            db.VirtualModels.Add(vm);
+            await db.SaveChangesAsync();
+        }
+
+        MockUpstreamState.Handler = (_, _) =>
+        {
+            var upstreamJson = JsonNode.Parse(MockUpstreamState.LastRequestBody!)!.AsObject();
+            if (upstreamJson.ContainsKey("chat_template_kwargs"))
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest)
+                {
+                    Content = new StringContent(
+                        "{\"detail\":\"Unsupported parameter: chat_template_kwargs\"}",
+                        Encoding.UTF8,
+                        "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(
+                    "{\"id\":\"resp_codex\",\"object\":\"response\",\"status\":\"completed\",\"model\":\"gpt-6.2-sol\",\"output\":[{\"type\":\"reasoning\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"Analyzing context.\"}]},{\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"Root cause identified.\"}]}],\"usage\":{\"input_tokens\":42,\"output_tokens\":12,\"total_tokens\":54}}",
+                    Encoding.UTF8,
+                    "application/json")
+            });
+        };
+
+        var payload = $$$"""
+        {
+          "model":"{{{modelName}}}",
+          "max_tokens":32000,
+          "system":[{"type":"text","text":"You are Claude Code."}],
+          "messages":[{"role":"user","content":"Check /tmp/context"}],
+          "stream":false,
+          "thinking":{{{thinkingJson}}},
+          "metadata":{"user_id":"session"}
+        }
+        """;
+
+        var response = await Http.SendAsync(AuthedPost("/v1/messages?beta=true", payload));
+        var responseText = await response.Content.ReadAsStringAsync();
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, responseText);
+        Assert.AreEqual("/v1/responses", MockUpstreamState.LastRequest?.RequestUri?.AbsolutePath);
+        var upstream = JsonNode.Parse(MockUpstreamState.LastRequestBody!)!;
+        Assert.IsNull(upstream["chat_template_kwargs"]);
+        Assert.IsNull(upstream["thinking"]);
+        Assert.AreEqual("high", upstream["reasoning"]?["effort"]?.ToString());
+        Assert.AreEqual("auto", upstream["reasoning"]?["summary"]?.ToString());
+
+        var anthropicResult = JsonNode.Parse(responseText)!;
+        Assert.AreEqual("thinking", anthropicResult["content"]?[0]?["type"]?.ToString());
+        Assert.AreEqual("Analyzing context.", anthropicResult["content"]?[0]?["thinking"]?.ToString());
+        Assert.AreEqual("text", anthropicResult["content"]?[1]?["type"]?.ToString());
+        Assert.AreEqual("Root cause identified.", anthropicResult["content"]?[1]?["text"]?.ToString());
     }
 
     [TestMethod]
