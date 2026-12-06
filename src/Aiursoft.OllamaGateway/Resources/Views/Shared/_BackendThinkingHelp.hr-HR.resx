@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>Ostati kompatibilni pružatelji</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough prosuće sustavne/razvojne poruke i upute Responsesa nepromijenjene. Strip uklanja sve sustavne/razvojne upute i instrukcije u potpunosti. Convert to User Prompt spaja sustavne/razvojne upute i instrukcije u korisničke poruke tako da se zaobilaze gornji OAuth/pretplatnički filteri na sustavnim poljima, a da se pritom očuvaju pravila radnog prostora kodirajućeg agenta.</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Dubina razmišljanja</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>Podržane dubine i mogućnost onemogućavanja razmišljanja ovise o modelu i pružatelju usluge. Nepodržane ekstenzije mogu biti odbijene ili ignorirane. Provjerite dokumentaciju pružatelja usluge; posrednik ne zaključuje mogućnosti na temelju svog naziva.</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>Politika sustavnog uputa</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>Prekidač i dubina su neovisni. Kod vLLM-a, eksplicitna vrijnost enable_thinking ima prednost nad automatskim aktiviranjem putem dubine. Izbjegavajte sukobljene postavke poput Prisilno isključeno s visokom dubinom ili Prisilno uključeno s dubinom {0}. Sama dubina ne prisiljava razmišljanje na protiv eksplicitnog prekidača klijenta.</value>

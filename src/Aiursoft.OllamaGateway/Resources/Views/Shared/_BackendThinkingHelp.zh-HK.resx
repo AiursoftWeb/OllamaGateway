@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>其他相容供應商</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>直通會原樣轉發系統/開發者訊息及 Responses 指示。移除會完全刪除所有系統/開發者提示詞及指示。轉換為使用者提示詞會將系統/開發者提示詞及指示合併入使用者訊息，從而繞過上游 OAuth/訂閱對系統欄位的過濾，同時保持編碼代理工作區規則不變。</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>推理深度</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>支援的推理深度及能否停用思考功能，取決於模型及供應商。不支援的擴充功能可能會被拒絕或忽略。請查閱供應商的文件；閘道器不會根據其名稱推斷功能。</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>系統提示策略</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>開關與深度相互獨立。使用 vLLM 時，明確設定的 enable_thinking 值會優先於根據深度自動啟用。避免衝突的設定，例如「強制關閉」搭配高深度，或「強制開啟」搭配深度 {0}。單靠深度不會在客戶端明確設定開關時強制開啟思考。</value>

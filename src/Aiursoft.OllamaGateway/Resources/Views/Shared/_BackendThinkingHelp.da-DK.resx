@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>Andre kompatible udbydere</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough viderer system-/udviklerbeskeder og Responses-instruktioner uændret. Strip fjerner alle system-/udviklerprompts og instruktioner fuldstændigt. Convert to User Prompt samler system-/udviklerprompts og instruktioner i brugerbeskeder, så opstrøms OAuth-/abonnementfiltrering på systemfelter omgås, mens coding-agentens arbejdsområderegler bevares.</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Ræsoneringsdybde</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>De understøttede dybder og om tankeprocessen kan deaktiveres afhænger af modellen og udbyderen. Uunderstøttede udvidelser kan blive afvist eller ignoreret. Tjek udbyderens dokumentation; gatewayen udleder ikke evner ud fra dens navn.</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>Systempromptpolitik</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>Skiftet og dybden er uafhængige. Med vLLM har en eksplicit enable_thinking-værdi forrang frem for automatisk aktivering via dybde. Undgå modsætningsfyldte indstillinger som Force off med en høj dybde, eller Force on med dybde {0}. En dybde alene tvinger ikke tænkning til mod en eksplicit klient-skift.</value>

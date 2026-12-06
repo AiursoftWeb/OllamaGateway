@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>Các nhà cung cấp tương thích khác</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough chuyển tiếp các thông điệp hệ thống/phát triển và hướng dẫn Responses không thay đổi. Strip xóa bỏ hoàn toàn tất cả các nhắc hệ thống/phát triển và hướng dẫn. Convert to User Prompt hợp nhất các nhắc hệ thống/phát triển và hướng dẫn vào các thông điệp người dùng để vượt qua các bộ lọc OAuth/gói đăng ký của bên cung cấp trên các trường hệ thống, đồng thời giữ nguyên các quy tắc không gian làm việc của tác nhân lập trình.</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Độ sâu suy luận</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>Các mức độ suy luận được hỗ trợ và việc có thể tắt suy luận hay không phụ thuộc vào mô hình và nhà cung cấp. Các phần mở rộng không được hỗ trợ có thể bị từ chối hoặc bỏ qua. Hãy kiểm tra tài liệu của nhà cung cấp; cổng không suy luận các khả năng từ tên của nó.</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>Chính sách prompt hệ thống</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>Công tắc và độ sâu là độc lập với nhau. Với vLLM, giá trị enable_thinking được chỉ định rõ ràng sẽ có ưu tiên cao hơn so với việc kích hoạt tự động theo độ sâu. Tránh các thiết lập xung đột như Bật ép buộc với độ sâu cao, hoặc Tắt ép buộc với độ sâu {0}. Chỉ riêng độ sâu không ép buộc bật tư duy khi có công tắc chỉ định rõ ràng từ phía client.</value>

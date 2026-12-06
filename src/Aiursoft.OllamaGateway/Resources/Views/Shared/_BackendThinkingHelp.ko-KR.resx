@@ -45,11 +45,17 @@
   <data name="Other compatible providers" xml:space="preserve">
     <value>기타 호환 제공업체</value>
   </data>
+  <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
+    <value>Passthrough는 시스템/개발자 메시지와 Responses 지시사항을 변경 없이 전달합니다. Strip은 모든 시스템/개발자 프롬프트와 지시사항을 완전히 제거합니다. Convert to User Prompt는 시스템/개발자 프롬프트와 지시사항을 사용자 메시지에 병합하여 시스템 필드에 대한 상위 OAuth/구독 필터를 우회하는 동시에 코딩 에이전트 워크스페이스 규칙을 그대로 유지합니다.</value>
+  </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>추론 깊이</value>
   </data>
   <data name="Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider&apos;s documentation; the gateway does not infer capabilities from its name." xml:space="preserve">
     <value>지원되는 깊이 및 사고(thinking) 기능을 비활성화할 수 있는지는 모델 및 제공자에 따라 다릅니다. 지원되지 않는 확장 기능은 거부되거나 무시될 수 있습니다. 제공자의 문서를 확인하십시오. 게이트웨이는 이름만으로 기능을 추론하지 않습니다.</value>
+  </data>
+  <data name="System prompt policy" xml:space="preserve">
+    <value>시스템 프롬프트 정책</value>
   </data>
   <data name="The switch and depth are independent. With vLLM, an explicit enable_thinking value takes precedence over automatic activation by depth. Avoid conflicting settings such as Force off with a high depth, or Force on with depth {0}. A depth alone does not force thinking on against an explicit client switch." xml:space="preserve">
     <value>스위치와 깊이는 독립적입니다. vLLM의 경우, 명시적인 enable_thinking 값이 깊이에 의한 자동 활성화보다 우선합니다. Force off와 높은 깊이, 또는 Force on과 깊이 {0}와 같은 충돌하는 설정을 피하세요. 깊이만으로는 명시적인 클라이언트 스위치를 무시하고 사고를 강제로 켤 수 없습니다.</value>
