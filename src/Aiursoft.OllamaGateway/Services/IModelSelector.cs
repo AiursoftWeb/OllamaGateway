@@ -9,6 +9,7 @@ public interface IModelSelector
         Func<VirtualModelBackend, bool>? eligibility = null);
     void ReportSuccess(int backendId);
     void ReportFailure(int backendId);
+    void ReportImmediateFailure(int backendId, TimeSpan? retryAfter = null);
     void UnbanBackend(int backendId);
     DateTime? GetBanUntil(int backendId);
 }

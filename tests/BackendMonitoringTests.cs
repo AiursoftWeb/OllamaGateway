@@ -330,6 +330,7 @@ public sealed class BackendMonitoringIntegrationTests : TestBase
     [DataRow(400, 0)]
     [DataRow(404, 0)]
     [DataRow(401, 1)]
+    [DataRow(402, 1)]
     [DataRow(403, 1)]
     [DataRow(429, 1)]
     [DataRow(500, 1)]

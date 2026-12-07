@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Aiursoft.OllamaGateway.Services.Monitoring;
 using Aiursoft.OllamaGateway.Entities;
 using Aiursoft.OllamaGateway.Gateway.Execution;
@@ -13,6 +14,8 @@ public class BackendInvoker(
     ILogger<BackendInvoker> logger,
     BackendMonitor monitor) : IBackendInvoker
 {
+    private const long MaxRetryMetadataBodyBytes = 65536;
+
     public async Task<BackendInvocationResult?> SendAsync(
         VirtualModel virtualModel,
         VirtualModelBackend initialBackend,
@@ -131,24 +134,57 @@ public class BackendInvoker(
                             : null);
                     return new BackendInvocationResult(response, backend, concurrencySlot);
                 }
-                if ((int)response.StatusCode >= 500 || (int)response.StatusCode is 401 or 403 or 429)
-                    monitor.Failure(backend);
-                if ((int)response.StatusCode >= 500)
+
+                var statusCode = (int)response.StatusCode;
+                var isImmediateFailoverStatus = statusCode is 401 or 402 or 403 or 429;
+                if (statusCode >= 500 || isImmediateFailoverStatus)
                 {
-                    modelSelector.ReportFailure(backend.Id);
-                    logger.LogWarning("Backend request attempt {Attempt} returned {StatusCode}", i + 1, (int)response.StatusCode);
+                    monitor.Failure(backend);
+                    if (isImmediateFailoverStatus)
+                    {
+                        var retryAfter = await TryExtractRetryAfterAsync(response, statusCode, clientCancellation, cts.Token);
+                        modelSelector.ReportImmediateFailure(backend.Id, retryAfter);
+                        logger.LogWarning(
+                            "Backend {BackendId} ({Provider}/{Model}) attempt {Attempt} returned {StatusCode}; circuit-broken until {BanUntil:O}",
+                            backend.Id,
+                            backend.Provider.Name,
+                            backend.UnderlyingModelName,
+                            i + 1,
+                            statusCode,
+                            modelSelector.GetBanUntil(backend.Id));
+                    }
+                    else
+                    {
+                        modelSelector.ReportFailure(backend.Id);
+                        logger.LogWarning("Backend request attempt {Attempt} returned {StatusCode}", i + 1, statusCode);
+                    }
+
                     if (i == virtualModel.MaxRetries - 1)
                         return new BackendInvocationResult(response, backend, concurrencySlot);
+
+                    var nextBackend = SelectNextBackend();
+                    if (nextBackend?.Provider == null)
+                        return new BackendInvocationResult(response, backend, concurrencySlot);
+
+                    logger.LogWarning(
+                        "Failing over virtual model {VirtualModel} from backend {FailedBackendId} ({FailedProvider}/{FailedModel}) to backend {NextBackendId} ({NextProvider}/{NextModel})",
+                        virtualModel.Name,
+                        backend.Id,
+                        backend.Provider.Name,
+                        backend.UnderlyingModelName,
+                        nextBackend.Id,
+                        nextBackend.Provider.Name,
+                        nextBackend.UnderlyingModelName);
+
                     requestTracker.AttemptFailed();
                     requestTracker.EndBackendAttempt();
                     await concurrencySlot.DisposeAsync();
                     concurrencySlot = null;
                     response.Dispose();
-                    backend = SelectNextBackend();
-                    if (backend?.Provider == null) break;
+                    backend = nextBackend;
                     continue;
                 }
-                // 4xx or other non-5xx: treat as success, don't retry
+                // Client-level 4xx (e.g. 400, 404, 422): treat backend as healthy, don't retry
                 modelSelector.ReportSuccess(backend.Id);
                 return new BackendInvocationResult(response, backend, concurrencySlot);
             }
@@ -175,8 +211,8 @@ public class BackendInvoker(
                 requestTracker.EndBackendAttempt();
                 requestTracker.AttemptFailed();
                 if (ex is HttpRequestException or IOException or OperationCanceledException)
-                    monitor.Failure(backend!);
-                modelSelector.ReportFailure(backend!.Id);
+                    monitor.Failure(backend);
+                modelSelector.ReportFailure(backend.Id);
                 logger.LogWarning(ex, "Backend request attempt {Attempt} failed", i + 1);
 
                 if (i == virtualModel.MaxRetries - 1)
@@ -190,6 +226,111 @@ public class BackendInvoker(
 
         if (concurrencySlot != null)
             await concurrencySlot.DisposeAsync();
+
+        return null;
+    }
+
+    private static async Task<TimeSpan?> TryExtractRetryAfterAsync(
+        HttpResponseMessage response,
+        int statusCode,
+        CancellationToken clientCancellation,
+        CancellationToken requestCancellation)
+    {
+        TimeSpan? retryAfter = null;
+        var header = response.Headers.RetryAfter;
+        if (header?.Delta is { } delta && delta > TimeSpan.Zero)
+        {
+            retryAfter = delta;
+        }
+        else if (header?.Date is { } date)
+        {
+            var untilDate = date - DateTimeOffset.UtcNow;
+            if (untilDate > TimeSpan.Zero)
+                retryAfter = untilDate;
+        }
+
+        if (statusCode is not (402 or 429))
+            return retryAfter;
+
+        if (response.Content.Headers.ContentLength is > MaxRetryMetadataBodyBytes)
+            return retryAfter;
+
+        try
+        {
+            await response.Content.LoadIntoBufferAsync(MaxRetryMetadataBodyBytes, requestCancellation);
+            var body = await response.Content.ReadAsStringAsync(requestCancellation);
+            var bodyRetryAfter = TryParseQuotaResetFromJson(body, DateTimeOffset.UtcNow);
+            if (bodyRetryAfter.HasValue && (!retryAfter.HasValue || bodyRetryAfter.Value > retryAfter.Value))
+                retryAfter = bodyRetryAfter;
+        }
+        catch (OperationCanceledException) when (clientCancellation.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch
+        {
+            // Ignore malformed, non-JSON, or oversized error payloads.
+        }
+
+        return retryAfter;
+    }
+
+    internal static TimeSpan? TryParseQuotaResetFromJson(string? body, DateTimeOffset nowUtc)
+    {
+        if (string.IsNullOrWhiteSpace(body))
+            return null;
+
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
+                return null;
+
+            var fromRoot = TryExtractResetDuration(root, nowUtc);
+            if (fromRoot.HasValue)
+                return fromRoot;
+
+            if (root.TryGetProperty("error", out var errorObj) && errorObj.ValueKind == JsonValueKind.Object)
+                return TryExtractResetDuration(errorObj, nowUtc);
+        }
+        catch
+        {
+            // Ignore non-JSON bodies.
+        }
+
+        return null;
+    }
+
+    private static TimeSpan? TryExtractResetDuration(JsonElement obj, DateTimeOffset nowUtc)
+    {
+        if (obj.TryGetProperty("resets_in_seconds", out var resetsInProp) &&
+            resetsInProp.ValueKind == JsonValueKind.Number &&
+            resetsInProp.TryGetDouble(out var resetsInSeconds) &&
+            resetsInSeconds > 0 &&
+            resetsInSeconds <= 86400 * 7)
+        {
+            return TimeSpan.FromSeconds(resetsInSeconds);
+        }
+
+        if (obj.TryGetProperty("resets_at", out var resetsAtProp))
+        {
+            if (resetsAtProp.ValueKind == JsonValueKind.Number &&
+                resetsAtProp.TryGetInt64(out var unixSeconds) &&
+                unixSeconds > 0)
+            {
+                var delta = DateTimeOffset.FromUnixTimeSeconds(unixSeconds) - nowUtc;
+                if (delta > TimeSpan.Zero)
+                    return delta;
+            }
+            else if (resetsAtProp.ValueKind == JsonValueKind.String &&
+                     DateTimeOffset.TryParse(resetsAtProp.GetString(), out var parsedDate))
+            {
+                var delta = parsedDate.ToUniversalTime() - nowUtc;
+                if (delta > TimeSpan.Zero)
+                    return delta;
+            }
+        }
 
         return null;
     }
