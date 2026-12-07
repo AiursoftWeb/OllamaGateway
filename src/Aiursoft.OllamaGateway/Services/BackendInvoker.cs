@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using Aiursoft.OllamaGateway.Services.Monitoring;
 using Aiursoft.OllamaGateway.Entities;
@@ -324,7 +325,7 @@ public class BackendInvoker(
                     return delta;
             }
             else if (resetsAtProp.ValueKind == JsonValueKind.String &&
-                     DateTimeOffset.TryParse(resetsAtProp.GetString(), out var parsedDate))
+                     DateTimeOffset.TryParse(resetsAtProp.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsedDate))
             {
                 var delta = parsedDate.ToUniversalTime() - nowUtc;
                 if (delta > TimeSpan.Zero)
