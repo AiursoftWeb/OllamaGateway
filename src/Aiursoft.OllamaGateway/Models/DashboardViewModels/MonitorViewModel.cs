@@ -14,6 +14,11 @@ public class MonitorViewModel : UiStackLayoutViewModel
     public List<OllamaProvider> Providers { get; set; } = [];
 
     /// <summary>
+    /// Whether the topology diagram includes non-primary fallback paths for Priority Fallback virtual models.
+    /// </summary>
+    public bool IncludeFallback { get; set; }
+
+    /// <summary>
     /// Set of virtual model names that currently have at least one active inference request.
     /// </summary>
     public HashSet<string> BusyModels { get; set; } = [];
@@ -25,4 +30,3 @@ public class MonitorViewModel : UiStackLayoutViewModel
 
     public Dictionary<int, DateTime?> BackendBanStatuses { get; set; } = [];
 }
-

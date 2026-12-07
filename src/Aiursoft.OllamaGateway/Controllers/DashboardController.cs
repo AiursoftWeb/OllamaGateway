@@ -219,7 +219,7 @@ public class DashboardController(
         CascadedLinksOrder = 1,
         LinkText = "Traffic Visualization",
         LinkOrder = 2)]
-    public async Task<IActionResult> Monitor()
+    public async Task<IActionResult> Monitor(bool includeFallback = false)
     {
         var virtualModels = await dbContext.VirtualModels
                 .Include(v => v.VirtualModelBackends)
@@ -230,6 +230,7 @@ public class DashboardController(
         {
             VirtualModels = virtualModels,
             Providers = await dbContext.OllamaProviders.ToListAsync(),
+            IncludeFallback = includeFallback,
             BusyModels = activeRequestTracker.GetAll()
                 .Where(kv => kv.Value.ActiveCount > 0)
                 .Select(kv => kv.Key)

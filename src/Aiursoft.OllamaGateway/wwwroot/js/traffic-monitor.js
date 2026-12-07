@@ -1,5 +1,6 @@
 // The server owns the timeline. A marker's movement between observed stages is illustrative.
-export function startTrafficMonitor(svg) {
+export function startTrafficMonitor(initialSvg) {
+    let svg = initialSvg;
     const controls = document.getElementById('traffic-controls');
     const labels = Object.fromEntries([...document.querySelectorAll('#traffic-labels [data-key]')]
         .map(el => [el.dataset.key, el.textContent]));
@@ -9,25 +10,16 @@ export function startTrafficMonitor(svg) {
     const traceDuration = document.createTextNode('');
     let displayedTrace = null;
     const pause = document.getElementById('traffic-pause');
-    const modelNames = new Map([...document.querySelectorAll('#backend-route-details [data-model]')]
-        .map(el => [Number(el.dataset.model), el.textContent]));
-    const routes = new Map([...document.querySelectorAll('#backend-route-details [data-route]')]
-        .map(el => [Number(el.dataset.route), el]));
-    const paths = new Map([...svg.querySelectorAll('path.flowchart-link[data-id]')].map(path => [
-        path.dataset.id, { path, length: path.getTotalLength() }
-    ]));
     const ns = 'http://www.w3.org/2000/svg';
-    const layer = document.createElementNS(ns, 'g');
-    layer.classList.add('traffic-markers');
-    svg.append(layer);
+    let modelNames = new Map();
+    let routes = new Map();
+    let paths = new Map();
+    let layer = null;
     const groups = new Map();
     const highlighted = new Set();
-    const nodes = new Map();
-    for (const node of svg.querySelectorAll('g.node')) {
-        const id = [...node.classList].find(name => name.startsWith('traffic-'));
-        if (id) nodes.set(id.slice(8), node);
-    }
-    const clusters = new Map([...svg.querySelectorAll('g.cluster')].map(el => [el.id.slice(svg.id.length + 1), el]));
+    let nodes = new Map();
+    let clusters = new Map();
+    const journeys = new Map();
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const windowMs = 30000;
     // Brief handoffs stay legible even if several server events arrive in the same frame.
@@ -48,6 +40,61 @@ export function startTrafficMonitor(svg) {
     let controlsChanged = true;
     let frame;
     const clock = () => connected ? Date.now() + offset : stoppedAt;
+
+    function bindSvg(nextSvg) {
+        svg = nextSvg;
+        modelNames = new Map([...document.querySelectorAll('#backend-route-details [data-model]')]
+            .map(el => [Number(el.dataset.model), el.textContent]));
+        routes = new Map([...document.querySelectorAll('#backend-route-details [data-route]')]
+            .map(el => [Number(el.dataset.route), el]));
+        paths = new Map([...svg.querySelectorAll('path.flowchart-link[data-id]')].map(path => [
+            path.dataset.id, { path, length: path.getTotalLength() }
+        ]));
+        groups.clear();
+        highlighted.clear();
+        journeys.clear();
+        nodes = new Map();
+        for (const node of svg.querySelectorAll('g.node')) {
+            const id = [...node.classList].find(name => name.startsWith('traffic-'));
+            if (id) nodes.set(id.slice(8), node);
+        }
+        clusters = new Map([...svg.querySelectorAll('g.cluster')].map(el => [el.id.slice(svg.id.length + 1), el]));
+        layer = document.createElementNS(ns, 'g');
+        layer.classList.add('traffic-markers');
+        svg.append(layer);
+
+        // Capture the request on contact. A moving or grouped marker can change before release.
+        let pressed;
+        layer.addEventListener('pointerdown', event => {
+            const marker = event.target.closest('[data-request-id]');
+            if (!marker || !event.isPrimary || event.button !== 0) return;
+            pressed = { id: marker.dataset.requestId, kind: marker.dataset.message, x: event.clientX, y: event.clientY };
+            layer.setPointerCapture(event.pointerId);
+        });
+        layer.addEventListener('pointercancel', () => { pressed = null; });
+        layer.addEventListener('pointerup', event => {
+            if (!event.isPrimary || event.button !== 0) return;
+            const tap = pressed;
+            pressed = null;
+            if (tap && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) <= 12) showMessage(tap.id, tap.kind);
+        });
+        layer.addEventListener('click', event => {
+            const marker = event.target.closest('[data-request-id]');
+            if (marker && event.detail === 0) showMessage(marker.dataset.requestId, marker.dataset.message);
+        });
+        layer.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                if (!event.repeat) showMessage(event.target.dataset.requestId, event.target.dataset.message);
+            }
+        });
+
+        if (connected) {
+            for (const node of svg.querySelectorAll('.virtualSvcBusy, .physicalBusy'))
+                node.classList.remove('virtualSvcBusy', 'physicalBusy');
+        }
+        dirty = true;
+    }
 
     function apply(state, event) {
         if (event.finished) state.delete(event.requestId);
@@ -164,31 +211,7 @@ export function startTrafficMonitor(svg) {
     modal.addEventListener('hide.bs.modal', () => messageLoad?.abort());
     questionButton.onclick = () => showMessage(picker.value, 'question');
 
-    // Capture the request on contact. A moving or grouped marker can change before release.
-    let pressed;
-    layer.addEventListener('pointerdown', event => {
-        const marker = event.target.closest('[data-request-id]');
-        if (!marker || !event.isPrimary || event.button !== 0) return;
-        pressed = { id: marker.dataset.requestId, kind: marker.dataset.message, x: event.clientX, y: event.clientY };
-        layer.setPointerCapture(event.pointerId);
-    });
-    layer.addEventListener('pointercancel', () => { pressed = null; });
-    layer.addEventListener('pointerup', event => {
-        if (!event.isPrimary || event.button !== 0) return;
-        const tap = pressed;
-        pressed = null;
-        if (tap && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) <= 12) showMessage(tap.id, tap.kind);
-    });
-    layer.addEventListener('click', event => {
-        const marker = event.target.closest('[data-request-id]');
-        if (marker && event.detail === 0) showMessage(marker.dataset.requestId, marker.dataset.message);
-    });
-    layer.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            if (!event.repeat) showMessage(event.target.dataset.requestId, event.target.dataset.message);
-        }
-    });
+    bindSvg(initialSvg);
 
     function inLayer(element, point) {
         const matrix = layer.getCTM().inverse().multiply(element.getCTM());
@@ -200,7 +223,6 @@ export function startTrafficMonitor(svg) {
         return inLayer(edge.path, edge.path.getPointAtLength(edge.length * fraction));
     }
     // Include the short crossings through nodes and travel at a uniform speed along the route.
-    const journeys = new Map();
     function along(ids, progress) {
         const key = ids.join('/');
         let journey = journeys.get(key);
@@ -239,6 +261,7 @@ export function startTrafficMonitor(svg) {
     function position(e, now) {
         const incoming = ['entry', 'route_' + e.modelId, 'policy_' + e.modelId];
         const dispatch = 'dispatch_' + e.backendId;
+        const hasDispatch = e.backendId && paths.has(dispatch);
         const age = Math.max(0, now - (e.drawAt ?? e.at));
         if (e.stage === 'queued' || (e.stage === 'cancelled' && e.previousStage === 'queued')) {
             const rect = clusters.get('PhysPool_P' + e.providerId)?.querySelector('rect');
@@ -248,13 +271,13 @@ export function startTrafficMonitor(svg) {
             }
         }
         if (e.stage === 'completed') {
-            const edges = e.backendId ? [...incoming, dispatch] : incoming;
+            const edges = hasDispatch ? [...incoming, dispatch] : incoming;
             const progress = Math.min(1, age / returnMs);
             return along(edges, reduced.matches ? 0 : 1 - progress);
         }
         if (e.stage === 'received') return along(incoming, reduced.matches ? 1 : Math.min(1, age / dwell.received));
-        if (e.stage === 'selected') return onPath(dispatch, reduced.matches ? 0 : Math.min(1, age / dwell.selected));
-        return e.backendId ? onPath(dispatch, 1) : onPath(incoming[1], 1);
+        if (e.stage === 'selected') return hasDispatch ? onPath(dispatch, reduced.matches ? 0 : Math.min(1, age / dwell.selected)) : onPath(incoming[2], 1);
+        return hasDispatch ? onPath(dispatch, 1) : onPath(e.backendId ? incoming[2] : incoming[1], 1);
     }
 
     function marker(key, e, count, point, selected) {
@@ -428,4 +451,6 @@ export function startTrafficMonitor(svg) {
     window.addEventListener('pagehide', event => {
         if (!event.persisted) { feed.close(); cancelAnimationFrame(frame); }
     });
+
+    return { setSvg: bindSvg };
 }
