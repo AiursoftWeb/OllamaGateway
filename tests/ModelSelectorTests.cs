@@ -181,8 +181,8 @@ public class ModelSelectorTests
     [TestMethod]
     public void TestBanCap()
     {
-        // 5^(10-3) = 78125 minutes > 1440 minutes cap
-        for (int i = 0; i < 10; i++)
+        // High consecutive failure counts must cap at 1440 minutes without overflowing int.
+        for (int i = 0; i < 25; i++)
         {
             _selector.ReportFailure(99);
         }
@@ -191,6 +191,74 @@ public class ModelSelectorTests
         Assert.IsNotNull(banUntil);
         var diff = banUntil.Value - DateTime.UtcNow;
         Assert.IsTrue(diff.TotalMinutes > 1430 && diff.TotalMinutes <= 1440);
+    }
+
+    [TestMethod]
+    public void TestImmediateFailureBansOnFirstOccurrenceAndEscalatesAfterExpiry()
+    {
+        var clock = new BackendMonitoringTests.ManualClock();
+        var selector = new ModelSelector(clock);
+        var vm = new VirtualModel
+        {
+            Name = "aiursoft-codex:latest",
+            SelectionStrategy = SelectionStrategy.PriorityFallback,
+            VirtualModelBackends =
+            [
+                new VirtualModelBackend { Id = 1, Priority = 1, Enabled = true, IsHealthy = true, UnderlyingModelName = "gpt-6.2-sol" },
+                new VirtualModelBackend { Id = 2, Priority = 2, Enabled = true, IsHealthy = true, UnderlyingModelName = "glm-5.3-flash-local" }
+            ]
+        };
+
+        // 1st immediate failure bans for 5 minutes right away and routes traffic to priority 2.
+        selector.ReportImmediateFailure(1);
+        Assert.AreEqual(2, selector.SelectBackend(vm)?.Id);
+        Assert.AreEqual(clock.Now.UtcDateTime.AddMinutes(5), selector.GetBanUntil(1));
+
+        // Concurrent burst while already banned must NOT escalate backoff from 5m to 25m.
+        selector.ReportImmediateFailure(1);
+        selector.ReportImmediateFailure(1);
+        Assert.AreEqual(clock.Now.UtcDateTime.AddMinutes(5), selector.GetBanUntil(1));
+
+        // Still banned can be extended if upstream returns a longer Retry-After.
+        selector.ReportImmediateFailure(1, TimeSpan.FromMinutes(30));
+        Assert.AreEqual(clock.Now.UtcDateTime.AddMinutes(30), selector.GetBanUntil(1));
+
+        // Once cooldown expires, priority 1 becomes eligible again for a probe.
+        clock.Advance(TimeSpan.FromMinutes(31));
+        Assert.AreEqual(1, selector.SelectBackend(vm)?.Id);
+
+        // 2nd probe failure escalates to 25 minutes.
+        selector.ReportImmediateFailure(1);
+        Assert.AreEqual(clock.Now.UtcDateTime.AddMinutes(25), selector.GetBanUntil(1));
+
+        // After 2nd cooldown expires, 3rd probe failure escalates to 125 minutes.
+        clock.Advance(TimeSpan.FromMinutes(26));
+        selector.ReportImmediateFailure(1);
+        Assert.AreEqual(clock.Now.UtcDateTime.AddMinutes(125), selector.GetBanUntil(1));
+
+        // Success clears all backoff state.
+        selector.ReportSuccess(1);
+        Assert.IsNull(selector.GetBanUntil(1));
+        Assert.AreEqual(1, selector.SelectBackend(vm)?.Id);
+    }
+
+    [TestMethod]
+    public void TestImmediateFailureHonorsRetryAfterAndCapsAt24Hours()
+    {
+        var clock = new BackendMonitoringTests.ManualClock();
+        var selector = new ModelSelector(clock);
+
+        // Short Retry-After (< 5m) still enforces the 5m minimum floor to prevent alert storms.
+        selector.ReportImmediateFailure(10, TimeSpan.FromSeconds(15));
+        Assert.AreEqual(clock.Now.UtcDateTime.AddMinutes(5), selector.GetBanUntil(10));
+
+        // Longer Retry-After (e.g. 90m Codex reset window) is honored directly.
+        selector.ReportImmediateFailure(11, TimeSpan.FromMinutes(90));
+        Assert.AreEqual(clock.Now.UtcDateTime.AddMinutes(90), selector.GetBanUntil(11));
+
+        // Very long Retry-After (> 24h) is capped at 1440 minutes.
+        selector.ReportImmediateFailure(12, TimeSpan.FromDays(5));
+        Assert.AreEqual(clock.Now.UtcDateTime.AddMinutes(1440), selector.GetBanUntil(12));
     }
 
     [TestMethod]
