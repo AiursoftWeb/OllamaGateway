@@ -81,6 +81,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>Koliko dugo gateway čeka da backend POČNE odgovarati. Ne uključuje čekanje na autentifikaciju, red čekanja za ograničenje brzine ili slotove za istovremene veze. Čim se strimiranje započne, vremensko ograničenje ne vrijedi. PREPORUČENE VRIJEDNOSTI: mali modeli (≤8B, NVMe SSD) → 60–120 s; veliki modeli (≥27B ili HDD/NAS pohrana) → 600–1800 s; modeli za vektorske predstave → 30–60 s.</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>Prijenos ako je zauzeto</value>
+  </data>
   <data name="Manual Unban" xml:space="preserve">
     <value>Ručno uklanjanje zabrane</value>
   </data>
@@ -188,6 +191,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Koristi sirovi izlaz</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>Koristi se u strategijama &apos;Priority Fallback&apos; i &apos;If Busy Fallback&apos;. Manji brojevi (npr. 0, 1) imaju višu prioritetnost. Sustav prvo pokušava zdravim backendom s najnižim brojem prioriteta; u &apos;If Busy Fallback&apos;, zasićeni pružatelji s višim prioritetom se preskaču sljedećoj razini rezervnog sustava, a samo zadnja ispravna razina stavlja zahtjeve u red čekanja.</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>Koristi se u strategiji &apos;Priority Fallback&apos;. Manji brojevi (npr. 0, 1) imaju višu prioritetnost. Sustav će uvijek prvo pokušati zdrav backend s najnižim brojem prioriteta.</value>

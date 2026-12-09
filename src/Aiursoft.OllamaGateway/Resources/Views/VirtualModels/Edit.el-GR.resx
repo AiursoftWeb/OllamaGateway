@@ -93,6 +93,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>Πόσο καιρό περιμένει το gateway για να ΞΕΚΙΝΗΣΕΙ η απάντηση από το backend. ΔΕΝ συμπεριλαμβάνει την ταύτιση, την ουρά ορίου ρυθμού ή την αναμονή θέσης concurrency. Μόλις ξεκινήσει η μετάδοση (streaming), δεν ισχύει χρονικό όριο. ΠΡΟΤΕΙΝΟΜΕΝΕΣ ΤΙΜΕΣ: μικρά μοντέλα (≤8B, NVMe SSD) → 60–120s; μεγάλα μοντέλα (≥27B ή αποθήκευση HDD/NAS) → 600–1800s; μοντέλα ενσωμάτωσης → 30–60s.</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>Εναλλακτική αν είναι απασχολημένος</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>Διατήρηση του μοντέλου φορτωμένο στη μνήμη</value>
   </data>
@@ -218,6 +221,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Χρήση ακατέργαστου αποτελέσματος</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>Χρησιμοποιείται στις στρατηγικές «Προτεραιότητα Fallback» και «Αν είναι Απασχολημένος Fallback». Μικρότεροι αριθμοί (π.χ. 0, 1) έχουν υψηλότερη προτεραιότητα. Το σύστημα δοκιμάζει πρώτα τον υγιή backend με τον χαμηλότερο αριθμό προτεραιότητας· στη στρατηγική «Αν είναι Απασχολημένος Fallback», οι κορεσμένοι πάροχοι με υψηλότερη προτεραιότητα παραλείπονται για την επόμενη βαθμίδα fallback, και μόνο η τελευταία επιλέξιμη βαθμίδα θέτει σε αναμονή.</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>Χρησιμοποιείται στη στρατηγική «Priority Fallback». Οι χαμηλότεροι αριθμοί (π.χ. 0, 1) έχουν υψηλότερη προτεραιότητα. Το σύστημα θα προσπαθεί πάντα πρώτα με τον υγιή backend με τον χαμηλότερο αριθμό προτεραιότητας.</value>

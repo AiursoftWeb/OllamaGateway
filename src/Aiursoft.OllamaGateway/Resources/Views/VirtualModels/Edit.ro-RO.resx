@@ -93,6 +93,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>Cât timp așteaptă gateway-ul ca backend-ul să ÎNCEAPĂ să răspundă. NU include autentificarea, coada de limitare a ratei sau așteptarea pentru sloturile de concurență. Odată ce streaming-ul începe, nu se aplică nicio limită de timp. VALORI RECOMANDATE: modele mici (≤8B, NVMe SSD) → 60–120s; modele mari (≥27B sau stocare HDD/NAS) → 600–1800s; modele de embedding → 30–60s.</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>Rezervă dacă este ocupat</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>Ține modelul încărcat în memorie</value>
   </data>
@@ -218,6 +221,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Folosește ieșirea brută</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>Utilizat în strategiile &apos;Priority Fallback&apos; și &apos;If Busy Fallback&apos;. Numerele mai mici (de ex. 0, 1) au prioritate mai mare. Sistemul încearcă mai întâi backend-ul sănătos cu cel mai mic număr de prioritate; în &apos;If Busy Fallback&apos;, furnizorii cu prioritate mai mare care sunt saturați sunt ocoliți în favoarea următorului nivel de rezervă, iar doar ultimul nivel eligibil formează o coadă.</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>Folosit în strategia &quot;Prioritate Fallback&quot;. Numerele mai mici (de ex. 0, 1) au prioritate mai mare. Sistemul va încerca întotdeauna backend-ul sănătos cu numărul de prioritate cel mai mai mic primul.</value>

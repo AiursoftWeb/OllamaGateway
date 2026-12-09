@@ -93,6 +93,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>Kuinka kauan gateway odottaa backendin ALOITTAMAA vastaamista. Ei sisällä todennusta, nopeusrajoitusjonotusta tai samanaikaisuusajoneuvon odotusaikaa. Kun suoratoisto alkaa, aikarajoitetta ei ole. SUOSITELLUT ARVOT: pienet mallit (≤8B, NVMe SSD) → 60–120s; suuret mallit (≥27B tai HDD/NAS-tallennus) → 600–1800s; upotusmallit → 30–60s.</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>Vaihtoehto, jos kiireessä</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>Pidä malli muistissa</value>
   </data>
@@ -218,6 +221,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Käytä raakaa syötteä</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>Käytetään strategioissa &apos;Priority Fallback&apos; ja &apos;If Busy Fallback&apos;. Pienemmät luvut (esim. 0, 1) ovat korkeamman prioriteetin. Järjestelmä kokeillaan ensin terveenä oleva backend, jolla on pienin prioriteettinumero; strategian &apos;If Busy Fallback&apos; tapauksessa kyllästetyt korkeamman prioriteetin tarjoajat ohitetaan seuraavaan varmistustasoon, ja vain viimeinen sovelias taso jonottaa.</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>Käytetään &quot;Priority Fallback&quot; -strategiassa. Alhaisemmat numerot (esim. 0, 1) tarkoittavat korkeampaa etusijaa. Järjestelmä yrittää aina terveellä takajärjestelmällä, jolla on alhaisin etuusnumeri.</value>

@@ -93,6 +93,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>गेटवे बैकएंड के START प्रतिक्रिया देने का कितना समय तक इंतज़ार करता है। इसमें auth, rate-limit queue, या concurrency-slot waiting शामिल नहीं हैं। स्ट्रीमिंग शुरू होने पर, कोई समय सीमा लागू नहीं होती। सुझाए गए मान: छोटे मॉडल (≤8B, NVMe SSD) → 60–120 सेकंड; बड़े मॉडल (≥27B या HDD/NAS स्टोरेज) → 600–1800 सेकंड; एम्बेडिंग मॉडल → 30–60 सेकंड।</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>यदि व्यस्त हो तो फॉलबैक</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>मॉडल को मेमोरी में लोडेड रखें</value>
   </data>
@@ -218,6 +221,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>कच्चा आउटपुट उपयोग करें</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>&apos;प्राथमिकता फ़ॉलबैक&apos; और &apos;यदि व्यस्त फ़ॉलबैक&apos; रणनीतियों में उपयोग किया जाता है। निचले अंक (जैसे 0, 1) की उच्च प्राथमिकता होती है। प्रणाली सबसे पहले सबसे निचली प्राथमिकता संख्या वाले स्वस्थ बैकएंड को आज़माती है; &apos;यदि व्यस्त फ़ॉलबैक&apos; में, संतृप्त उच्च-प्राथमिकता प्रदाता अगले फ़ॉलबैक स्तर पर स्किप किए जाते हैं, और केवल अंतिम पात्र स्तर ही कतार में जुड़ता है।</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>&apos;प्राथमिकता फॉलबैक&apos; रणनीति में उपयोग किया जाता है। निचले अंक (जैसे 0, 1) को उच्च प्राथमिकता प्राप्त होती है। प्रणाली हमेशा सबसे कम प्राथमिकता संख्या वाले स्वस्थ बैकएंड का प्रयास करेगी।</value>
