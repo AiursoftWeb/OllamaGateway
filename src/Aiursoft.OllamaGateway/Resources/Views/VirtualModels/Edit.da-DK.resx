@@ -93,6 +93,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>Hvor længe gateway&apos;en venter på, at backend&apos;EN STARTER med at svare. Inkluderer IKKE auth, rate-limit kø eller ventetid for concurrency-slot. Når streaming begynder, gælder der ingen tidsbegrænsning. ANBEFALEDE VÆRDIER: små modeller (≤8B, NVMe SSD) → 60–120s; store modeller (≥27B eller HDD/NAS-opbevaring) → 600–1800s; embedding-modeller → 30–60s.</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>Fallback ved optaget</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>Hold modellet indlæst i hukommelsen</value>
   </data>
@@ -218,6 +221,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Brug rå output</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>Bruges i &apos;Priority Fallback&apos; og &apos;If Busy Fallback&apos;-strategier. Lavere tal (f.eks. 0, 1) har højere prioritet. Systemet prøver den sunde backend med det laveste prioritetsnummer først; i &apos;If Busy Fallback&apos; springes mættede leverandører med højere prioritet over til det næste fallback-lag, og kun det sidste kvalificerede lag køer.</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>Bruges i &apos;Priority Fallback&apos;-strategien. Lavere tal (f.eks. 0, 1) har højere prioritet. Systemet vil altid prøve den sunde backend med det laveste prioritetstal først.</value>

@@ -93,6 +93,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>Durée pendant laquelle la passerelle attend que le backend COMMENCE à répondre. N&apos;inclut PAS l&apos;authentification, la file d&apos;attente de limitation de débit ou l&apos;attente de créneaux de concurrence. Une fois le streaming lancé, aucune limite de temps ne s&apos;applique. VALEURS SUGGÉRÉES : petits modèles (≤8B, NVMe SSD) → 60–120s ; grands modèles (≥27B ou stockage HDD/NAS) → 600–1800s ; modèles d&apos;embedding → 30–60s.</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>Repli si occupé</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>Garder le modèle chargé en mémoire</value>
   </data>
@@ -218,6 +221,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Utiliser la sortie brute</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>Utilisé dans les stratégies « Repli par priorité » et « Repli si occupé ». Les nombres inférieurs (par ex. 0, 1) ont une priorité plus élevée. Le système tente d&apos;abord le backend sain ayant le numéro de priorité le plus bas ; dans le cadre de « Repli si occupé », les fournisseurs de priorité supérieure saturés sont ignorés au profit du niveau de repli suivant, et seul le dernier niveau éligible met en file d&apos;attente.</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>Utilisé dans la stratégie « Priority Fallback ». Les nombres inférieurs (par exemple 0, 1) ont une priorité plus élevée. Le système tentera toujours le backend sain ayant le numéro de priorité le plus bas en premier.</value>

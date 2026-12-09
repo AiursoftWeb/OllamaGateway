@@ -96,6 +96,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>閘道器等待後端開始回應的時間。不包括身分驗證、速率限制佇列或並行槽位的等待時間。一旦串流開始，將不再受時間限制。建議值：小型模型（≤8B，NVMe SSD）→ 60–120秒；大型模型（≥27B 或 HDD/NAS 儲存）→ 600–1800秒；嵌入模型 → 30–60秒。</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>忙碌時備援</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>將模型載入記憶體中保持運行</value>
   </data>
@@ -224,6 +227,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>使用原始輸出</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>用於「優先級備援」和「忙碌時備援」策略。較小的數字（例如 0、1）代表較高的優先級。系統會先嘗試優先級數字最低的健康後端；在「忙碌時備援」中，已飽和的高優先級提供者會被跳過至下一個備援層級，只有最後一個符合資格的層級才會排隊。</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>用於「優先順序後備」策略。數字越小（例如 0、1）代表優先級越高。系統將優先嘗試具有最低優先級數值且運作正常的後端。</value>

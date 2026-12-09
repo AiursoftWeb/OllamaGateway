@@ -96,6 +96,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>ゲートウェイがバックエンドからの応答開始を待つ時間。認証、レート制限キュー、並行スロット待ちは含まれません。ストリーミング開始後はタイムリミットは適用されません。推奨値: 小規模モデル (≤8B, NVMe SSD) → 60–120秒; 大規模モデル (≥27B または HDD/NAS ストレージ) → 600–1800秒; 埋め込みモデル → 30–60秒。</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>ビジー時フォールバック</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>モデルをメモリに読み込んだまま保持する</value>
   </data>
@@ -224,6 +227,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>生の出力を使用する</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>「優先フォールバック」および「ビジー時フォールバック」戦略で使用されます。数値が小さいほど（例：0、1）優先順位が高くなります。システムは、まず最も低い優先順位番号を持つ正常なバックエンドを試行します。「ビジー時フォールバック」では、容量が逼迫した高優先順位のプロバイダーはスキップされ、次のフォールバック階層に移行し、キューイングされるのは最終的な対象階層のみです。</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>「優先度フォールバック」戦略で使用されます。数値が小さいほど（例：0、1）優先度が高くなります。システムは、常に最も優先度番号の小さい正常なバックエンドを最初に試みます。</value>

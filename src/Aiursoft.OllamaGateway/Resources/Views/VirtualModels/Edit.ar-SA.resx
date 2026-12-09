@@ -93,6 +93,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>المدة التي ينتظرها البوابة حتى يبدأ الخادم الخلفي في الاستجابة. لا تشمل المصادقة، أو طابور حدود المعدل، أو انتظار فتحات التوازي. بمجرد بدء البث، لا ينطبق أي حد زمني. القيم المقترحة: النماذج الصغيرة (≤8B، NVMe SSD) → 60–120 ثانية؛ النماذج الكبيرة (≥27B أو تخزين HDD/NAS) → 600–1800 ثانية؛ نماذج التضمين → 30–60 ثانية.</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>الاحتياط عند الانشغال</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>إبقاء النموذج محملاً في الذاكرة</value>
   </data>
@@ -218,6 +221,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>استخدم الإخراج الخام</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>تُستخدم في استراتيجيات &quot;الاسترداد ذو الأولوية&quot; و&quot;الاسترداد عند الانشغال&quot;. الأرقام الأقل (مثل 0، 1) لها أولوية أعلى. يحاول النظام استخدام الخادم الخلفي السليم ذو رقم الأولوية الأدنى أولاً؛ في &quot;الاسترداد عند الانشغال&quot;، يتم تخطي مزودي الخدمة ذوي الأولوية الأعلى المشبعين للانتقال إلى مستوى الاسترداد التالي، ولا يتراكم الطلب إلا في المستوى المؤهل الأخير.</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>يُستخدم في استراتيجية &quot;الأولوية الاحتياطية&quot;. الأرقام الأقل (مثل 0، 1) لها أولوية أعلى. سيحاول النظام دائمًا تجربة الخادم الخلفي السليم ذو رقم الأولوية الأدنى أولاً.</value>

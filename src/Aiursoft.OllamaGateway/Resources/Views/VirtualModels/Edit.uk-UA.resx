@@ -93,6 +93,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>Скільки часу шлюз чекає на початок відповіді від бекенду. НЕ включає очікування автентифікації, черги обмеження частоти або слоту конкурентності. Після початку потокової передачі часовий ліміт не застосовується. РЕКОМЕНДОВАНІ ЗНАЧЕННЯ: малі моделі (≤8B, NVMe SSD) → 60–120с; великі моделі (≥27B або сховище HDD/NAS) → 600–1800с; моделі вбудування → 30–60с.</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>Резервування при зайнятості</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>Зберігати модель у пам&apos;яті</value>
   </data>
@@ -218,6 +221,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Використовувати сире виведення</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>Використовується в стратегіях «Пріоритетний фолбек» та «Фолбек при зайнятості». Менші числа (напр., 0, 1) мають вищий пріоритет. Система спочатку намагається скористатися здоровим бекендом із найнижчим номером пріоритету; у стратегії «Фолбек при зайнятості» перевантажені провайдери з вищим пріоритетом пропускаються на наступний рівень фолбеку, і лише останній відповідний рівень ставить запити в чергу.</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>Використовується в стратегії «Priority Fallback». Нижчі числа (напр., 0, 1) мають вищий пріоритет. Система завжди спочатку намагатиметься використати здоровий бекенд із найнижчим номером пріоритету.</value>

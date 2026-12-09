@@ -93,6 +93,9 @@
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies. SUGGESTED VALUES: small models (≤8B, NVMe SSD) → 60–120s; large models (≥27B or HDD/NAS storage) → 600–1800s; embedding models → 30–60s." xml:space="preserve">
     <value>Ağ geçidinin arka uçtan YANIT VERMEYİ BAŞLAMASINI beklediği süre. Kimlik doğrulama, hız sınırı kuyruğu veya eşzamanlılık yuvası bekleme sürelerini içermez. Akış başladığında herhangi bir zaman sınırı uygulanmaz. ÖNERİLEN DEĞERLER: küçük modeller (≤8B, NVMe SSD) → 60–120s; büyük modeller (≥27B veya HDD/NAS depolama) → 600–1800s; gömme modelleri → 30–60s.</value>
   </data>
+  <data name="If Busy Fallback" xml:space="preserve">
+    <value>Meşgulse Yedek</value>
+  </data>
   <data name="Keep model loaded in memory" xml:space="preserve">
     <value>Modeli bellekte tut</value>
   </data>
@@ -218,6 +221,9 @@
   </data>
   <data name="Use Raw Output" xml:space="preserve">
     <value>Ham Çıktı Kullan</value>
+  </data>
+  <data name="Used in &apos;Priority Fallback&apos; and &apos;If Busy Fallback&apos; strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in &apos;If Busy Fallback&apos;, saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues." xml:space="preserve">
+    <value>&apos;Öncelik Düşüşü&apos; ve &apos;Meşgulse Düşüş&apos; stratejilerinde kullanılır. Daha düşük sayılar (ör. 0, 1) daha yüksek önceliğe sahiptir. Sistem, en düşük öncelik sayısına sahip sağlıklı arka ucu önce dener; &apos;Meşgulse Düşüş&apos; durumunda, doymuş yüksek öncelikli sağlayıcılar atlanarak bir sonraki yedekleme katmanına geçilir ve yalnızca son uygun katman kuyruğa alır.</value>
   </data>
   <data name="Used in &apos;Priority Fallback&apos; strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first." xml:space="preserve">
     <value>&apos;Priority Fallback&apos; stratejisinde kullanılır. Düşük sayılar (örn. 0, 1) daha yüksek önceliğe sahiptir. Sistem, öncelikle en düşük öncelik numarasına sahip sağlıklı arka uca deneme yapacaktır.</value>
