@@ -48,6 +48,102 @@ public class BackendInvoker(
             return modelSelector.SelectBackend(virtualModel, SupportsRequired);
         }
 
+        async Task<IAsyncDisposable> AcquireBlockingSlotAsync(VirtualModelBackend target)
+        {
+            var provider = target.Provider!;
+            // Queue for a concurrency slot — waiting here does NOT count toward the request timeout
+            logger.LogInformation("[Trace] Acquiring concurrency slot for provider {ProviderId} (MaxParallelism={MaxParallelism})",
+                provider.Id, provider.MaxParallelism);
+            try
+            {
+                var acquisition = concurrencyLimiter.AcquireAsync(
+                    provider.Id, provider.MaxParallelism, clientCancellation);
+                if (!acquisition.IsCompleted) requestTracker.WaitingForSlot();
+                var acquiredSlot = await acquisition;
+                logger.LogInformation("[Trace] Concurrency slot acquired for provider {ProviderId}", provider.Id);
+                return acquiredSlot;
+            }
+            catch (OperationCanceledException)
+            {
+                logger.LogWarning("[Trace] Concurrency slot acquisition canceled for provider {ProviderId}", provider.Id);
+                throw;
+            }
+        }
+
+        async Task<(VirtualModelBackend Backend, IAsyncDisposable Slot)?> AcquireBackendAndSlotAsync(
+            VirtualModelBackend startingCandidate,
+            int attemptNumber)
+        {
+            if (virtualModel.SelectionStrategy != SelectionStrategy.IfBusyFallback)
+            {
+                if (startingCandidate.Provider == null)
+                    return null;
+
+                requestTracker.SelectAttempt(startingCandidate, attemptNumber);
+                var slot = await AcquireBlockingSlotAsync(startingCandidate);
+                return (startingCandidate, slot);
+            }
+
+            var busySkippedProviderIds = new HashSet<int>();
+            var candidate = startingCandidate;
+
+            while (candidate.Provider != null)
+            {
+                var currentProviderId = candidate.Provider.Id;
+                var immediateSlot = concurrencyLimiter.TryAcquire(
+                    currentProviderId,
+                    candidate.Provider.MaxParallelism);
+                if (immediateSlot != null)
+                {
+                    logger.LogInformation(
+                        "[Trace] Concurrency slot acquired immediately for provider {ProviderId} (IfBusyFallback)",
+                        currentProviderId);
+                    requestTracker.SelectAttempt(candidate, attemptNumber);
+                    return (candidate, immediateSlot);
+                }
+
+                // Provider is saturated: skip to the next eligible backend on a different,
+                // non-skipped provider if one exists without recording a failure or consuming a retry.
+                var nextAvailable = modelSelector.SelectBackend(
+                    virtualModel,
+                    c => c.Provider != null &&
+                         SupportsRequired(c) &&
+                         !attemptedBackendIds.Contains(c.Id) &&
+                         c.Provider.Id != currentProviderId &&
+                         !busySkippedProviderIds.Contains(c.Provider.Id));
+
+                if (nextAvailable != null)
+                {
+                    busySkippedProviderIds.Add(currentProviderId);
+                    logger.LogInformation(
+                        "[Trace] Provider {ProviderId} ({ProviderName}) is busy (MaxParallelism={MaxParallelism}); skipping backend {BackendId} ({Model}) to fallback backend {NextBackendId} ({NextProvider}/{NextModel})",
+                        currentProviderId,
+                        candidate.Provider.Name,
+                        candidate.Provider.MaxParallelism,
+                        candidate.Id,
+                        candidate.UnderlyingModelName,
+                        nextAvailable.Id,
+                        nextAvailable.Provider!.Name,
+                        nextAvailable.UnderlyingModelName);
+                    candidate = nextAvailable;
+                    continue;
+                }
+
+                // Last eligible provider in the fallback chain: allow queuing so transient collisions
+                // wait gracefully (bounded by clientCancellation) instead of immediately failing.
+                logger.LogInformation(
+                    "[Trace] All higher-priority providers are busy; queuing on last eligible backend {BackendId} (provider {ProviderId}, MaxParallelism={MaxParallelism})",
+                    candidate.Id,
+                    currentProviderId,
+                    candidate.Provider.MaxParallelism);
+                requestTracker.SelectAttempt(candidate, attemptNumber);
+                var queuedSlot = await AcquireBlockingSlotAsync(candidate);
+                return (candidate, queuedSlot);
+            }
+
+            return null;
+        }
+
         // The administrator's selection strategy chooses the physical backend. A matching
         // wire dialect only determines whether that selected route is direct or translated;
         // it must never override priority, weight, or round-robin selection.
@@ -70,27 +166,14 @@ public class BackendInvoker(
             if (backend?.Provider == null)
                 break;
 
+            var acquired = await AcquireBackendAndSlotAsync(backend, i + 1);
+            if (acquired == null)
+                break;
+
+            (backend, concurrencySlot) = acquired.Value;
             attemptedBackendIds.Add(backend.Id);
-            requestTracker.SelectAttempt(backend, i + 1);
 
-            var underlyingUrl = backend.Provider.BaseUrl.TrimEnd('/');
-
-            // Queue for a concurrency slot — waiting here does NOT count toward the request timeout
-            logger.LogInformation("[Trace] Acquiring concurrency slot for provider {ProviderId} (MaxParallelism={MaxParallelism})",
-                backend.Provider.Id, backend.Provider.MaxParallelism);
-            try
-            {
-                var acquisition = concurrencyLimiter.AcquireAsync(
-                    backend.Provider.Id, backend.Provider.MaxParallelism, clientCancellation);
-                if (!acquisition.IsCompleted) requestTracker.WaitingForSlot();
-                concurrencySlot = await acquisition;
-                logger.LogInformation("[Trace] Concurrency slot acquired for provider {ProviderId}", backend.Provider.Id);
-            }
-            catch (OperationCanceledException)
-            {
-                logger.LogWarning("[Trace] Concurrency slot acquisition canceled for provider {ProviderId}", backend.Provider.Id);
-                throw;
-            }
+            var underlyingUrl = backend.Provider!.BaseUrl.TrimEnd('/');
 
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(clientCancellation);
             cts.CancelAfter(TimeSpan.FromSeconds(virtualModel.RequestTimeoutSeconds));

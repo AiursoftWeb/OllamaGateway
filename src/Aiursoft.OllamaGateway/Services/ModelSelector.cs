@@ -30,6 +30,7 @@ public class ModelSelector(TimeProvider? clock = null) : IModelSelector, ISingle
         return virtualModel.SelectionStrategy switch
         {
             SelectionStrategy.PriorityFallback => PriorityFallback(backends),
+            SelectionStrategy.IfBusyFallback => PriorityFallback(backends),
             SelectionStrategy.WeightedRandom => GetWeightedRandom(backends),
             SelectionStrategy.RoundRobin => GetRoundRobin(virtualModel.Id, backends),
             _ => PriorityFallback(backends)
@@ -41,7 +42,12 @@ public class ModelSelector(TimeProvider? clock = null) : IModelSelector, ISingle
         VirtualModelBackend? best = null;
         foreach (var b in backends)
         {
-            if (best == null || b.Priority < best.Priority) best = b;
+            if (best == null ||
+                b.Priority < best.Priority ||
+                (b.Priority == best.Priority && b.Id < best.Id))
+            {
+                best = b;
+            }
         }
         return best;
     }

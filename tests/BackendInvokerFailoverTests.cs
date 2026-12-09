@@ -81,6 +81,100 @@ public sealed class BackendInvokerFailoverTests : TestBase
         return (vm, primary, fallback);
     }
 
+    private static (VirtualModel Model, VirtualModelBackend Tier1, VirtualModelBackend Tier2, VirtualModelBackend Tier3) CreateIfBusyFallbackModel(int maxRetries = 3)
+    {
+        var tier1Provider = new OllamaProvider
+        {
+            Id = 101,
+            Name = "container-vllm-3090",
+            BaseUrl = "https://tier1-3090.test",
+            ProviderType = ProviderType.OpenAI,
+            SupportsOpenAiChatCompletions = true,
+            MaxParallelism = 1
+        };
+        var tier2Provider = new OllamaProvider
+        {
+            Id = 102,
+            Name = "gx10-local",
+            BaseUrl = "https://tier2-gx10.test",
+            ProviderType = ProviderType.OpenAI,
+            SupportsOpenAiChatCompletions = true,
+            MaxParallelism = 1
+        };
+        var tier3Provider = new OllamaProvider
+        {
+            Id = 103,
+            Name = "cloud-overflow",
+            BaseUrl = "https://tier3-cloud.test",
+            ProviderType = ProviderType.OpenAI,
+            SupportsOpenAiChatCompletions = true,
+            MaxParallelism = 10
+        };
+
+        var vm = new VirtualModel
+        {
+            Id = 99,
+            Name = "aiursoft-instruct:latest",
+            Type = ModelType.Chat,
+            SelectionStrategy = SelectionStrategy.IfBusyFallback,
+            MaxRetries = maxRetries,
+            RequestTimeoutSeconds = 60
+        };
+
+        var tier1 = new VirtualModelBackend
+        {
+            Id = 301,
+            VirtualModelId = vm.Id,
+            VirtualModel = vm,
+            ProviderId = tier1Provider.Id,
+            Provider = tier1Provider,
+            UnderlyingModelName = "qwen3.5-27b",
+            Protocol = BackendProtocol.OpenAiChatCompletions,
+            Priority = 1,
+            Weight = 1,
+            Enabled = true,
+            IsHealthy = true,
+            IsReady = true
+        };
+
+        var tier2 = new VirtualModelBackend
+        {
+            Id = 302,
+            VirtualModelId = vm.Id,
+            VirtualModel = vm,
+            ProviderId = tier2Provider.Id,
+            Provider = tier2Provider,
+            UnderlyingModelName = "qwen3.5-35b-a3b",
+            Protocol = BackendProtocol.OpenAiChatCompletions,
+            Priority = 2,
+            Weight = 1,
+            Enabled = true,
+            IsHealthy = true,
+            IsReady = true
+        };
+
+        var tier3 = new VirtualModelBackend
+        {
+            Id = 303,
+            VirtualModelId = vm.Id,
+            VirtualModel = vm,
+            ProviderId = tier3Provider.Id,
+            Provider = tier3Provider,
+            UnderlyingModelName = "cloud-fast",
+            Protocol = BackendProtocol.OpenAiChatCompletions,
+            Priority = 3,
+            Weight = 1,
+            Enabled = true,
+            IsHealthy = true,
+            IsReady = true
+        };
+
+        vm.VirtualModelBackends.Add(tier1);
+        vm.VirtualModelBackends.Add(tier2);
+        vm.VirtualModelBackends.Add(tier3);
+        return (vm, tier1, tier2, tier3);
+    }
+
     [TestMethod]
     [DataRow(429)]
     [DataRow(402)]
@@ -326,6 +420,401 @@ public sealed class BackendInvokerFailoverTests : TestBase
             CollectionAssert.AreEqual(new[] { "codex-primary.test" }, hostsHit);
             Assert.IsNull(selector.GetBanUntil(primary.Id));
             Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task IfBusyFallback_UsesPrimaryWhenIdle()
+    {
+        var (vm, tier1, _, _) = CreateIfBusyFallbackModel();
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor);
+
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"ok":true}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(tier1.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(new[] { "tier1-3090.test" }, hostsHit);
+            Assert.AreEqual(1, limiter.GetActiveCount(tier1.ProviderId));
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+
+        Assert.AreEqual(0, limiter.GetActiveCount(tier1.ProviderId));
+    }
+
+    [TestMethod]
+    public async Task IfBusyFallback_SkipsBusyHigherPriorityTiersWithoutFailuresBansOrConsumingRetries()
+    {
+        // Even with MaxRetries = 1, busy skips must NOT burn retry budget.
+        var (vm, tier1, tier2, tier3) = CreateIfBusyFallbackModel(maxRetries: 1);
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor);
+
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"ok":true}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            // Simulate external traffic (e.g. another virtual model like aiursoft-localization) saturating Tier 1 and Tier 2.
+            await using var heldTier1 = await limiter.AcquireAsync(tier1.ProviderId, tier1.Provider!.MaxParallelism, CancellationToken.None);
+            await using var heldTier2 = await limiter.AcquireAsync(tier2.ProviderId, tier2.Provider!.MaxParallelism, CancellationToken.None);
+
+            await using var result = await invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(tier3.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(new[] { "tier3-cloud.test" }, hostsHit);
+
+            // Busy-skipped backends must NEVER be banned, failed, or have waiting count incremented.
+            Assert.IsNull(selector.GetBanUntil(tier1.Id));
+            Assert.IsNull(selector.GetBanUntil(tier2.Id));
+            Assert.AreEqual(0, limiter.GetWaitingCount(tier1.ProviderId));
+            Assert.AreEqual(0, limiter.GetWaitingCount(tier2.ProviderId));
+            Assert.IsEmpty(monitor.Snapshot([]));
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task IfBusyFallback_QueuesOnLastEligibleTierWhenAllTiersAreBusy()
+    {
+        var (vm, tier1, tier2, tier3) = CreateIfBusyFallbackModel(maxRetries: 2);
+        // Only 2 tiers configured: 3090 (MaxPar=1) -> GX10 (MaxPar=1)
+        vm.VirtualModelBackends.Remove(tier3);
+
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor);
+
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"ok":true}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var heldTier1 = await limiter.AcquireAsync(tier1.ProviderId, tier1.Provider!.MaxParallelism, CancellationToken.None);
+            var heldTier2 = await limiter.AcquireAsync(tier2.ProviderId, tier2.Provider!.MaxParallelism, CancellationToken.None);
+
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            var sendTask = invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                cts.Token);
+
+            // Must skip Tier 1 (0 waiting on Tier 1) and queue on the last eligible Tier 2 (1 waiting on Tier 2).
+            var deadline = DateTime.UtcNow.AddSeconds(2);
+            while (limiter.GetWaitingCount(tier2.ProviderId) == 0 && DateTime.UtcNow < deadline)
+            {
+                await Task.Delay(10, cts.Token);
+            }
+
+            Assert.AreEqual(0, limiter.GetWaitingCount(tier1.ProviderId));
+            Assert.AreEqual(1, limiter.GetWaitingCount(tier2.ProviderId));
+            Assert.IsFalse(sendTask.IsCompleted);
+
+            // Release Tier 2 slot -> queued request proceeds immediately on Tier 2.
+            await heldTier2.DisposeAsync();
+
+            await using var result = await sendTask;
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(tier2.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(new[] { "tier2-gx10.test" }, hostsHit);
+            Assert.IsNull(selector.GetBanUntil(tier1.Id));
+            Assert.IsNull(selector.GetBanUntil(tier2.Id));
+            Assert.IsEmpty(monitor.Snapshot([]));
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task IfBusyFallback_LastTierQueue_RespectsClientCancellationWithoutLeakingOrBanning()
+    {
+        var (vm, tier1, tier2, tier3) = CreateIfBusyFallbackModel();
+        vm.VirtualModelBackends.Remove(tier3);
+
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor);
+
+        await using var heldTier1 = await limiter.AcquireAsync(tier1.ProviderId, tier1.Provider!.MaxParallelism, CancellationToken.None);
+        await using var heldTier2 = await limiter.AcquireAsync(tier2.ProviderId, tier2.Provider!.MaxParallelism, CancellationToken.None);
+
+        using var clientCts = new CancellationTokenSource(TimeSpan.FromMilliseconds(120));
+        await Assert.ThrowsAsync<OperationCanceledException>(async () =>
+        {
+            await invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                clientCts.Token);
+        });
+
+        Assert.AreEqual(0, limiter.GetWaitingCount(tier1.ProviderId));
+        Assert.AreEqual(0, limiter.GetWaitingCount(tier2.ProviderId));
+        Assert.AreEqual(1, limiter.GetActiveCount(tier1.ProviderId));
+        Assert.AreEqual(1, limiter.GetActiveCount(tier2.ProviderId));
+        Assert.IsNull(selector.GetBanUntil(tier1.Id));
+        Assert.IsNull(selector.GetBanUntil(tier2.Id));
+        Assert.IsEmpty(monitor.Snapshot([]));
+    }
+
+    [TestMethod]
+    public async Task IfBusyFallback_PrimaryFreeButReturns500_FailsOverToNextTier()
+    {
+        var (vm, tier1, tier2, _) = CreateIfBusyFallbackModel();
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor);
+
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            if (request.RequestUri.Host == "tier1-3090.test")
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.InternalServerError)
+                {
+                    Content = new StringContent("""{"error":"boom"}""", Encoding.UTF8, "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"ok":true}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(tier2.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(new[] { "tier1-3090.test", "tier2-gx10.test" }, hostsHit);
+
+            // Tier 1 slot must have been released on failover; Tier 1 failure recorded.
+            Assert.AreEqual(0, limiter.GetActiveCount(tier1.ProviderId));
+            Assert.AreEqual(1, limiter.GetActiveCount(tier2.ProviderId));
+            var tier1Failures = monitor.Snapshot([]).Single(s => s.Key.ProviderId == tier1.ProviderId).FailuresInTenMinutes;
+            Assert.AreEqual(1, tier1Failures);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task IfBusyFallback_LastTierFailsWith500_RetriesPreviouslyBusyPrimary()
+    {
+        var (vm, tier1, _, tier3) = CreateIfBusyFallbackModel(maxRetries: 2);
+        vm.VirtualModelBackends.Remove(tier3);
+
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor);
+
+        var heldTier1 = await limiter.AcquireAsync(tier1.ProviderId, tier1.Provider!.MaxParallelism, CancellationToken.None);
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = async (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            if (request.RequestUri.Host == "tier2-gx10.test")
+            {
+                // Tier 1 becomes free just as Tier 2 fails.
+                await heldTier1.DisposeAsync();
+                return new HttpResponseMessage(HttpStatusCode.InternalServerError)
+                {
+                    Content = new StringContent("""{"error":"tier2_failed"}""", Encoding.UTF8, "application/json")
+                };
+            }
+
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"ok":true}""", Encoding.UTF8, "application/json")
+            };
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(tier1.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(new[] { "tier2-gx10.test", "tier1-3090.test" }, hostsHit);
+        }
+        finally
+        {
+            await heldTier1.DisposeAsync();
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task IfBusyFallback_BackendsSharingSameSaturatedProvider_QueueOnHighestPriorityInsteadOfDowngrading()
+    {
+        var (vm, tier1, tier2, tier3) = CreateIfBusyFallbackModel(maxRetries: 2);
+        vm.VirtualModelBackends.Remove(tier3);
+        // Put tier2 on the exact same provider as tier1
+        tier2.Provider = tier1.Provider;
+        tier2.ProviderId = tier1.ProviderId;
+
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor);
+
+        MockUpstreamState.Handler = (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("""{"ok":true}""", Encoding.UTF8, "application/json")
+        });
+
+        try
+        {
+            var held = await limiter.AcquireAsync(tier1.ProviderId, tier1.Provider!.MaxParallelism, CancellationToken.None);
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            var sendTask = invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                cts.Token);
+
+            var deadline = DateTime.UtcNow.AddSeconds(2);
+            while (limiter.GetWaitingCount(tier1.ProviderId) == 0 && DateTime.UtcNow < deadline)
+            {
+                await Task.Delay(10, cts.Token);
+            }
+
+            Assert.AreEqual(1, limiter.GetWaitingCount(tier1.ProviderId));
+            await held.DisposeAsync();
+
+            await using var result = await sendTask;
+            Assert.IsNotNull(result);
+            Assert.AreEqual(tier1.Id, result.Backend.Id, "Should queue on highest-priority backend when all backends share the same saturated provider.");
         }
         finally
         {

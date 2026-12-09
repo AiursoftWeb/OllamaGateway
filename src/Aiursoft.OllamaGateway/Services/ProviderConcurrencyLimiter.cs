@@ -31,6 +31,20 @@ public class ProviderConcurrencyLimiter : IProviderConcurrencyLimiter, ISingleto
             _activeCounts.AddOrUpdate(providerId, 0, (_, v) => Math.Max(0, v - 1)));
     }
 
+    public IAsyncDisposable? TryAcquire(int providerId, int maxParallelism)
+    {
+        if (maxParallelism <= 0)
+            return NoOpDisposable.Instance;
+
+        var semaphore = _semaphores.GetOrAdd(providerId, _ => new SemaphoreSlim(maxParallelism, maxParallelism));
+        if (!semaphore.Wait(0))
+            return null;
+
+        _activeCounts.AddOrUpdate(providerId, 1, (_, v) => v + 1);
+        return new SemaphoreRelease(semaphore, () =>
+            _activeCounts.AddOrUpdate(providerId, 0, (_, v) => Math.Max(0, v - 1)));
+    }
+
     public int GetWaitingCount(int providerId)
     {
         _waitingCounts.TryGetValue(providerId, out var count);

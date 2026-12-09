@@ -34,6 +34,26 @@ public class ModelSelectorTests
     }
 
     [TestMethod]
+    public void TestIfBusyFallbackStrategy_OrdersByPriorityThenId()
+    {
+        var vm = new VirtualModel
+        {
+            Name = "instruct-model",
+            SelectionStrategy = SelectionStrategy.IfBusyFallback,
+            VirtualModelBackends = new List<VirtualModelBackend>
+            {
+                new() { Id = 5, Priority = 1, Enabled = true, IsHealthy = true, UnderlyingModelName = "m-tie-high-id" },
+                new() { Id = 2, Priority = 2, Enabled = true, IsHealthy = true, UnderlyingModelName = "m-fallback" },
+                new() { Id = 3, Priority = 1, Enabled = true, IsHealthy = true, UnderlyingModelName = "m-tie-low-id" }
+            }
+        };
+
+        Assert.AreEqual(3, _selector.SelectBackend(vm)?.Id);
+        Assert.AreEqual(5, _selector.SelectBackend(vm, b => b.Id != 3)?.Id);
+        Assert.AreEqual(2, _selector.SelectBackend(vm, b => b.Id != 3 && b.Id != 5)?.Id);
+    }
+
+    [TestMethod]
     public void TestWeightedRandomStrategy()
     {
         var vm = new VirtualModel

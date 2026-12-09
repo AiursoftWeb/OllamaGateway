@@ -24,7 +24,8 @@
 
     IReadOnlyList<VirtualModelBackend> GetVisibleBackends(VirtualModel vm)
     {
-        if (Model.IncludeFallback || vm.SelectionStrategy != SelectionStrategy.PriorityFallback || vm.VirtualModelBackends.Count <= 1)
+        var isFallbackStrategy = vm.SelectionStrategy is SelectionStrategy.PriorityFallback or SelectionStrategy.IfBusyFallback;
+        if (Model.IncludeFallback || !isFallbackStrategy || vm.VirtualModelBackends.Count <= 1)
             return vm.VirtualModelBackends;
 
         var candidates = vm.VirtualModelBackends.Where(b => b.Enabled).ToList();
@@ -77,6 +78,7 @@
         var algoStr = vm.SelectionStrategy switch
         {
             SelectionStrategy.PriorityFallback => Localizer["Priority Fallback"].Value,
+            SelectionStrategy.IfBusyFallback => Localizer["If Busy Fallback"].Value,
             SelectionStrategy.WeightedRandom => Localizer["Weighted Random"].Value,
             SelectionStrategy.RoundRobin => Localizer["Round Robin"].Value,
             _ => Localizer["Unknown"].Value
