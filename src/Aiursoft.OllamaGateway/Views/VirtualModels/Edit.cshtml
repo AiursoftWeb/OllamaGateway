@@ -35,6 +35,7 @@
                                         var strategyLabel = strategy switch
                                         {
                                             SelectionStrategy.PriorityFallback => Localizer["Priority Fallback"],
+                                            SelectionStrategy.IfBusyFallback => Localizer["If Busy Fallback"],
                                             SelectionStrategy.WeightedRandom => Localizer["Weighted Random"],
                                             SelectionStrategy.RoundRobin => Localizer["Round Robin"],
                                             _ => Localizer["Unknown"]
@@ -291,7 +292,7 @@
                     <div class="mt-3 p-2 bg-light rounded border">
                         <h6 class="small fw-bold mb-1">@Localizer["Configuration Guide:"]</h6>
                         <ul class="small text-muted mb-0 ps-3">
-                            <li><strong>@Localizer["Priority"]</strong>: @Localizer["Used in 'Priority Fallback' strategy. Lower numbers (e.g. 0, 1) have higher priority. The system will always try the healthy backend with the lowest priority number first."]</li>
+                            <li><strong>@Localizer["Priority"]</strong>: @Localizer["Used in 'Priority Fallback' and 'If Busy Fallback' strategies. Lower numbers (e.g. 0, 1) have higher priority. The system tries the healthy backend with the lowest priority number first; in 'If Busy Fallback', saturated higher-priority providers are skipped to the next fallback tier, and only the last eligible tier queues."]</li>
                             <li><strong>@Localizer["Weight"]</strong>: @Localizer["Used in 'Weighted Random' strategy. Higher numbers increase the traffic proportion. For example, a backend with weight 10 gets twice as much traffic as one with weight 5."]</li>
                         </ul>
                     </div>

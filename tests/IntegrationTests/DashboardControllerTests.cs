@@ -601,4 +601,76 @@ public class DashboardControllerTests : TestBase
         Assert.Contains($"dispatch_{rrSecond.Id}@-.->", fullTopology);
         Assert.Contains($"PhysPool_P{fallbackOnlyProvider.Id}", fullTopology);
     }
+
+    [TestMethod]
+    public async Task GetMonitor_HidesIfBusyFallbackPathsByDefaultAndShowsWhenIncluded()
+    {
+        await LoginAsAdmin();
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var primaryProvider = new OllamaProvider
+        {
+            Name = "ifbusy-primary-" + Guid.NewGuid(),
+            BaseUrl = "http://localhost:11434",
+            ProviderType = ProviderType.Ollama
+        };
+        var overflowProvider = new OllamaProvider
+        {
+            Name = "ifbusy-overflow-" + Guid.NewGuid(),
+            BaseUrl = "http://localhost:11435",
+            ProviderType = ProviderType.Ollama
+        };
+
+        var primaryBackend = new VirtualModelBackend
+        {
+            Provider = primaryProvider,
+            UnderlyingModelName = "instruct-3090",
+            Priority = 1,
+            Enabled = true,
+            IsReady = true,
+            IsHealthy = true
+        };
+        var overflowBackend = new VirtualModelBackend
+        {
+            Provider = overflowProvider,
+            UnderlyingModelName = "instruct-gx10",
+            Priority = 2,
+            Enabled = true,
+            IsReady = true,
+            IsHealthy = true
+        };
+        var ifBusyModel = new VirtualModel
+        {
+            Name = $"ifbusy-model-{Guid.NewGuid()}",
+            Type = ModelType.Chat,
+            SelectionStrategy = SelectionStrategy.IfBusyFallback,
+            VirtualModelBackends = [overflowBackend, primaryBackend]
+        };
+
+        db.VirtualModels.Add(ifBusyModel);
+        await db.SaveChangesAsync();
+
+        var defaultResponse = await Http.GetAsync("/Dashboard/Monitor");
+        defaultResponse.EnsureSuccessStatusCode();
+        var defaultHtml = await defaultResponse.Content.ReadAsStringAsync();
+        var defaultTopology = System.Net.WebUtility.HtmlDecode(
+            Regex.Match(defaultHtml, "<pre id=\"traffic-topology\"[^>]*>(.*?)</pre>", RegexOptions.Singleline).Groups[1].Value);
+
+        Assert.Contains("If Busy Fallback", defaultTopology);
+        Assert.Contains($"dispatch_{primaryBackend.Id}@-.->", defaultTopology);
+        Assert.DoesNotContain($"dispatch_{overflowBackend.Id}@-.->", defaultTopology);
+        Assert.Contains($"PhysPool_P{primaryProvider.Id}", defaultTopology);
+        Assert.DoesNotContain($"PhysPool_P{overflowProvider.Id}", defaultTopology);
+
+        var fullResponse = await Http.GetAsync("/Dashboard/Monitor?includeFallback=true");
+        fullResponse.EnsureSuccessStatusCode();
+        var fullHtml = await fullResponse.Content.ReadAsStringAsync();
+        var fullTopology = System.Net.WebUtility.HtmlDecode(
+            Regex.Match(fullHtml, "<pre id=\"traffic-topology\"[^>]*>(.*?)</pre>", RegexOptions.Singleline).Groups[1].Value);
+
+        Assert.Contains("If Busy Fallback", fullTopology);
+        Assert.Contains($"dispatch_{primaryBackend.Id}@-.->", fullTopology);
+        Assert.Contains($"dispatch_{overflowBackend.Id}@-.->", fullTopology);
+        Assert.Contains($"PhysPool_P{overflowProvider.Id}", fullTopology);
+    }
 }

@@ -38,6 +38,74 @@ public class ProviderConcurrencyLimiterTests
         Assert.AreEqual(0, limiter.GetActiveCount(42));
     }
 
+    [TestMethod]
+    public async Task TryAcquire_ReturnsSlotWhenFreeAndNullWhenSaturatedWithoutWaiting()
+    {
+        var limiter = new ProviderConcurrencyLimiter();
+
+        var first = limiter.TryAcquire(providerId: 7, maxParallelism: 2);
+        var second = limiter.TryAcquire(providerId: 7, maxParallelism: 2);
+        var third = limiter.TryAcquire(providerId: 7, maxParallelism: 2);
+
+        Assert.IsNotNull(first);
+        Assert.IsNotNull(second);
+        Assert.IsNull(third);
+        Assert.AreEqual(2, limiter.GetActiveCount(7));
+        Assert.AreEqual(0, limiter.GetWaitingCount(7));
+
+        await first.DisposeAsync();
+        Assert.AreEqual(1, limiter.GetActiveCount(7));
+
+        var fourth = limiter.TryAcquire(providerId: 7, maxParallelism: 2);
+        Assert.IsNotNull(fourth);
+        Assert.AreEqual(2, limiter.GetActiveCount(7));
+
+        await second.DisposeAsync();
+        await fourth.DisposeAsync();
+        Assert.AreEqual(0, limiter.GetActiveCount(7));
+        Assert.AreEqual(0, limiter.GetWaitingCount(7));
+    }
+
+    [TestMethod]
+    public async Task TryAcquire_MaxParallelismZeroOrNegative_AlwaysSucceeds()
+    {
+        var limiter = new ProviderConcurrencyLimiter();
+        var slots = Enumerable.Range(0, 10)
+            .Select(_ => limiter.TryAcquire(providerId: 8, maxParallelism: 0))
+            .ToList();
+
+        Assert.IsTrue(slots.All(s => s != null));
+        Assert.AreEqual(0, limiter.GetActiveCount(8));
+        Assert.AreEqual(0, limiter.GetWaitingCount(8));
+
+        foreach (var slot in slots)
+            await slot!.DisposeAsync();
+    }
+
+    [TestMethod]
+    public async Task TryAcquire_ConcurrentContenders_StrictlyEnforcesLimit()
+    {
+        var limiter = new ProviderConcurrencyLimiter();
+        var acquired = new System.Collections.Concurrent.ConcurrentBag<IAsyncDisposable>();
+
+        var tasks = Enumerable.Range(0, 32).Select(_ => Task.Run(() =>
+        {
+            var slot = limiter.TryAcquire(providerId: 9, maxParallelism: 3);
+            if (slot != null)
+                acquired.Add(slot);
+        }));
+        await Task.WhenAll(tasks);
+
+        Assert.AreEqual(3, acquired.Count);
+        Assert.AreEqual(3, limiter.GetActiveCount(9));
+        Assert.AreEqual(0, limiter.GetWaitingCount(9));
+
+        foreach (var slot in acquired)
+            await slot.DisposeAsync();
+
+        Assert.AreEqual(0, limiter.GetActiveCount(9));
+    }
+
     /// <summary>
     /// BUG REPRODUCTION: Without concurrency limiting, 5 concurrent requests
     /// all hit the same backend simultaneously. If the backend is slow, all 5

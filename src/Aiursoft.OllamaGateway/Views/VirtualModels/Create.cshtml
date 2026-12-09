@@ -36,6 +36,7 @@
                                         var strategyLabel = strategy switch
                                         {
                                             SelectionStrategy.PriorityFallback => Localizer["Priority Fallback"],
+                                            SelectionStrategy.IfBusyFallback => Localizer["If Busy Fallback"],
                                             SelectionStrategy.WeightedRandom => Localizer["Weighted Random"],
                                             SelectionStrategy.RoundRobin => Localizer["Round Robin"],
                                             _ => Localizer["Unknown"]
