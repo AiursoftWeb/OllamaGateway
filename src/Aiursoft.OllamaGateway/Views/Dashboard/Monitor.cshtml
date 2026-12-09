@@ -5,8 +5,8 @@
 @using System.Net
 
 @{
-    // Build a deduplicated map of physical nodes keyed by (ProviderId, ModelName).
-    // When multiple virtual models share the same physical backend we only render it once.
+    // Build a deduplicated map of all physical nodes keyed by (ProviderId, ModelName).
+    // Always compute node IDs from the full backend set so data-physical matches regardless of fallback filtering.
     var physicalNodeMap = new Dictionary<(int ProviderId, string ModelName), VirtualModelBackend>();
     foreach (var vm in Model.VirtualModels)
     {
@@ -21,6 +21,24 @@
     // Produce a stable, Mermaid-safe node ID for a physical backend.
     string PhysNodeId(int providerId, string modelName) =>
         $"Phys_P{providerId}_B{physicalNodeMap[(providerId, modelName)].Id}";
+
+    IReadOnlyList<VirtualModelBackend> GetVisibleBackends(VirtualModel vm)
+    {
+        if (Model.IncludeFallback || vm.SelectionStrategy != SelectionStrategy.PriorityFallback || vm.VirtualModelBackends.Count <= 1)
+            return vm.VirtualModelBackends;
+
+        var candidates = vm.VirtualModelBackends.Where(b => b.Enabled).ToList();
+        if (candidates.Count == 0)
+            candidates = vm.VirtualModelBackends;
+
+        return [candidates.OrderBy(b => b.Priority).ThenBy(b => b.Id).First()];
+    }
+
+    var visibleBackendsByVm = Model.VirtualModels.ToDictionary(vm => vm.Id, GetVisibleBackends);
+    var visiblePhysicalKeys = visibleBackendsByVm.Values
+        .SelectMany(backends => backends)
+        .Select(b => (b.ProviderId, b.UnderlyingModelName))
+        .ToHashSet();
 
     var routeDetails = new Dictionary<int, string>();
     string MermaidText(string value) => WebUtility.HtmlEncode(value).Replace("&quot;", "#quot;");
@@ -69,8 +87,10 @@
     }
     sb.AppendLine("    end");
 
-    // Render one subgraph per provider, containing only the unique physical models for that provider.
-    var byProvider = physicalNodeMap.GroupBy(kv => kv.Key.ProviderId);
+    // Render one subgraph per provider, containing only the unique physical models referenced by visible routes.
+    var byProvider = physicalNodeMap
+        .Where(kv => visiblePhysicalKeys.Contains(kv.Key))
+        .GroupBy(kv => kv.Key.ProviderId);
     foreach (var providerGroup in byProvider)
     {
         var providerName = providerGroup.First().Value.Provider?.Name ?? Localizer["Provider {0}", providerGroup.Key].Value;
@@ -123,7 +143,7 @@
     {
         sb.AppendLine($"    Gateway route_{vm.Id}@==>|\"{Localizer["Route"].Value}: {vm.Name}\"| Svc_{vm.Id}");
 
-        foreach (var backend in vm.VirtualModelBackends)
+        foreach (var backend in visibleBackendsByVm[vm.Id])
         {
             var nodeId = PhysNodeId(backend.ProviderId, backend.UnderlyingModelName);
             var actionText = (backend.Enabled && backend.IsHealthy) ? Localizer["Dispatch Traffic"].Value : Localizer["Block Node"].Value;
@@ -288,6 +308,10 @@
                             <option value="">@Localizer["All requests"]</option>
                         </select>
                         <button id="traffic-question" type="button" class="btn btn-sm btn-outline-secondary" hidden>@Localizer["View full question"]</button>
+                        <div class="form-check mb-0 ms-1">
+                            <input id="traffic-include-fallback" type="checkbox" class="form-check-input" checked="@Model.IncludeFallback" />
+                            <label class="form-check-label small" for="traffic-include-fallback">@Localizer["Include fallback paths"]</label>
+                        </div>
                     </div>
                     <div id="traffic-detail" class="small mb-2" hidden></div>
                     <pre id="traffic-topology" class="mermaid" style="overflow: auto; min-height: 500px;">

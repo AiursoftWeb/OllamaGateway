@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Aiursoft.OllamaGateway.Entities;
 using Microsoft.Playwright;
 using SkiaSharp;
 using static Microsoft.Playwright.Assertions;
@@ -45,6 +46,98 @@ public class SmokeTests : BrowserTestBase
         await UploadAndSaveAvatarAsync("replacement-avatar.png", SKColors.Red);
         await changeAvatar.ClickAsync();
         await ExpectCurrentAvatarAsync("replacement-avatar.png");
+    }
+
+    [TestMethod]
+    [DoNotParallelize]
+    public async Task MonitorFallbackCheckboxTogglesTopologyWithoutReload()
+    {
+        var pageErrors = new List<string>();
+        Page.PageError += (_, error) => pageErrors.Add(error);
+
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        // Clear virtual models/providers left in the shared InMemory database by earlier tests
+        // so the rendered Mermaid topology stays bounded and deterministic.
+        db.VirtualModelBackends.RemoveRange(db.VirtualModelBackends);
+        db.VirtualModels.RemoveRange(db.VirtualModels);
+        db.OllamaProviders.RemoveRange(db.OllamaProviders);
+        await db.SaveChangesAsync();
+
+        var primaryProvider = new OllamaProvider
+        {
+            Name = "browser-primary-pool",
+            BaseUrl = "http://localhost:11434",
+            ProviderType = ProviderType.Ollama
+        };
+        var fallbackProvider = new OllamaProvider
+        {
+            Name = "browser-fallback-pool",
+            BaseUrl = "http://localhost:11435",
+            ProviderType = ProviderType.Ollama
+        };
+        var primaryBackend = new VirtualModelBackend
+        {
+            Provider = primaryProvider,
+            UnderlyingModelName = "browser-primary-model",
+            Priority = 1,
+            Enabled = true,
+            IsReady = true,
+            IsHealthy = true
+        };
+        var fallbackBackend = new VirtualModelBackend
+        {
+            Provider = fallbackProvider,
+            UnderlyingModelName = "browser-fallback-model",
+            Priority = 2,
+            Enabled = true,
+            IsReady = true,
+            IsHealthy = true
+        };
+        db.VirtualModels.Add(new VirtualModel
+        {
+            Name = "browser-pf-model:latest",
+            Type = ModelType.Chat,
+            SelectionStrategy = SelectionStrategy.PriorityFallback,
+            VirtualModelBackends = [primaryBackend, fallbackBackend]
+        });
+        await db.SaveChangesAsync();
+
+        await SignInThroughBrowserAsync();
+        var monitorJs = Page.WaitForResponseAsync(response => new Uri(response.Url).AbsolutePath == "/js/monitor.js");
+        var trafficMonitorJs = Page.WaitForResponseAsync(response => new Uri(response.Url).AbsolutePath == "/js/traffic-monitor.js");
+        var monitorCss = Page.WaitForResponseAsync(response => new Uri(response.Url).AbsolutePath == "/styles/monitor.css");
+        await NavigateAsync("/Dashboard/Monitor");
+        foreach (var response in await Task.WhenAll(monitorJs, trafficMonitorJs, monitorCss))
+        {
+            Assert.IsTrue(response.Ok, $"{response.Url}: HTTP {response.Status}");
+        }
+
+        var checkbox = Page.Locator("#traffic-include-fallback");
+        await Expect(checkbox).ToBeVisibleAsync();
+        await Expect(checkbox).Not.ToBeCheckedAsync();
+        await Expect(Page.Locator("#traffic-topology svg")).ToBeVisibleAsync();
+        await Expect(Page.Locator($"#traffic-topology .backend-route-{primaryBackend.Id}")).ToBeVisibleAsync();
+        await Expect(Page.Locator($"#traffic-topology .backend-route-{fallbackBackend.Id}")).ToHaveCountAsync(0);
+        await Expect(Page.Locator("#traffic-topology svg .traffic-markers")).ToHaveCountAsync(1);
+
+        // Mark the document window so we can verify toggling does not trigger a full page reload.
+        await Page.EvaluateAsync("window.__monitorSpaToken = 'alive'");
+
+        await checkbox.CheckAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"/Dashboard/Monitor\?includeFallback=true$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator($"#traffic-topology .backend-route-{fallbackBackend.Id}")).ToBeVisibleAsync();
+        await Expect(Page.Locator($"#traffic-topology .backend-route-{primaryBackend.Id}")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#traffic-topology svg .traffic-markers")).ToHaveCountAsync(1);
+        Assert.AreEqual("alive", await Page.EvaluateAsync<string>("window.__monitorSpaToken"));
+
+        await checkbox.UncheckAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"/Dashboard/Monitor$", RegexOptions.IgnoreCase));
+        await Expect(Page.Locator($"#traffic-topology .backend-route-{fallbackBackend.Id}")).ToHaveCountAsync(0);
+        await Expect(Page.Locator($"#traffic-topology .backend-route-{primaryBackend.Id}")).ToBeVisibleAsync();
+        await Expect(Page.Locator("#traffic-topology svg .traffic-markers")).ToHaveCountAsync(1);
+        Assert.AreEqual("alive", await Page.EvaluateAsync<string>("window.__monitorSpaToken"));
+        Assert.AreEqual(0, pageErrors.Count, $"Unexpected uncaught page errors: {string.Join(" | ", pageErrors)}");
     }
 
     private async Task SignInThroughBrowserAsync()

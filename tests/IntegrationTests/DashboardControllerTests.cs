@@ -421,6 +421,7 @@ public class DashboardControllerTests : TestBase
         {
             Name = $"sysprompt-monitor-{Guid.NewGuid()}",
             Type = ModelType.Chat,
+            SelectionStrategy = SelectionStrategy.RoundRobin,
             VirtualModelBackends = [passthroughBackend, stripBackend, convertBackend]
         };
         db.VirtualModels.Add(model);
@@ -444,5 +445,160 @@ public class DashboardControllerTests : TestBase
         Assert.Contains("System prompt: convert to user", convertLabel);
         var convertDetail = Regex.Match(html, $"data-backend-id=\"{convertBackend.Id}\">(.*?)</span>", RegexOptions.Singleline).Value;
         Assert.Contains("System prompt: convert to user", convertDetail);
+    }
+
+    [TestMethod]
+    public async Task GetMonitor_HidesPriorityFallbackPathsByDefaultAndShowsWhenIncluded()
+    {
+        await LoginAsAdmin();
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var primaryProvider = new OllamaProvider
+        {
+            Name = "primary-pool-" + Guid.NewGuid(),
+            BaseUrl = "http://localhost:11434",
+            ProviderType = ProviderType.Ollama
+        };
+        var fallbackOnlyProvider = new OllamaProvider
+        {
+            Name = "fallback-pool-" + Guid.NewGuid(),
+            BaseUrl = "http://localhost:11435",
+            ProviderType = ProviderType.Ollama
+        };
+        var roundRobinProvider = new OllamaProvider
+        {
+            Name = "rr-pool-" + Guid.NewGuid(),
+            BaseUrl = "http://localhost:11436",
+            ProviderType = ProviderType.Ollama
+        };
+
+        var primaryBackend = new VirtualModelBackend
+        {
+            Provider = primaryProvider,
+            UnderlyingModelName = "primary-model",
+            Priority = 1,
+            Enabled = true,
+            IsReady = true,
+            IsHealthy = true
+        };
+        var fallbackBackend = new VirtualModelBackend
+        {
+            Provider = fallbackOnlyProvider,
+            UnderlyingModelName = "fallback-model",
+            Priority = 2,
+            Enabled = true,
+            IsReady = true,
+            IsHealthy = true
+        };
+        var priorityModel = new VirtualModel
+        {
+            Name = $"pf-model-{Guid.NewGuid()}",
+            Type = ModelType.Chat,
+            SelectionStrategy = SelectionStrategy.PriorityFallback,
+            VirtualModelBackends = [fallbackBackend, primaryBackend]
+        };
+
+        var disabledLowestPriority = new VirtualModelBackend
+        {
+            Provider = fallbackOnlyProvider,
+            UnderlyingModelName = "disabled-primary-model",
+            Priority = 1,
+            Enabled = false,
+            IsHealthy = true
+        };
+        var enabledPrimary = new VirtualModelBackend
+        {
+            Provider = primaryProvider,
+            UnderlyingModelName = "enabled-primary-model",
+            Priority = 2,
+            Enabled = true,
+            IsHealthy = true
+        };
+        var lowerFallback = new VirtualModelBackend
+        {
+            Provider = fallbackOnlyProvider,
+            UnderlyingModelName = "lower-fallback-model",
+            Priority = 3,
+            Enabled = true,
+            IsHealthy = true
+        };
+        var disabledPrimaryModel = new VirtualModel
+        {
+            Name = $"pf-disabled-primary-{Guid.NewGuid()}",
+            Type = ModelType.Chat,
+            SelectionStrategy = SelectionStrategy.PriorityFallback,
+            VirtualModelBackends = [disabledLowestPriority, enabledPrimary, lowerFallback]
+        };
+
+        var rrFirst = new VirtualModelBackend
+        {
+            Provider = roundRobinProvider,
+            UnderlyingModelName = "rr-model-1",
+            Priority = 1,
+            Enabled = true,
+            IsHealthy = true
+        };
+        var rrSecond = new VirtualModelBackend
+        {
+            Provider = roundRobinProvider,
+            UnderlyingModelName = "rr-model-2",
+            Priority = 2,
+            Enabled = true,
+            IsHealthy = true
+        };
+        var roundRobinModel = new VirtualModel
+        {
+            Name = $"rr-model-{Guid.NewGuid()}",
+            Type = ModelType.Chat,
+            SelectionStrategy = SelectionStrategy.RoundRobin,
+            VirtualModelBackends = [rrFirst, rrSecond]
+        };
+
+        db.VirtualModels.AddRange(priorityModel, disabledPrimaryModel, roundRobinModel);
+        await db.SaveChangesAsync();
+
+        // Default view: includeFallback = false
+        var defaultResponse = await Http.GetAsync("/Dashboard/Monitor");
+        defaultResponse.EnsureSuccessStatusCode();
+        var defaultHtml = await defaultResponse.Content.ReadAsStringAsync();
+
+        var defaultCheckbox = Regex.Match(defaultHtml, "<input[^>]*id=\"traffic-include-fallback\"[^>]*>").Value;
+        Assert.IsFalse(string.IsNullOrEmpty(defaultCheckbox), "Monitor page should render the fallback checkbox.");
+        Assert.DoesNotContain("checked", defaultCheckbox, "Fallback checkbox must default to unchecked.");
+        Assert.Contains("Include fallback paths", defaultHtml);
+
+        var defaultTopology = System.Net.WebUtility.HtmlDecode(
+            Regex.Match(defaultHtml, "<pre id=\"traffic-topology\"[^>]*>(.*?)</pre>", RegexOptions.Singleline).Groups[1].Value);
+        Assert.Contains($"dispatch_{primaryBackend.Id}@-.->", defaultTopology);
+        Assert.DoesNotContain($"dispatch_{fallbackBackend.Id}@-.->", defaultTopology);
+        Assert.Contains($"dispatch_{enabledPrimary.Id}@-.->", defaultTopology);
+        Assert.DoesNotContain($"dispatch_{disabledLowestPriority.Id}@-.->", defaultTopology);
+        Assert.DoesNotContain($"dispatch_{lowerFallback.Id}@-.->", defaultTopology);
+        Assert.Contains($"dispatch_{rrFirst.Id}@-.->", defaultTopology);
+        Assert.Contains($"dispatch_{rrSecond.Id}@-.->", defaultTopology);
+        Assert.Contains($"PhysPool_P{primaryProvider.Id}", defaultTopology);
+        Assert.Contains($"PhysPool_P{roundRobinProvider.Id}", defaultTopology);
+        Assert.DoesNotContain($"PhysPool_P{fallbackOnlyProvider.Id}", defaultTopology);
+        Assert.Contains($"data-route=\"{fallbackBackend.Id}\"", defaultHtml,
+            "Hidden route metadata must retain fallback routes for live traffic trace display.");
+
+        // Expanded view: includeFallback = true
+        var fullResponse = await Http.GetAsync("/Dashboard/Monitor?includeFallback=true");
+        fullResponse.EnsureSuccessStatusCode();
+        var fullHtml = await fullResponse.Content.ReadAsStringAsync();
+
+        var fullCheckbox = Regex.Match(fullHtml, "<input[^>]*id=\"traffic-include-fallback\"[^>]*>").Value;
+        Assert.Contains("checked", fullCheckbox, "Fallback checkbox must be checked when includeFallback=true.");
+
+        var fullTopology = System.Net.WebUtility.HtmlDecode(
+            Regex.Match(fullHtml, "<pre id=\"traffic-topology\"[^>]*>(.*?)</pre>", RegexOptions.Singleline).Groups[1].Value);
+        Assert.Contains($"dispatch_{primaryBackend.Id}@-.->", fullTopology);
+        Assert.Contains($"dispatch_{fallbackBackend.Id}@-.->", fullTopology);
+        Assert.Contains($"dispatch_{disabledLowestPriority.Id}@-.->", fullTopology);
+        Assert.Contains($"dispatch_{enabledPrimary.Id}@-.->", fullTopology);
+        Assert.Contains($"dispatch_{lowerFallback.Id}@-.->", fullTopology);
+        Assert.Contains($"dispatch_{rrFirst.Id}@-.->", fullTopology);
+        Assert.Contains($"dispatch_{rrSecond.Id}@-.->", fullTopology);
+        Assert.Contains($"PhysPool_P{fallbackOnlyProvider.Id}", fullTopology);
     }
 }
