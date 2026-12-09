@@ -89,7 +89,7 @@ public class ChatPlaygroundPayloadTests
             });
 
             // 2. OpenAI Chat Completions API (/v1/chat/completions)
-            const openaiReq = payload.buildChatRequest('openai', 'aiursoft-localization:latest', history, true);
+            const openaiReq = payload.buildChatRequest('openai', 'aiursoft-background-jobs:latest', history, true);
             assert.strictEqual(openaiReq.endpoint, '/v1/chat/completions');
             assert.deepStrictEqual(openaiReq.body.messages[0], {
                 role: 'user',
