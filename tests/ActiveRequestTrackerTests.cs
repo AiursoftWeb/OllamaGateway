@@ -18,8 +18,10 @@ public class ActiveRequestTrackerTests
         var latest = tracker.BeginRequest("model", "latest request");
         latest.SetBackend(2, "latest-backend");
         older.SetBackend(1, "older-backend");
+        Assert.AreEqual("latest-backend, older-backend", tracker.GetSnapshot()["model"].BackendModelName);
         latest.Complete(true, answer: "latest answer");
         Assert.AreEqual(string.Empty, tracker.GetSnapshot()["model"].LastAnswer);
+        Assert.AreEqual("older-backend", tracker.GetSnapshot()["model"].BackendModelName);
         older.Complete(true, answer: "late old answer");
 
         var snapshot = tracker.GetSnapshot()["model"];
@@ -30,6 +32,96 @@ public class ActiveRequestTrackerTests
         tracker.BeginRequest("model", "next request");
         Assert.AreEqual("latest answer", snapshot.LastAnswer, "Published snapshots must not mutate later.");
         Assert.AreEqual(string.Empty, tracker.GetSnapshot()["model"].LastAnswer);
+    }
+
+    [TestMethod]
+    public void LiveSnapshot_QueuedConcurrentRequestDoesNotClearRunningBackendModel()
+    {
+        var tracker = new ActiveRequestTracker();
+        var running = tracker.BeginRequest("aiursoft-background-jobs:latest", "req 1", "proart-server-ninja-localization");
+        Assert.AreEqual(string.Empty, tracker.GetSnapshot()["aiursoft-background-jobs:latest"].BackendModelName);
+
+        running.SetBackend(1, "Qwen3.8-27B");
+        Assert.AreEqual("Qwen3.8-27B", tracker.GetSnapshot()["aiursoft-background-jobs:latest"].BackendModelName);
+
+        // Second request enters while waiting for a concurrency slot: must NOT blank out the active backend.
+        var queued = tracker.BeginRequest("aiursoft-background-jobs:latest", "req 2", "proart-server-ninja-localization");
+        var whileQueued = tracker.GetSnapshot()["aiursoft-background-jobs:latest"];
+        Assert.AreEqual(2, whileQueued.ActiveCount);
+        Assert.AreEqual("Qwen3.8-27B", whileQueued.BackendModelName);
+
+        // If the first request switches backend while the second is still queued, display updates immediately.
+        running.SetBackend(2, "glm-5.3-flash-local");
+        Assert.AreEqual("glm-5.3-flash-local", tracker.GetSnapshot()["aiursoft-background-jobs:latest"].BackendModelName);
+
+        // Once the second request acquires the same backend, display deduplicates it.
+        queued.SetBackend(2, "glm-5.3-flash-local");
+        Assert.AreEqual("glm-5.3-flash-local", tracker.GetSnapshot()["aiursoft-background-jobs:latest"].BackendModelName);
+
+        running.Complete(true, answer: "a1");
+        Assert.AreEqual("glm-5.3-flash-local", tracker.GetSnapshot()["aiursoft-background-jobs:latest"].BackendModelName);
+
+        queued.Complete(true, answer: "a2");
+        var idle = tracker.GetSnapshot()["aiursoft-background-jobs:latest"];
+        Assert.AreEqual(0, idle.ActiveCount);
+        Assert.AreEqual("glm-5.3-flash-local", idle.BackendModelName);
+    }
+
+    [TestMethod]
+    public void LiveSnapshot_DeduplicatesMultipleActiveBackendsAndRetainsLastBackendAfterQueuedCancellation()
+    {
+        var tracker = new ActiveRequestTracker();
+        var first = tracker.BeginRequest("virtual", "first");
+        first.SetBackend(1, "primary-model");
+
+        var second = tracker.BeginRequest("virtual", "second");
+        second.SetBackend(2, "fallback-model");
+
+        var third = tracker.BeginRequest("virtual", "third");
+        third.SetBackend(1, "primary-model");
+
+        Assert.AreEqual("primary-model, fallback-model", tracker.GetSnapshot()["virtual"].BackendModelName);
+
+        // A fourth request arrives and gets canceled in queue before acquiring any backend.
+        var canceledInQueue = tracker.BeginRequest("virtual", "fourth");
+        Assert.AreEqual("primary-model, fallback-model", tracker.GetSnapshot()["virtual"].BackendModelName);
+        canceledInQueue.Complete(false, "Client canceled");
+        Assert.AreEqual("primary-model, fallback-model", tracker.GetSnapshot()["virtual"].BackendModelName);
+
+        first.Complete(true);
+        Assert.AreEqual("fallback-model, primary-model", tracker.GetSnapshot()["virtual"].BackendModelName);
+
+        third.Complete(true);
+        Assert.AreEqual("fallback-model", tracker.GetSnapshot()["virtual"].BackendModelName);
+
+        second.Complete(true);
+        var idle = tracker.GetSnapshot()["virtual"];
+        Assert.AreEqual(0, idle.ActiveCount);
+        Assert.AreEqual("fallback-model", idle.BackendModelName);
+    }
+
+    [TestMethod]
+    public void LiveSnapshot_ClearBackendRemovesOnlyThatRequestFromActiveBackends()
+    {
+        var tracker = new ActiveRequestTracker();
+        var first = tracker.BeginRequest("virtual", "first");
+        first.SetBackend(1, "model-a");
+
+        var second = tracker.BeginRequest("virtual", "second");
+        second.SetBackend(2, "model-b");
+
+        first.ClearBackend();
+        Assert.AreEqual("model-b", tracker.GetSnapshot()["virtual"].BackendModelName);
+
+        second.ClearBackend();
+        Assert.AreEqual(string.Empty, tracker.GetSnapshot()["virtual"].BackendModelName);
+
+        first.SetBackend(3, "model-c");
+        Assert.AreEqual("model-c", tracker.GetSnapshot()["virtual"].BackendModelName);
+
+        first.Complete(true);
+        second.Complete(false, "failed");
+        Assert.AreEqual("model-c", tracker.GetSnapshot()["virtual"].BackendModelName);
     }
 
     [TestMethod]

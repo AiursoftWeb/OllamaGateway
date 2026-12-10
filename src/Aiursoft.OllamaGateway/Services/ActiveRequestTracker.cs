@@ -20,6 +20,10 @@ public class ActiveModelRequestInfo
     public string LastError = string.Empty;
     public DateTime LastStartedAt = DateTime.UtcNow;
     public DateTime? LastCompletedAt;
+
+    internal readonly List<(Guid RequestId, string BackendModelName)> ActiveBackends = [];
+    internal string LastRequestBackendModelName = string.Empty;
+    internal string LastCompletedBackendModelName = string.Empty;
 }
 
 /// <summary>
@@ -130,6 +134,30 @@ public class ActiveRequestTracker : ISingletonDependency
     private int _recentCount;
     private readonly object _recentLock = new();
 
+    private static void RefreshBackendModelName(ActiveModelRequestInfo info)
+    {
+        if (info.ActiveBackends.Count > 0)
+        {
+            info.BackendModelName = string.Join(
+                ", ",
+                info.ActiveBackends
+                    .Select(entry => entry.BackendModelName)
+                    .Where(name => !string.IsNullOrEmpty(name))
+                    .Distinct(StringComparer.Ordinal));
+            return;
+        }
+
+        if (info.ActiveCount > 0)
+        {
+            info.BackendModelName = string.Empty;
+            return;
+        }
+
+        info.BackendModelName = !string.IsNullOrEmpty(info.LastRequestBackendModelName)
+            ? info.LastRequestBackendModelName
+            : info.LastCompletedBackendModelName;
+    }
+
     /// <summary>
     /// Starts one virtual request without guessing which physical backend will be used.
     /// The returned registration can be moved between physical backends as attempts change.
@@ -146,9 +174,10 @@ public class ActiveRequestTracker : ISingletonDependency
             info.ApiKeyName = apiKeyName;
             info.LastStartedAt = registration.StartedAt;
             info.LastRequestId = registration.RequestId;
+            info.LastRequestBackendModelName = string.Empty;
             info.LastAnswer = string.Empty;
             info.LastError = string.Empty;
-            info.BackendModelName = string.Empty;
+            RefreshBackendModelName(info);
         }
 
         NotifyChanged();
@@ -167,6 +196,8 @@ public class ActiveRequestTracker : ISingletonDependency
             info.LastQuestion = question.Length > 30 ? question[..30] : question;
             info.LastFullQuestion = question;
             info.BackendModelName = backendModelName;
+            info.LastRequestBackendModelName = backendModelName;
+            info.LastCompletedBackendModelName = backendModelName;
             info.ApiKeyName = apiKeyName;
             info.LastStartedAt = DateTime.UtcNow;
             info.LastAnswer = string.Empty;
@@ -245,14 +276,25 @@ public class ActiveRequestTracker : ISingletonDependency
                 (next.Value.ProviderId, next.Value.ModelName),
                 1,
                 (_, count) => count + 1);
+        }
 
-            if (_state.TryGetValue(virtualModelName, out var info))
+        if (_state.TryGetValue(virtualModelName, out var info))
+        {
+            lock (info)
             {
-                lock (info)
+                info.ActiveBackends.RemoveAll(entry => entry.RequestId == requestId);
+                if (next.HasValue && !string.IsNullOrEmpty(next.Value.ModelName))
                 {
+                    info.ActiveBackends.Add((requestId, next.Value.ModelName));
                     if (info.LastRequestId == requestId)
-                        info.BackendModelName = next.Value.ModelName;
+                        info.LastRequestBackendModelName = next.Value.ModelName;
                 }
+                else if (info.LastRequestId == requestId)
+                {
+                    info.LastRequestBackendModelName = string.Empty;
+                }
+
+                RefreshBackendModelName(info);
             }
         }
         NotifyChanged();
@@ -278,6 +320,14 @@ public class ActiveRequestTracker : ISingletonDependency
             lock (info)
             {
                 info.ActiveCount = Math.Max(0, info.ActiveCount - 1);
+                info.ActiveBackends.RemoveAll(entry => entry.RequestId == registration.RequestId);
+                if (backend.HasValue && !string.IsNullOrEmpty(backend.Value.ModelName))
+                {
+                    info.LastCompletedBackendModelName = backend.Value.ModelName;
+                    if (info.LastRequestId == registration.RequestId)
+                        info.LastRequestBackendModelName = backend.Value.ModelName;
+                }
+
                 if (info.ActiveCount == 0)
                     info.LastCompletedAt = DateTime.UtcNow;
                 if (info.LastRequestId == registration.RequestId)
@@ -285,6 +335,8 @@ public class ActiveRequestTracker : ISingletonDependency
                     info.LastAnswer = answer;
                     info.LastError = errorMessage;
                 }
+
+                RefreshBackendModelName(info);
             }
         }
 
