@@ -31,11 +31,12 @@ public sealed class BackendMonitoringService(BackendMonitor monitor, BackendMoni
             var owned = incidents.Where(item => item.Metadata.Value<string>("source") == Source)
                 .ToLookup(item => item.Metadata.Value<string>("modelKey"));
 
-            foreach (var key in included.Concat(owned.Select(group => group.Key).OfType<string>()).Distinct())
+            foreach (var key in included.Concat(owned.Where(group => group.Any(IsOpen)).Select(group => group.Key).OfType<string>()).Distinct())
             {
                 try
                 {
-                    var active = owned[key].OrderBy(item => item.ReceivedAtUtc).ThenBy(item => item.IncidentId).ToList();
+                    var keyIncidents = owned[key].ToList();
+                    var active = keyIncidents.Where(IsOpen).OrderBy(item => item.ReceivedAtUtc).ThenBy(item => item.IncidentId).ToList();
                     if (!included.Contains(key))
                     {
                         if (config.AutoMitigate)
@@ -44,7 +45,7 @@ public sealed class BackendMonitoringService(BackendMonitor monitor, BackendMoni
                     }
                     if (!snapshots.TryGetValue(key, out var snapshot)) continue;
                     // ReportId survives an uncertain create response and is advanced only after confirmation.
-                    if (active.Any(item => item.ReportId == snapshot.NextReportId)) monitor.AdvanceReceipt(snapshot.Key, snapshot.NextReportId);
+                    if (keyIncidents.Any(item => item.ReportId == snapshot.NextReportId)) monitor.AdvanceReceipt(snapshot.Key, snapshot.NextReportId);
                     snapshot = monitor.Snapshot(snapshot.Key, config.Rules);
                     if (snapshot == null) continue;
                     if (snapshot.MatchingRule == null)
@@ -92,6 +93,8 @@ public sealed class BackendMonitoringService(BackendMonitor monitor, BackendMoni
         catch (Exception ex) { logger.LogError(ex, "Backend monitoring pass failed; retained state for retry"); }
         finally { monitor.Gate.Release(); }
     }
+
+    private static bool IsOpen(IncidentDetails incident) => incident.Status is not ("mitigated" or "resolved");
 
     private async Task MitigateAsync(IncidentDetails incident, string reason) =>
         await client.MitigateAsync(incident.IncidentId, new MitigateIncidentRequest { Version = incident.Version, Reason = reason });
