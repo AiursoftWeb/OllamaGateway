@@ -258,6 +258,77 @@ public sealed class BackendMonitoringIntegrationTests : TestBase
     }
 
     [TestMethod]
+    public async Task MitigatedIncidents_AreNotRepeatedlyMitigated_AndDoNotSuppressNewOutages()
+    {
+        var (service, monitor, clock, incidents, backend) = await SetupMonitoring();
+        var db = GetService<TemplateDbContext>();
+        monitor.Health(backend, true);
+        for (var i = 0; i < 6; i++) monitor.Failure(backend);
+        await service.ExecuteAsync();
+        Assert.HasCount(1, incidents.All);
+
+        // Auto-mitigate once recovered, then verify subsequent healthy and disabled passes stay silent.
+        clock.Advance(TimeSpan.FromMinutes(10));
+        monitor.Health(backend, true);
+        await service.ExecuteAsync();
+        Assert.AreEqual("mitigated", incidents.All[0].Status);
+        Assert.AreEqual(1, incidents.Mitigations);
+
+        await service.ExecuteAsync();
+        Assert.AreEqual(1, incidents.Mitigations);
+
+        backend.Enabled = false;
+        await db.SaveChangesAsync();
+        await service.ExecuteAsync();
+        Assert.AreEqual(1, incidents.Mitigations);
+
+        // Re-enable and trigger a fresh outage while the prior incident is still mitigated (unresolved).
+        backend.Enabled = true;
+        await db.SaveChangesAsync();
+        for (var i = 0; i < 6; i++) monitor.Failure(backend);
+        await service.ExecuteAsync();
+        Assert.HasCount(2, incidents.All);
+        Assert.AreEqual("mitigated", incidents.All[0].Status);
+        Assert.AreEqual("new", incidents.All[1].Status);
+
+        // Acknowledged incidents remain open for escalation and eventual mitigation.
+        incidents.All[1].Status = "acked";
+        for (var i = 6; i < 21; i++) monitor.Failure(backend);
+        await service.ExecuteAsync();
+        Assert.AreEqual(1, incidents.Escalations);
+        Assert.AreEqual("sev2", incidents.All[1].Level);
+        Assert.AreEqual("sev3", incidents.All[0].Level);
+
+        clock.Advance(TimeSpan.FromMinutes(10));
+        monitor.Health(backend, true);
+        await service.ExecuteAsync();
+        Assert.AreEqual("mitigated", incidents.All[1].Status);
+        Assert.AreEqual(2, incidents.Mitigations);
+
+        await service.ExecuteAsync();
+        Assert.AreEqual(2, incidents.Mitigations);
+    }
+
+    [TestMethod]
+    public async Task LostCreateResponse_AdvancesReceiptEvenWhenIncidentWasAlreadyMitigated()
+    {
+        var (service, monitor, _, incidents, backend) = await SetupMonitoring();
+        incidents.ThrowAfterCreate = true;
+        for (var i = 0; i < 6; i++) monitor.Failure(backend);
+        await service.ExecuteAsync();
+        Assert.HasCount(1, incidents.All);
+        var originalReportId = incidents.All[0].ReportId;
+
+        incidents.ThrowAfterCreate = false;
+        incidents.All[0].Status = "mitigated";
+        await service.ExecuteAsync();
+
+        Assert.HasCount(2, incidents.All);
+        Assert.AreNotEqual(originalReportId, incidents.All[1].ReportId);
+        Assert.AreEqual(2, incidents.CreateCalls);
+    }
+
+    [TestMethod]
     public async Task LostCreateResponse_IsReconciledFromQuery_WithoutDuplicateDelivery()
     {
         var (service, monitor, _, incidents, backend) = await SetupMonitoring();
@@ -393,7 +464,8 @@ public sealed class BackendMonitoringIntegrationTests : TestBase
             Assert.IsTrue(request.ActiveOnly);
             Assert.AreEqual("source", request.MetadataKey);
             Assert.AreEqual(BackendMonitoringService.Source, request.MetadataValue);
-            var active = All.Where(i => i.Status is not ("mitigated" or "resolved")).ToList();
+            // AlertCenter's ActiveOnly excludes resolved incidents but still includes mitigated ones.
+            var active = All.Where(i => i.Status != "resolved").ToList();
             return Task.FromResult(new QueryIncidentsResponse { Items = active, TotalCount = active.Count, Page = request.Page, PageSize = request.PageSize });
         }
         public Task<CreateIncidentResponse> CreateAsync(CreateIncidentRequest request)
@@ -413,7 +485,12 @@ public sealed class BackendMonitoringIntegrationTests : TestBase
         public Task<MitigateIncidentResponse> MitigateAsync(Guid id, MitigateIncidentRequest request)
         {
             var incident = All.Single(i => i.IncidentId == id); Assert.AreEqual(incident.Version, request.Version);
-            incident.Status = "mitigated"; incident.Version = Guid.NewGuid(); Mitigations++;
+            Mitigations++;
+            if (incident.Status != "mitigated")
+            {
+                incident.Status = "mitigated";
+                incident.Version = Guid.NewGuid();
+            }
             return Task.FromResult(new MitigateIncidentResponse());
         }
     }
