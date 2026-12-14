@@ -46,6 +46,17 @@
                                     <code>/v1/responses</code> @Localizer["(Responses)"]
                                 </label>
                             </div>
+                            <div id="openAiResponsesOptions" class="ms-4 mt-1 @(Model.SupportsOpenAiResponses ? string.Empty : "d-none")">
+                                <div class="form-check">
+                                    <input asp-for="StripEncryptedContent" class="form-check-input" />
+                                    <label asp-for="StripEncryptedContent" class="form-check-label">
+                                        @Localizer["Strip <code>encrypted_content</code> on <code>/v1/responses</code>"]
+                                    </label>
+                                    <div class="form-text">
+                                        @Localizer["Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them."]
+                                    </div>
+                                </div>
+                            </div>
                             <span asp-validation-for="SupportsOpenAiChatCompletions" class="text-danger"></span>
                         </div>
                         <div class="mb-3">
@@ -160,13 +171,17 @@
         const baseUrlInput = document.getElementById('baseUrlInput');
         const placeholders = { '0': 'http://localhost:11434', '1': 'https://api.openai.com' };
         const openAiProtocolOptions = document.getElementById('openAiProtocolOptions');
+        const supportsOpenAiResponses = document.getElementById('SupportsOpenAiResponses');
+        const openAiResponsesOptions = document.getElementById('openAiResponsesOptions');
         function updateProviderOptions() {
             openAiProtocolOptions.classList.toggle('d-none', providerTypeSelect.value !== '1');
+            openAiResponsesOptions.classList.toggle('d-none', !supportsOpenAiResponses.checked);
         }
         providerTypeSelect.addEventListener('change', function() {
             baseUrlInput.placeholder = placeholders[this.value] || 'http://localhost:11434';
             updateProviderOptions();
         });
+        supportsOpenAiResponses.addEventListener('change', updateProviderOptions);
         updateProviderOptions();
 
         document.getElementById('btnTestConnection').addEventListener('click', async function() {

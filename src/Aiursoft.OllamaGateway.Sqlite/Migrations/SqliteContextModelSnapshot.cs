@@ -127,6 +127,9 @@ namespace Aiursoft.OllamaGateway.Sqlite.Migrations
                     b.Property<bool>("RetryOn5xx")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("StripEncryptedContent")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool?>("SupportsOpenAiChatCompletions")
                         .HasColumnType("INTEGER");
 

@@ -61,6 +61,14 @@ public class OllamaProvider
     /// </summary>
     public bool? SupportsOpenAiResponses { get; set; }
 
+    /// <summary>
+    /// Whether outbound POST /v1/responses requests to this provider should strip
+    /// encrypted_content from input items, drop empty reasoning shell items, and remove
+    /// "reasoning.encrypted_content" from the top-level include array (for upstreams such
+    /// as vLLM that reject encrypted reasoning payloads).
+    /// </summary>
+    public bool StripEncryptedContent { get; set; }
+
     public int MaxParallelism { get; set; }
 
     public int HealthCheckTimeoutSeconds { get; set; } = 60;

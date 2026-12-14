@@ -7,14 +7,16 @@ namespace Aiursoft.OllamaGateway.Gateway.Chat;
 /// Shared post-build wire-format hygiene gate applied to outgoing upstream JSON payloads
 /// regardless of whether they came from same-dialect passthrough or cross-dialect IR translation.
 /// Vendor extension fields are intentionally preserved; only invalid protocol structures,
-/// leaked foreign-dialect envelope keys, and configured backend system-prompt policies are applied.
+/// leaked foreign-dialect envelope keys, configured backend system-prompt policies, and
+/// opt-in provider compatibility policies are applied.
 /// </summary>
 public static class GatewayOutboundRequestSanitizer
 {
     public static void Sanitize(
         BackendProtocol protocol,
         JsonObject body,
-        SystemPromptPolicy systemPromptPolicy = SystemPromptPolicy.Passthrough)
+        SystemPromptPolicy systemPromptPolicy = SystemPromptPolicy.Passthrough,
+        bool stripEncryptedContent = false)
     {
         if (systemPromptPolicy != SystemPromptPolicy.Passthrough)
             ApplySystemPromptPolicy(protocol, body, systemPromptPolicy);
@@ -28,7 +30,7 @@ public static class GatewayOutboundRequestSanitizer
                 SanitizeOpenAiChat(body);
                 break;
             case BackendProtocol.OpenAiResponses:
-                SanitizeOpenAiResponses(body);
+                SanitizeOpenAiResponses(body, stripEncryptedContent);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(protocol), protocol, null);
@@ -449,7 +451,7 @@ public static class GatewayOutboundRequestSanitizer
         }
     }
 
-    private static void SanitizeOpenAiResponses(JsonObject body)
+    private static void SanitizeOpenAiResponses(JsonObject body, bool stripEncryptedContent)
     {
         body.Remove("messages");
         body.Remove("options");
@@ -457,7 +459,25 @@ public static class GatewayOutboundRequestSanitizer
         body.Remove("think");
         body.Remove("reasoning_effort");
 
+        if (stripEncryptedContent)
+            StripResponsesEncryptedInclude(body);
+
         if (body["input"] is not JsonArray input) return;
+
+        if (stripEncryptedContent)
+        {
+            foreach (var item in input.OfType<JsonObject>())
+                item.Remove("encrypted_content");
+
+            if (input.Count > 1)
+            {
+                for (var i = input.Count - 1; i >= 0 && input.Count > 1; i--)
+                {
+                    if (input[i] is JsonObject item && IsEmptyReasoningResponsesItem(item))
+                        input.RemoveAt(i);
+                }
+            }
+        }
 
         // Drop empty/whitespace assistant message items when accompanied by function_call or other items
         // (protects both same-dialect passthrough and cross-dialect translation against Vertex/Claude 400).
@@ -553,6 +573,55 @@ public static class GatewayOutboundRequestSanitizer
             return string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(val));
         if (content is JsonArray arr)
             return arr.Count == 0 || arr.All(part => part is JsonObject obj && IsEmptyResponsesTextPart(obj));
+        return false;
+    }
+
+    private static void StripResponsesEncryptedInclude(JsonObject body)
+    {
+        if (body["include"] is not JsonArray include) return;
+
+        for (var i = include.Count - 1; i >= 0; i--)
+        {
+            if (string.Equals(
+                    ChatRequestDecoding.StringValue(include[i]),
+                    "reasoning.encrypted_content",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                include.RemoveAt(i);
+            }
+        }
+
+        if (include.Count == 0)
+            body.Remove("include");
+    }
+
+    private static bool IsEmptyReasoningResponsesItem(JsonObject item)
+    {
+        if (ChatRequestDecoding.StringValue(item["type"]) != "reasoning")
+            return false;
+
+        return !HasNonEmptyResponsesReasoningText(item["summary"]) &&
+               !HasNonEmptyResponsesReasoningText(item["content"]);
+    }
+
+    private static bool HasNonEmptyResponsesReasoningText(JsonNode? node)
+    {
+        if (node is null) return false;
+        if (node is JsonValue val)
+            return !string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(val));
+        if (node is JsonArray arr)
+        {
+            return arr.Any(part => part switch
+            {
+                JsonValue partVal => !string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(partVal)),
+                JsonObject partObj => !string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(partObj["text"])),
+                _ => false
+            });
+        }
+
+        if (node is JsonObject obj)
+            return !string.IsNullOrWhiteSpace(ChatRequestDecoding.StringValue(obj["text"]));
+
         return false;
     }
 }

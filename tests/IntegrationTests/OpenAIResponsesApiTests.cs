@@ -330,6 +330,101 @@ public class OpenAIResponsesApiTests : TestBase
         Assert.AreEqual("Red pixel", body?["message"]?["content"]?.ToString());
     }
 
+    [TestMethod]
+    public async Task ResponsesToResponses_FailoverAndCircuitBrokenTurnToVllm_StripsEncryptedContentOnlyForVllm()
+    {
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var model = await db.VirtualModels
+                .Include(item => item.VirtualModelBackends)
+                .SingleAsync(item => item.Name == VirtualModelName);
+            db.VirtualModelBackends.RemoveRange(model.VirtualModelBackends);
+            await db.SaveChangesAsync();
+        }
+
+        await AddResponsesBackendAsync(
+            priority: 1,
+            baseUrl: "http://primary-codex.test",
+            stripEncryptedContent: false);
+        await AddResponsesBackendAsync(
+            priority: 2,
+            baseUrl: "http://fallback-vllm.test",
+            stripEncryptedContent: true);
+
+        var upstreamCalls = new List<(string Host, JsonObject Body)>();
+        MockUpstreamState.Handler = async (request, _) =>
+        {
+            var host = request.RequestUri!.Host;
+            var bodyText = await request.Content!.ReadAsStringAsync();
+            upstreamCalls.Add((host, JsonNode.Parse(bodyText)!.AsObject()));
+
+            if (host == "primary-codex.test")
+            {
+                return new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+                {
+                    Content = new StringContent("""{"error":{"message":"rate limited"}}""", Encoding.UTF8, "application/json")
+                };
+            }
+
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""
+                {
+                  "id":"resp_vllm","object":"response","created_at":1,"status":"completed","model":"physical-responses",
+                  "output":[{"id":"msg_1","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"Handled by vLLM","annotations":[]}]}],
+                  "usage":{"input_tokens":4,"output_tokens":3,"total_tokens":7}
+                }
+                """, Encoding.UTF8, "application/json")
+            };
+        };
+
+        const string clientPayload = """
+        {
+          "model":"responses-test:latest",
+          "stream":false,
+          "store":false,
+          "include":["reasoning.encrypted_content"],
+          "input":[
+            {"type":"message","role":"user","content":[{"type":"input_text","text":"Continue fixing bug"}]},
+            {"type":"reasoning","id":"rs_empty","summary":[],"encrypted_content":"gAAAAAB_empty"},
+            {"type":"reasoning","id":"rs_keep","summary":[{"type":"summary_text","text":"Checked logs"}],"encrypted_content":"gAAAAAB_keep"},
+            {"type":"message","role":"assistant","content":[{"type":"output_text","text":"Done"}]}
+          ]
+        }
+        """;
+
+        // Turn 1: hits primary (keeps encrypted_content), gets 429, fails over to vLLM (strips encrypted_content).
+        var turn1 = await Http.PostAsync("/v1/responses", Json(clientPayload));
+        Assert.AreEqual(HttpStatusCode.OK, turn1.StatusCode);
+        Assert.HasCount(2, upstreamCalls);
+
+        var primaryCall = upstreamCalls[0];
+        Assert.AreEqual("primary-codex.test", primaryCall.Host);
+        Assert.AreEqual("reasoning.encrypted_content", primaryCall.Body["include"]?[0]?.ToString());
+        Assert.HasCount(4, primaryCall.Body["input"]!.AsArray());
+        Assert.AreEqual("gAAAAAB_empty", primaryCall.Body["input"]![1]!["encrypted_content"]?.ToString());
+
+        var failoverCall = upstreamCalls[1];
+        Assert.AreEqual("fallback-vllm.test", failoverCall.Host);
+        Assert.IsNull(failoverCall.Body["include"]);
+        Assert.HasCount(3, failoverCall.Body["input"]!.AsArray());
+        Assert.AreEqual("rs_keep", failoverCall.Body["input"]![1]!["id"]?.ToString());
+        Assert.IsNull(failoverCall.Body["input"]![1]!["encrypted_content"]);
+        Assert.AreEqual("Checked logs", failoverCall.Body["input"]![1]!["summary"]?[0]?["text"]?.ToString());
+
+        // Turn 2: primary is now circuit-broken, so vLLM is selected directly on attempt 1 and must still strip.
+        var turn2 = await Http.PostAsync("/v1/responses", Json(clientPayload));
+        Assert.AreEqual(HttpStatusCode.OK, turn2.StatusCode);
+        Assert.HasCount(3, upstreamCalls);
+
+        var directVllmCall = upstreamCalls[2];
+        Assert.AreEqual("fallback-vllm.test", directVllmCall.Host);
+        Assert.IsNull(directVllmCall.Body["include"]);
+        Assert.HasCount(3, directVllmCall.Body["input"]!.AsArray());
+        Assert.IsFalse(directVllmCall.Body.ToJsonString().Contains("encrypted_content", StringComparison.Ordinal));
+    }
+
     private async Task ReplaceWithResponsesBackendAsync()
     {
         using var scope = Server!.Services.CreateScope();
@@ -340,7 +435,10 @@ public class OpenAIResponsesApiTests : TestBase
         await AddResponsesBackendAsync();
     }
 
-    private async Task AddResponsesBackendAsync(int priority = 1)
+    private async Task AddResponsesBackendAsync(
+        int priority = 1,
+        string baseUrl = "http://fake-openai.test",
+        bool stripEncryptedContent = false)
     {
         using var scope = Server!.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
@@ -348,10 +446,11 @@ public class OpenAIResponsesApiTests : TestBase
         var provider = new OllamaProvider
         {
             Name = $"OpenAI Responses {Guid.NewGuid():N}",
-            BaseUrl = "http://fake-openai.test",
+            BaseUrl = baseUrl,
             ProviderType = ProviderType.OpenAI,
             SupportsOpenAiChatCompletions = false,
-            SupportsOpenAiResponses = true
+            SupportsOpenAiResponses = true,
+            StripEncryptedContent = stripEncryptedContent
         };
         db.OllamaProviders.Add(provider);
         await db.SaveChangesAsync();
