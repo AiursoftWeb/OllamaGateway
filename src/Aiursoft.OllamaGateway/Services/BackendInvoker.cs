@@ -13,9 +13,18 @@ public class BackendInvoker(
     IProviderConcurrencyLimiter concurrencyLimiter,
     GatewayRequestTracker requestTracker,
     ILogger<BackendInvoker> logger,
-    BackendMonitor monitor) : IBackendInvoker
+    BackendMonitor monitor,
+    TimeProvider? timeProvider = null) : IBackendInvoker
 {
     private const long MaxRetryMetadataBodyBytes = 65536;
+    private const string TransientNotFoundMessage = "Requested entity was not found";
+
+    private static readonly TimeSpan[] TransientNotFoundRetryDelays =
+    [
+        TimeSpan.FromSeconds(1),
+        TimeSpan.FromSeconds(2),
+        TimeSpan.FromSeconds(4)
+    ];
 
     public async Task<BackendInvocationResult?> SendAsync(
         VirtualModel virtualModel,
@@ -72,9 +81,10 @@ public class BackendInvoker(
 
         async Task<(VirtualModelBackend Backend, IAsyncDisposable Slot)?> AcquireBackendAndSlotAsync(
             VirtualModelBackend startingCandidate,
-            int attemptNumber)
+            int attemptNumber,
+            bool forceTargetBackend = false)
         {
-            if (virtualModel.SelectionStrategy != SelectionStrategy.IfBusyFallback)
+            if (forceTargetBackend || virtualModel.SelectionStrategy != SelectionStrategy.IfBusyFallback)
             {
                 if (startingCandidate.Provider == null)
                     return null;
@@ -160,13 +170,17 @@ public class BackendInvoker(
                 virtualModel.SelectionStrategy);
         }
         IAsyncDisposable? concurrencySlot = null;
+        var retryClock = timeProvider ?? TimeProvider.System;
+        var transientNotFoundRetries = 0;
+        var retrySameBackend = false;
 
         for (var i = 0; i < virtualModel.MaxRetries; i++)
         {
             if (backend?.Provider == null)
                 break;
 
-            var acquired = await AcquireBackendAndSlotAsync(backend, i + 1);
+            var acquired = await AcquireBackendAndSlotAsync(backend, i + 1, retrySameBackend);
+            retrySameBackend = false;
             if (acquired == null)
                 break;
 
@@ -268,6 +282,42 @@ public class BackendInvoker(
                     backend = nextBackend;
                     continue;
                 }
+                if (statusCode == 404 &&
+                    await IsTransientNotFoundResponseAsync(response, clientCancellation, cts.Token))
+                {
+                    if (i < virtualModel.MaxRetries - 1)
+                    {
+                        var delay = TransientNotFoundRetryDelays[
+                            Math.Min(transientNotFoundRetries, TransientNotFoundRetryDelays.Length - 1)];
+                        transientNotFoundRetries++;
+
+                        logger.LogWarning(
+                            "Backend {BackendId} ({Provider}/{Model}) attempt {Attempt} returned transient 404 (Requested entity was not found); retrying same backend in {DelayMs}ms",
+                            backend.Id,
+                            backend.Provider.Name,
+                            backend.UnderlyingModelName,
+                            i + 1,
+                            (int)delay.TotalMilliseconds);
+
+                        requestTracker.AttemptFailed();
+                        requestTracker.EndBackendAttempt();
+                        await concurrencySlot.DisposeAsync();
+                        concurrencySlot = null;
+                        response.Dispose();
+
+                        await Task.Delay(delay, retryClock, clientCancellation);
+                        retrySameBackend = true;
+                        continue;
+                    }
+
+                    logger.LogWarning(
+                        "Backend {BackendId} ({Provider}/{Model}) attempt {Attempt} returned transient 404 (Requested entity was not found); retry budget exhausted",
+                        backend.Id,
+                        backend.Provider.Name,
+                        backend.UnderlyingModelName,
+                        i + 1);
+                }
+
                 // Client-level 4xx (e.g. 400, 404, 422): treat backend as healthy, don't retry
                 modelSelector.ReportSuccess(backend.Id);
                 return new BackendInvocationResult(response, backend, concurrencySlot);
@@ -357,6 +407,81 @@ public class BackendInvoker(
         }
 
         return retryAfter;
+    }
+
+    private static async Task<bool> IsTransientNotFoundResponseAsync(
+        HttpResponseMessage response,
+        CancellationToken clientCancellation,
+        CancellationToken requestCancellation)
+    {
+        if (response.Content.Headers.ContentLength is > MaxRetryMetadataBodyBytes)
+            return false;
+
+        try
+        {
+            await response.Content.LoadIntoBufferAsync(MaxRetryMetadataBodyBytes, requestCancellation);
+            var body = await response.Content.ReadAsStringAsync(requestCancellation);
+            return IsTransientNotFoundBody(body);
+        }
+        catch (OperationCanceledException) when (clientCancellation.IsCancellationRequested)
+        {
+            response.Dispose();
+            throw;
+        }
+        catch
+        {
+            // Ignore malformed, non-JSON, or oversized error payloads.
+            return false;
+        }
+    }
+
+    public static bool IsTransientNotFoundBody(string? body)
+    {
+        if (string.IsNullOrWhiteSpace(body))
+            return false;
+
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
+                return false;
+
+            var errorObj = root.TryGetProperty("error", out var nested) && nested.ValueKind == JsonValueKind.Object
+                ? nested
+                : root;
+
+            if (!errorObj.TryGetProperty("message", out var messageProp) ||
+                messageProp.ValueKind != JsonValueKind.String)
+                return false;
+
+            var normalizedMessage = messageProp.GetString()?.Trim().TrimEnd('.');
+            if (!string.Equals(normalizedMessage, TransientNotFoundMessage, StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            if (errorObj.TryGetProperty("status", out var statusProp) &&
+                statusProp.ValueKind == JsonValueKind.String &&
+                !string.Equals(statusProp.GetString()?.Trim(), "NOT_FOUND", StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            if (errorObj.TryGetProperty("code", out var codeProp) &&
+                codeProp.ValueKind == JsonValueKind.Number &&
+                (!codeProp.TryGetInt32(out var code) || code != 404))
+                return false;
+
+            // Structured Google RPC details (e.g. ErrorInfo reason=MODEL_NOT_FOUND) indicate
+            // a permanent resource/model error rather than an opaque transient upstream 404.
+            if (errorObj.TryGetProperty("details", out var detailsProp) &&
+                detailsProp.ValueKind == JsonValueKind.Array &&
+                detailsProp.GetArrayLength() > 0)
+                return false;
+
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     internal static TimeSpan? TryParseQuotaResetFromJson(string? body, DateTimeOffset nowUtc)
