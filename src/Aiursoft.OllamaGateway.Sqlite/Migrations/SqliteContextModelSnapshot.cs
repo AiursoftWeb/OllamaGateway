@@ -15,7 +15,7 @@ namespace Aiursoft.OllamaGateway.Sqlite.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("Aiursoft.OllamaGateway.Entities.ApiKey", b =>
                 {
@@ -116,6 +116,15 @@ namespace Aiursoft.OllamaGateway.Sqlite.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<int>("ProviderType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("RetryOn429")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("RetryOn4xxExcept429")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("RetryOn5xx")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool?>("SupportsOpenAiChatCompletions")

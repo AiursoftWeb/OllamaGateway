@@ -183,7 +183,10 @@ public class OllamaProvidersController(
             SupportsOpenAiChatCompletions = model.SupportsOpenAiChatCompletions,
             SupportsOpenAiResponses = model.SupportsOpenAiResponses,
             MaxParallelism = model.MaxParallelism,
-            HealthCheckTimeoutSeconds = model.HealthCheckTimeoutSeconds
+            HealthCheckTimeoutSeconds = model.HealthCheckTimeoutSeconds,
+            RetryOn4xxExcept429 = model.RetryOn4xxExcept429,
+            RetryOn429 = model.RetryOn429,
+            RetryOn5xx = model.RetryOn5xx
         };
 
         dbContext.OllamaProviders.Add(provider);
@@ -217,7 +220,10 @@ public class OllamaProvidersController(
             SupportsOpenAiChatCompletions = supportedProtocols.Contains(BackendProtocol.OpenAiChatCompletions),
             SupportsOpenAiResponses = supportedProtocols.Contains(BackendProtocol.OpenAiResponses),
             MaxParallelism = provider.MaxParallelism,
-            HealthCheckTimeoutSeconds = provider.HealthCheckTimeoutSeconds
+            HealthCheckTimeoutSeconds = provider.HealthCheckTimeoutSeconds,
+            RetryOn4xxExcept429 = provider.RetryOn4xxExcept429,
+            RetryOn429 = provider.RetryOn429,
+            RetryOn5xx = provider.RetryOn5xx
         };
         ViewData["Id"] = id;
         ViewData["OpenAiProtocolsInferred"] =
@@ -304,6 +310,9 @@ public class OllamaProvidersController(
         provider.SupportsOpenAiResponses = model.SupportsOpenAiResponses;
         provider.MaxParallelism = model.MaxParallelism;
         provider.HealthCheckTimeoutSeconds = model.HealthCheckTimeoutSeconds;
+        provider.RetryOn4xxExcept429 = model.RetryOn4xxExcept429;
+        provider.RetryOn429 = model.RetryOn429;
+        provider.RetryOn5xx = model.RetryOn5xx;
 
         await dbContext.SaveChangesAsync();
         return RedirectToAction(nameof(Index));

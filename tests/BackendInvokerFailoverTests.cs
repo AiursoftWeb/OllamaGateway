@@ -862,13 +862,18 @@ public sealed class BackendInvokerFailoverTests : TestBase
         }
     }
 
-    private const string GoogleTransientNotFoundBody =
+    private const string UpstreamNotFoundBody =
         """{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND"}}""";
 
     [TestMethod]
-    public async Task TransientNotFound404_RetriesSameBackendWithBackoffAndSucceedsWithoutFailoverOrBan()
+    [DataRow(404)]
+    [DataRow(400)]
+    [DataRow(408)]
+    [DataRow(403)]
+    public async Task RetryOn4xxExcept429_RetriesSameBackendWithBackoffAndSucceedsWithoutFailoverOrBan(int statusCode)
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
+        primary.Provider!.RetryOn4xxExcept429 = true;
         var selector = new ModelSelector();
         var limiter = new ProviderConcurrencyLimiter();
         var monitor = new BackendMonitor(TimeProvider.System);
@@ -894,9 +899,9 @@ public sealed class BackendInvokerFailoverTests : TestBase
             attempt++;
             if (attempt <= 2)
             {
-                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+                return Task.FromResult(new HttpResponseMessage((HttpStatusCode)statusCode)
                 {
-                    Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+                    Content = new StringContent(UpstreamNotFoundBody, Encoding.UTF8, "application/json")
                 });
             }
 
@@ -937,19 +942,18 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    public async Task TransientNotFound404_WhenRetryBudgetExhausted_ReturnsIntact404WithoutFailoverOrBan()
+    public async Task RetryOn4xxExcept429_DisabledByDefault_DoesNotRetry404()
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
-        vm.MaxRetries = 4;
+        Assert.IsFalse(primary.Provider!.RetryOn4xxExcept429);
         var selector = new ModelSelector();
-        var limiter = new ProviderConcurrencyLimiter();
         var monitor = new BackendMonitor(TimeProvider.System);
         var clock = new ImmediateDelayTimeProvider();
         var invoker = new BackendInvoker(
             GetService<IHttpClientFactory>(),
             selector,
             new BackendCapabilityPlanner(),
-            limiter,
+            new ProviderConcurrencyLimiter(),
             GetService<GatewayRequestTracker>(),
             NullLogger<BackendInvoker>.Instance,
             monitor,
@@ -961,7 +965,7 @@ public sealed class BackendInvokerFailoverTests : TestBase
             hostsHit.Add(request.RequestUri!.Host);
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
             {
-                Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+                Content = new StringContent(UpstreamNotFoundBody, Encoding.UTF8, "application/json")
             });
         };
 
@@ -977,13 +981,9 @@ public sealed class BackendInvokerFailoverTests : TestBase
             Assert.IsNotNull(result);
             Assert.AreEqual(HttpStatusCode.NotFound, result.Response.StatusCode);
             Assert.AreEqual(primary.Id, result.Backend.Id);
-            Assert.AreEqual(GoogleTransientNotFoundBody, await result.Response.Content.ReadAsStringAsync());
-            CollectionAssert.AreEqual(
-                new[] { "codex-primary.test", "codex-primary.test", "codex-primary.test", "codex-primary.test" },
-                hostsHit);
-            CollectionAssert.AreEqual(
-                new[] { TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(4) },
-                clock.RecordedDelays);
+            Assert.AreEqual(UpstreamNotFoundBody, await result.Response.Content.ReadAsStringAsync());
+            CollectionAssert.AreEqual(new[] { "codex-primary.test" }, hostsHit);
+            Assert.IsEmpty(clock.RecordedDelays);
             Assert.IsNull(selector.GetBanUntil(primary.Id));
             Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
         }
@@ -991,64 +991,14 @@ public sealed class BackendInvokerFailoverTests : TestBase
         {
             MockUpstreamState.Reset();
         }
-
-        Assert.AreEqual(0, limiter.GetActiveCount(primary.ProviderId));
     }
 
     [TestMethod]
-    public async Task TransientNotFound404_RespectsMaxRetriesOne_DoesNotRetry()
-    {
-        var (vm, primary, _) = CreatePriorityFallbackModel();
-        vm.MaxRetries = 1;
-        var selector = new ModelSelector();
-        var monitor = new BackendMonitor(TimeProvider.System);
-        var clock = new ImmediateDelayTimeProvider();
-        var invoker = new BackendInvoker(
-            GetService<IHttpClientFactory>(),
-            selector,
-            new BackendCapabilityPlanner(),
-            new ProviderConcurrencyLimiter(),
-            GetService<GatewayRequestTracker>(),
-            NullLogger<BackendInvoker>.Instance,
-            monitor,
-            clock);
-
-        var attempts = 0;
-        MockUpstreamState.Handler = (_, _) =>
-        {
-            attempts++;
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
-            {
-                Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
-            });
-        };
-
-        try
-        {
-            await using var result = await invoker.SendAsync(
-                vm,
-                primary,
-                GatewayCapability.ChatCompletion,
-                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
-                CancellationToken.None);
-
-            Assert.IsNotNull(result);
-            Assert.AreEqual(HttpStatusCode.NotFound, result.Response.StatusCode);
-            Assert.AreEqual(GoogleTransientNotFoundBody, await result.Response.Content.ReadAsStringAsync());
-            Assert.AreEqual(1, attempts);
-            Assert.IsEmpty(clock.RecordedDelays);
-            Assert.IsNull(selector.GetBanUntil(primary.Id));
-        }
-        finally
-        {
-            MockUpstreamState.Reset();
-        }
-    }
-
-    [TestMethod]
-    public async Task TransientNotFound404_FollowedByRateLimit429_StillFailsOverToFallback()
+    public async Task RetryOn4xxExcept429_DoesNotIntercept429_StillFailsOverImmediately()
     {
         var (vm, primary, fallback) = CreatePriorityFallbackModel();
+        primary.Provider!.RetryOn4xxExcept429 = true;
+        primary.Provider.RetryOn429 = false;
         var selector = new ModelSelector();
         var monitor = new BackendMonitor(TimeProvider.System);
         var clock = new ImmediateDelayTimeProvider();
@@ -1063,21 +1013,11 @@ public sealed class BackendInvokerFailoverTests : TestBase
             clock);
 
         var hostsHit = new List<string>();
-        var primaryCalls = 0;
         MockUpstreamState.Handler = (request, _) =>
         {
             hostsHit.Add(request.RequestUri!.Host);
             if (request.RequestUri.Host == "codex-primary.test")
             {
-                primaryCalls++;
-                if (primaryCalls == 1)
-                {
-                    return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
-                    {
-                        Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
-                    });
-                }
-
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.TooManyRequests)
                 {
                     Content = new StringContent("""{"error":{"type":"usage_limit_reached","resets_in_seconds":600}}""", Encoding.UTF8, "application/json")
@@ -1102,10 +1042,8 @@ public sealed class BackendInvokerFailoverTests : TestBase
             Assert.IsNotNull(result);
             Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
             Assert.AreEqual(fallback.Id, result.Backend.Id);
-            CollectionAssert.AreEqual(
-                new[] { "codex-primary.test", "codex-primary.test", "dgx-fallback.test" },
-                hostsHit);
-            CollectionAssert.AreEqual(new[] { TimeSpan.FromSeconds(1) }, clock.RecordedDelays);
+            CollectionAssert.AreEqual(new[] { "codex-primary.test", "dgx-fallback.test" }, hostsHit);
+            Assert.IsEmpty(clock.RecordedDelays);
             Assert.IsNotNull(selector.GetBanUntil(primary.Id));
         }
         finally
@@ -1115,9 +1053,415 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    public async Task TransientNotFound404_IfBusyFallback_StaysOnSameBackendInsteadOfDowngrading()
+    public async Task RetryOn4xxExcept429_WhenBudgetExhaustedOn404_ReturnsIntact404WithoutFailoverOrBan()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        vm.MaxRetries = 4;
+        primary.Provider!.RetryOn4xxExcept429 = true;
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+            {
+                Content = new StringContent(UpstreamNotFoundBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.NotFound, result.Response.StatusCode);
+            Assert.AreEqual(primary.Id, result.Backend.Id);
+            Assert.AreEqual(UpstreamNotFoundBody, await result.Response.Content.ReadAsStringAsync());
+            CollectionAssert.AreEqual(
+                new[] { "codex-primary.test", "codex-primary.test", "codex-primary.test", "codex-primary.test" },
+                hostsHit);
+            CollectionAssert.AreEqual(
+                new[] { TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(4) },
+                clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+
+        Assert.AreEqual(0, limiter.GetActiveCount(primary.ProviderId));
+    }
+
+    [TestMethod]
+    public async Task RetryOn4xxExcept429_WhenBudgetExhaustedOn403_StillCircuitBreaksPrimary()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        primary.Provider!.RetryOn4xxExcept429 = true;
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var attempts = 0;
+        const string forbiddenBody = """{"error":"forbidden"}""";
+        MockUpstreamState.Handler = (_, _) =>
+        {
+            attempts++;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Forbidden)
+            {
+                Content = new StringContent(forbiddenBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.Forbidden, result.Response.StatusCode);
+            Assert.AreEqual(forbiddenBody, await result.Response.Content.ReadAsStringAsync());
+            Assert.AreEqual(3, attempts);
+            CollectionAssert.AreEqual(new[] { TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2) }, clock.RecordedDelays);
+            Assert.IsNotNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(1, monitor.Snapshot([]).Single(s => s.Key.ProviderId == primary.ProviderId).FailuresInTenMinutes);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task RetryOn429_RetriesSameBackendWithBackoffAndSucceedsWithoutBan()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        primary.Provider!.RetryOn429 = true;
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        var attempts = 0;
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            attempts++;
+            if (attempts <= 2)
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+                {
+                    Content = new StringContent("""{"error":"rate_limited"}""", Encoding.UTF8, "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"id":"resp_ok"}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(primary.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(
+                new[] { "codex-primary.test", "codex-primary.test", "codex-primary.test" },
+                hostsHit);
+            CollectionAssert.AreEqual(new[] { TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2) }, clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task RetryOn429_WhenBudgetExhausted_BansPrimaryWithResetDurationAndReturnsIntact429()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        primary.Provider!.RetryOn429 = true;
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var attempts = 0;
+        const string quotaBody = """{"error":{"type":"usage_limit_reached","resets_in_seconds":3600}}""";
+        MockUpstreamState.Handler = (_, _) =>
+        {
+            attempts++;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+            {
+                Content = new StringContent(quotaBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.TooManyRequests, result.Response.StatusCode);
+            Assert.AreEqual(quotaBody, await result.Response.Content.ReadAsStringAsync());
+            Assert.AreEqual(3, attempts);
+            CollectionAssert.AreEqual(new[] { TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2) }, clock.RecordedDelays);
+
+            var banUntil = selector.GetBanUntil(primary.Id);
+            Assert.IsNotNull(banUntil);
+            var remainingMinutes = (banUntil.Value - DateTime.UtcNow).TotalMinutes;
+            Assert.IsTrue(remainingMinutes > 58 && remainingMinutes <= 61, $"Unexpected remaining ban minutes: {remainingMinutes}");
+            Assert.AreEqual(1, monitor.Snapshot([]).Single(s => s.Key.ProviderId == primary.ProviderId).FailuresInTenMinutes);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task RetryOn5xx_RetriesSameBackendWithBackoffInsteadOfImmediateFailover()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        primary.Provider!.RetryOn5xx = true;
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        var attempts = 0;
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            attempts++;
+            if (attempts <= 2)
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadGateway)
+                {
+                    Content = new StringContent("""{"error":"bad_gateway"}""", Encoding.UTF8, "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"id":"resp_ok"}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(primary.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(
+                new[] { "codex-primary.test", "codex-primary.test", "codex-primary.test" },
+                hostsHit);
+            CollectionAssert.AreEqual(new[] { TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2) }, clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task RetryOn5xx_DisabledByDefault_FailsOverImmediatelyWithoutDelay()
+    {
+        var (vm, primary, fallback) = CreatePriorityFallbackModel();
+        Assert.IsFalse(primary.Provider!.RetryOn5xx);
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            if (request.RequestUri.Host == "codex-primary.test")
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.ServiceUnavailable)
+                {
+                    Content = new StringContent("""{"error":"unavailable"}""", Encoding.UTF8, "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"ok":true}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(fallback.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(new[] { "codex-primary.test", "dgx-fallback.test" }, hostsHit);
+            Assert.IsEmpty(clock.RecordedDelays);
+            Assert.AreEqual(1, monitor.Snapshot([]).Single(s => s.Key.ProviderId == primary.ProviderId).FailuresInTenMinutes);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task SameBackendRetry_RespectsMaxRetriesOne_DoesNotRetry()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        vm.MaxRetries = 1;
+        primary.Provider!.RetryOn4xxExcept429 = true;
+        primary.Provider.RetryOn429 = true;
+        primary.Provider.RetryOn5xx = true;
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var attempts = 0;
+        MockUpstreamState.Handler = (_, _) =>
+        {
+            attempts++;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+            {
+                Content = new StringContent(UpstreamNotFoundBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.NotFound, result.Response.StatusCode);
+            Assert.AreEqual(UpstreamNotFoundBody, await result.Response.Content.ReadAsStringAsync());
+            Assert.AreEqual(1, attempts);
+            Assert.IsEmpty(clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task SameBackendRetry_IfBusyFallback_StaysOnSameBackendInsteadOfDowngrading()
     {
         var (vm, tier1, _, _) = CreateIfBusyFallbackModel(maxRetries: 3);
+        tier1.Provider!.RetryOn4xxExcept429 = true;
         var selector = new ModelSelector();
         var limiter = new ProviderConcurrencyLimiter();
         var monitor = new BackendMonitor(TimeProvider.System);
@@ -1142,7 +1486,7 @@ public sealed class BackendInvokerFailoverTests : TestBase
             {
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
                 {
-                    Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+                    Content = new StringContent(UpstreamNotFoundBody, Encoding.UTF8, "application/json")
                 });
             }
 
@@ -1173,9 +1517,10 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    public async Task TransientNotFound404_WhenClientCancelsDuringBackoff_StopsImmediatelyWithoutRetrying()
+    public async Task SameBackendRetry_WhenClientCancelsDuringBackoff_StopsImmediatelyWithoutRetrying()
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
+        primary.Provider!.RetryOn4xxExcept429 = true;
         var selector = new ModelSelector();
         var limiter = new ProviderConcurrencyLimiter();
         var monitor = new BackendMonitor(TimeProvider.System);
@@ -1198,7 +1543,7 @@ public sealed class BackendInvokerFailoverTests : TestBase
             attempts++;
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
             {
-                Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+                Content = new StringContent(UpstreamNotFoundBody, Encoding.UTF8, "application/json")
             });
         };
 
@@ -1223,75 +1568,33 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    [DataRow("""{"error":"model 'nonexistent' not found"}""")]
-    [DataRow("""{"error":{"message":"The model 'foo' does not exist","type":"invalid_request_error","code":"model_not_found"}}""")]
-    [DataRow("""{"error":{"code":404,"message":"models/gemini-bad is not found for API version v1beta","status":"NOT_FOUND"}}""")]
-    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"MODEL_NOT_FOUND"}]}}""")]
-    [DataRow("404 page not found")]
-    public async Task PermanentNotFound404_DoesNotRetryOrFailOver(string responseBody)
+    [DataRow(200, true, true, true, false)]
+    [DataRow(400, true, false, false, true)]
+    [DataRow(404, true, false, false, true)]
+    [DataRow(404, false, true, true, false)]
+    [DataRow(429, true, false, true, false)]
+    [DataRow(429, false, true, false, true)]
+    [DataRow(500, false, false, true, true)]
+    [DataRow(503, true, true, false, false)]
+    [DataRow(599, false, false, true, true)]
+    [DataRow(600, true, true, true, false)]
+    public void ShouldRetrySameBackend_EvaluatesAllThreeFlagsAccurately(
+        int statusCode,
+        bool retry4xxExcept429,
+        bool retry429,
+        bool retry5xx,
+        bool expected)
     {
-        var (vm, primary, _) = CreatePriorityFallbackModel();
-        var selector = new ModelSelector();
-        var monitor = new BackendMonitor(TimeProvider.System);
-        var clock = new ImmediateDelayTimeProvider();
-        var invoker = new BackendInvoker(
-            GetService<IHttpClientFactory>(),
-            selector,
-            new BackendCapabilityPlanner(),
-            new ProviderConcurrencyLimiter(),
-            GetService<GatewayRequestTracker>(),
-            NullLogger<BackendInvoker>.Instance,
-            monitor,
-            clock);
-
-        var hostsHit = new List<string>();
-        MockUpstreamState.Handler = (request, _) =>
+        var provider = new OllamaProvider
         {
-            hostsHit.Add(request.RequestUri!.Host);
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
-            {
-                Content = new StringContent(responseBody, Encoding.UTF8, "application/json")
-            });
+            Name = "test",
+            BaseUrl = "https://test.invalid",
+            RetryOn4xxExcept429 = retry4xxExcept429,
+            RetryOn429 = retry429,
+            RetryOn5xx = retry5xx
         };
 
-        try
-        {
-            await using var result = await invoker.SendAsync(
-                vm,
-                primary,
-                GatewayCapability.ChatCompletion,
-                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
-                CancellationToken.None);
-
-            Assert.IsNotNull(result);
-            Assert.AreEqual(HttpStatusCode.NotFound, result.Response.StatusCode);
-            Assert.AreEqual(primary.Id, result.Backend.Id);
-            Assert.AreEqual(responseBody, await result.Response.Content.ReadAsStringAsync());
-            CollectionAssert.AreEqual(new[] { "codex-primary.test" }, hostsHit);
-            Assert.IsEmpty(clock.RecordedDelays);
-            Assert.IsNull(selector.GetBanUntil(primary.Id));
-            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
-        }
-        finally
-        {
-            MockUpstreamState.Reset();
-        }
-    }
-
-    [TestMethod]
-    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND"}}""", true)]
-    [DataRow("""{"error":{"code":404,"message":"  requested entity was not found  ","status":"not_found"}}""", true)]
-    [DataRow("""{"type":"error","error":{"type":"not_found_error","message":"Requested entity was not found."}}""", true)]
-    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND","details":[]}}""", true)]
-    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND","details":[{"reason":"MODEL_NOT_FOUND"}]}}""", false)]
-    [DataRow("""{"error":{"code":400,"message":"Requested entity was not found.","status":"NOT_FOUND"}}""", false)]
-    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"INVALID_ARGUMENT"}}""", false)]
-    [DataRow("""{"error":{"code":404,"message":"Model not found.","status":"NOT_FOUND"}}""", false)]
-    [DataRow("", false)]
-    [DataRow(null, false)]
-    public void IsTransientNotFoundBody_MatchesOnlyOpaqueEntityNotFoundPayloads(string? body, bool expected)
-    {
-        Assert.AreEqual(expected, BackendInvoker.IsTransientNotFoundBody(body));
+        Assert.AreEqual(expected, BackendInvoker.ShouldRetrySameBackend(provider, statusCode));
     }
 
     [TestMethod]

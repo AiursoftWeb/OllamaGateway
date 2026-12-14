@@ -98,6 +98,32 @@
                             <span asp-validation-for="HealthCheckTimeoutSeconds" class="text-danger"></span>
                         </div>
 
+                        <div class="mb-3">
+                            <label class="form-label">@Localizer["Same-Backend Retry Policy"]</label>
+                            <button type="button" class="btn btn-sm btn-link text-muted" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-placement="auto" data-bs-container="body"
+                                    aria-label="@Localizer["About retry policies"]" data-bs-content="@Localizer["When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model's Max Retries budget before falling back or returning the error."]">
+                                <i class="align-middle" data-lucide="circle-help" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+                            </button>
+                            <div class="form-check">
+                                <input asp-for="RetryOn4xxExcept429" class="form-check-input" />
+                                <label asp-for="RetryOn4xxExcept429" class="form-check-label">
+                                    @Localizer["Retry on 4xx (except 429)"]
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input asp-for="RetryOn429" class="form-check-input" />
+                                <label asp-for="RetryOn429" class="form-check-label">
+                                    @Localizer["Retry on 429 (Too Many Requests)"]
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input asp-for="RetryOn5xx" class="form-check-input" />
+                                <label asp-for="RetryOn5xx" class="form-check-label">
+                                    @Localizer["Retry on 5xx (Server Errors)"]
+                                </label>
+                            </div>
+                        </div>
+
                         <div id="testResult" class="alert d-none mb-3" role="alert"><div class="alert-message"></div></div>
 
                         <div class="d-grid gap-2">
