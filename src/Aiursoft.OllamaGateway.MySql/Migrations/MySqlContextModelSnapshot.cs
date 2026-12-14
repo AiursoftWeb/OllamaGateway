@@ -136,6 +136,9 @@ namespace Aiursoft.OllamaGateway.MySql.Migrations
                     b.Property<bool>("RetryOn5xx")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("StripEncryptedContent")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<bool?>("SupportsOpenAiChatCompletions")
                         .HasColumnType("tinyint(1)");
 

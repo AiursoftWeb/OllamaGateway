@@ -32,6 +32,8 @@ public class OllamaProvidersControllerTests : TestBase
         var content = await response.Content.ReadAsStringAsync();
         Assert.Contains("SupportsOpenAiChatCompletions", content);
         Assert.Contains("SupportsOpenAiResponses", content);
+        Assert.Contains("StripEncryptedContent", content);
+        Assert.Contains("openAiResponsesOptions", content);
         Assert.Contains("RetryOn4xxExcept429", content);
         Assert.Contains("RetryOn429", content);
         Assert.Contains("RetryOn5xx", content);
@@ -122,6 +124,7 @@ public class OllamaProvidersControllerTests : TestBase
         var provider = db.OllamaProviders.Single(item => item.Name == "Persisted dual protocol provider");
         Assert.IsTrue(provider.SupportsOpenAiChatCompletions == true);
         Assert.IsTrue(provider.SupportsOpenAiResponses == true);
+        Assert.IsFalse(provider.StripEncryptedContent);
         Assert.IsFalse(provider.RetryOn4xxExcept429);
         Assert.IsFalse(provider.RetryOn429);
         Assert.IsFalse(provider.RetryOn5xx);
@@ -191,6 +194,65 @@ public class OllamaProvidersControllerTests : TestBase
             Assert.IsFalse(updated.RetryOn4xxExcept429);
             Assert.IsTrue(updated.RetryOn429);
             Assert.IsFalse(updated.RetryOn5xx);
+        }
+    }
+
+    [TestMethod]
+    public async Task CreateAndEditProvider_PersistsStripEncryptedContentAndClearsWhenResponsesDisabled()
+    {
+        await LoginAsAdmin();
+        TestStartup.OllamaStub.Reset();
+        TestStartup.OllamaStub.OpenAIModels = ["qwen3-vllm"];
+
+        var createResponse = await PostForm("/OllamaProviders/Create", new Dictionary<string, string>
+        {
+            ["Name"] = "vLLM Responses provider",
+            ["BaseUrl"] = "https://vllm-responses.test",
+            ["ProviderType"] = ((int)ProviderType.OpenAI).ToString(),
+            ["SupportsOpenAiChatCompletions"] = "true",
+            ["SupportsOpenAiResponses"] = "true",
+            ["StripEncryptedContent"] = "true",
+            ["KeepAlive"] = "5m",
+            ["HealthCheckTimeoutSeconds"] = "60"
+        });
+
+        AssertRedirect(createResponse, "/OllamaProviders", exact: false);
+
+        int providerId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var provider = db.OllamaProviders.Single(item => item.Name == "vLLM Responses provider");
+            providerId = provider.Id;
+            Assert.IsTrue(provider.StripEncryptedContent);
+        }
+
+        var editPage = await Http.GetAsync($"/OllamaProviders/Edit/{providerId}");
+        editPage.EnsureSuccessStatusCode();
+        var editHtml = await editPage.Content.ReadAsStringAsync();
+        Assert.Contains("StripEncryptedContent", editHtml);
+        Assert.Contains("id=\"openAiResponsesOptions\" class=\"ms-4 mt-1 \"", editHtml);
+
+        // Unchecking /v1/responses must normalize StripEncryptedContent back to false even if posted as true.
+        var editWithoutResponses = await PostForm($"/OllamaProviders/Edit/{providerId}", new Dictionary<string, string>
+        {
+            ["Name"] = "vLLM Responses provider",
+            ["BaseUrl"] = "https://vllm-responses.test",
+            ["ProviderType"] = ((int)ProviderType.OpenAI).ToString(),
+            ["SupportsOpenAiChatCompletions"] = "true",
+            ["SupportsOpenAiResponses"] = "false",
+            ["StripEncryptedContent"] = "true",
+            ["KeepAlive"] = "5m",
+            ["HealthCheckTimeoutSeconds"] = "60"
+        });
+
+        AssertRedirect(editWithoutResponses, "/OllamaProviders", exact: false);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var updated = db.OllamaProviders.Single(item => item.Id == providerId);
+            Assert.IsFalse(updated.StripEncryptedContent);
         }
     }
 }

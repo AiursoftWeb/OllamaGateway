@@ -34,6 +34,8 @@ public class CreateViewModel : UiStackLayoutViewModel
 
     public bool SupportsOpenAiResponses { get; set; }
 
+    public bool StripEncryptedContent { get; set; }
+
     [Range(0, 1000)]
     public int MaxParallelism { get; set; }
 

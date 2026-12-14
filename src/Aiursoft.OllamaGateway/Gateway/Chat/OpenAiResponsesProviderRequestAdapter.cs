@@ -40,7 +40,11 @@ public sealed class OpenAiResponsesProviderRequestAdapter : IChatProviderRequest
         if (!sameDialect)
             EnsureCrossDialectReasoningSummary(body, decoded.Request.Options, backend);
 
-        GatewayOutboundRequestSanitizer.Sanitize(Protocol, body, backend.SystemPromptPolicy);
+        GatewayOutboundRequestSanitizer.Sanitize(
+            Protocol,
+            body,
+            backend.SystemPromptPolicy,
+            stripEncryptedContent: backend.Provider?.StripEncryptedContent == true);
 
         return new HttpRequestMessage(
             HttpMethod.Post,

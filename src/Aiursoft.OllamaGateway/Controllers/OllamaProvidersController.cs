@@ -182,6 +182,9 @@ public class OllamaProvidersController(
             ProviderType = model.ProviderType,
             SupportsOpenAiChatCompletions = model.SupportsOpenAiChatCompletions,
             SupportsOpenAiResponses = model.SupportsOpenAiResponses,
+            StripEncryptedContent = model.ProviderType == ProviderType.OpenAI &&
+                                    model.SupportsOpenAiResponses &&
+                                    model.StripEncryptedContent,
             MaxParallelism = model.MaxParallelism,
             HealthCheckTimeoutSeconds = model.HealthCheckTimeoutSeconds,
             RetryOn4xxExcept429 = model.RetryOn4xxExcept429,
@@ -219,6 +222,7 @@ public class OllamaProvidersController(
             ProviderType = provider.ProviderType,
             SupportsOpenAiChatCompletions = supportedProtocols.Contains(BackendProtocol.OpenAiChatCompletions),
             SupportsOpenAiResponses = supportedProtocols.Contains(BackendProtocol.OpenAiResponses),
+            StripEncryptedContent = provider.StripEncryptedContent,
             MaxParallelism = provider.MaxParallelism,
             HealthCheckTimeoutSeconds = provider.HealthCheckTimeoutSeconds,
             RetryOn4xxExcept429 = provider.RetryOn4xxExcept429,
@@ -308,6 +312,9 @@ public class OllamaProvidersController(
         provider.ProviderType = model.ProviderType;
         provider.SupportsOpenAiChatCompletions = model.SupportsOpenAiChatCompletions;
         provider.SupportsOpenAiResponses = model.SupportsOpenAiResponses;
+        provider.StripEncryptedContent = model.ProviderType == ProviderType.OpenAI &&
+                                         model.SupportsOpenAiResponses &&
+                                         model.StripEncryptedContent;
         provider.MaxParallelism = model.MaxParallelism;
         provider.HealthCheckTimeoutSeconds = model.HealthCheckTimeoutSeconds;
         provider.RetryOn4xxExcept429 = model.RetryOn4xxExcept429;
