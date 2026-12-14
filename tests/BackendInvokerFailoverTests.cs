@@ -821,4 +821,483 @@ public sealed class BackendInvokerFailoverTests : TestBase
             MockUpstreamState.Reset();
         }
     }
+
+    private sealed class ImmediateDelayTimeProvider(
+        Action<TimeSpan>? onDelay = null,
+        CancellationTokenSource? cancelOnDelay = null) : TimeProvider
+    {
+        public List<TimeSpan> RecordedDelays { get; } = [];
+
+        public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
+        {
+            RecordedDelays.Add(dueTime);
+            onDelay?.Invoke(dueTime);
+            cancelOnDelay?.Cancel();
+            var timer = new NoOpTimer();
+            if (dueTime != Timeout.InfiniteTimeSpan)
+            {
+                ThreadPool.QueueUserWorkItem(_ =>
+                {
+                    if (!timer.IsDisposed)
+                    {
+                        callback(state);
+                    }
+                });
+            }
+
+            return timer;
+        }
+
+        private sealed class NoOpTimer : ITimer
+        {
+            public bool IsDisposed { get; private set; }
+            public bool Change(TimeSpan dueTime, TimeSpan period) => !IsDisposed;
+            public void Dispose() => IsDisposed = true;
+
+            public ValueTask DisposeAsync()
+            {
+                IsDisposed = true;
+                return ValueTask.CompletedTask;
+            }
+        }
+    }
+
+    private const string GoogleTransientNotFoundBody =
+        """{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND"}}""";
+
+    [TestMethod]
+    public async Task TransientNotFound404_RetriesSameBackendWithBackoffAndSucceedsWithoutFailoverOrBan()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var activeSlotsDuringDelay = new List<int>();
+        var clock = new ImmediateDelayTimeProvider(_ =>
+            activeSlotsDuringDelay.Add(limiter.GetActiveCount(primary.ProviderId)));
+
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        var attempt = 0;
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            attempt++;
+            if (attempt <= 2)
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+                {
+                    Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"id":"resp_recovered","status":"completed"}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(primary.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(
+                new[] { "codex-primary.test", "codex-primary.test", "codex-primary.test" },
+                hostsHit);
+            CollectionAssert.AreEqual(
+                new[] { TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2) },
+                clock.RecordedDelays);
+            CollectionAssert.AreEqual(new[] { 0, 0 }, activeSlotsDuringDelay);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+
+        Assert.AreEqual(0, limiter.GetActiveCount(primary.ProviderId));
+    }
+
+    [TestMethod]
+    public async Task TransientNotFound404_WhenRetryBudgetExhausted_ReturnsIntact404WithoutFailoverOrBan()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        vm.MaxRetries = 4;
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+            {
+                Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.NotFound, result.Response.StatusCode);
+            Assert.AreEqual(primary.Id, result.Backend.Id);
+            Assert.AreEqual(GoogleTransientNotFoundBody, await result.Response.Content.ReadAsStringAsync());
+            CollectionAssert.AreEqual(
+                new[] { "codex-primary.test", "codex-primary.test", "codex-primary.test", "codex-primary.test" },
+                hostsHit);
+            CollectionAssert.AreEqual(
+                new[] { TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(4) },
+                clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+
+        Assert.AreEqual(0, limiter.GetActiveCount(primary.ProviderId));
+    }
+
+    [TestMethod]
+    public async Task TransientNotFound404_RespectsMaxRetriesOne_DoesNotRetry()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        vm.MaxRetries = 1;
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var attempts = 0;
+        MockUpstreamState.Handler = (_, _) =>
+        {
+            attempts++;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+            {
+                Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.NotFound, result.Response.StatusCode);
+            Assert.AreEqual(GoogleTransientNotFoundBody, await result.Response.Content.ReadAsStringAsync());
+            Assert.AreEqual(1, attempts);
+            Assert.IsEmpty(clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task TransientNotFound404_FollowedByRateLimit429_StillFailsOverToFallback()
+    {
+        var (vm, primary, fallback) = CreatePriorityFallbackModel();
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        var primaryCalls = 0;
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            if (request.RequestUri.Host == "codex-primary.test")
+            {
+                primaryCalls++;
+                if (primaryCalls == 1)
+                {
+                    return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+                    {
+                        Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+                    });
+                }
+
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+                {
+                    Content = new StringContent("""{"error":{"type":"usage_limit_reached","resets_in_seconds":600}}""", Encoding.UTF8, "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"id":"resp_fallback","status":"completed"}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(fallback.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(
+                new[] { "codex-primary.test", "codex-primary.test", "dgx-fallback.test" },
+                hostsHit);
+            CollectionAssert.AreEqual(new[] { TimeSpan.FromSeconds(1) }, clock.RecordedDelays);
+            Assert.IsNotNull(selector.GetBanUntil(primary.Id));
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task TransientNotFound404_IfBusyFallback_StaysOnSameBackendInsteadOfDowngrading()
+    {
+        var (vm, tier1, _, _) = CreateIfBusyFallbackModel(maxRetries: 3);
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        var calls = 0;
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            calls++;
+            if (calls == 1)
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+                {
+                    Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"ok":true}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(tier1.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(new[] { "tier1-3090.test", "tier1-3090.test" }, hostsHit);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task TransientNotFound404_WhenClientCancelsDuringBackoff_StopsImmediatelyWithoutRetrying()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        using var clientCts = new CancellationTokenSource();
+        var clock = new ImmediateDelayTimeProvider(cancelOnDelay: clientCts);
+
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var attempts = 0;
+        MockUpstreamState.Handler = (_, _) =>
+        {
+            attempts++;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+            {
+                Content = new StringContent(GoogleTransientNotFoundBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await Assert.ThrowsExactlyAsync<TaskCanceledException>(() => invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                clientCts.Token));
+
+            Assert.AreEqual(1, attempts);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+            Assert.AreEqual(0, limiter.GetActiveCount(primary.ProviderId));
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    [DataRow("""{"error":"model 'nonexistent' not found"}""")]
+    [DataRow("""{"error":{"message":"The model 'foo' does not exist","type":"invalid_request_error","code":"model_not_found"}}""")]
+    [DataRow("""{"error":{"code":404,"message":"models/gemini-bad is not found for API version v1beta","status":"NOT_FOUND"}}""")]
+    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"MODEL_NOT_FOUND"}]}}""")]
+    [DataRow("404 page not found")]
+    public async Task PermanentNotFound404_DoesNotRetryOrFailOver(string responseBody)
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound)
+            {
+                Content = new StringContent(responseBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.NotFound, result.Response.StatusCode);
+            Assert.AreEqual(primary.Id, result.Backend.Id);
+            Assert.AreEqual(responseBody, await result.Response.Content.ReadAsStringAsync());
+            CollectionAssert.AreEqual(new[] { "codex-primary.test" }, hostsHit);
+            Assert.IsEmpty(clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND"}}""", true)]
+    [DataRow("""{"error":{"code":404,"message":"  requested entity was not found  ","status":"not_found"}}""", true)]
+    [DataRow("""{"type":"error","error":{"type":"not_found_error","message":"Requested entity was not found."}}""", true)]
+    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND","details":[]}}""", true)]
+    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"NOT_FOUND","details":[{"reason":"MODEL_NOT_FOUND"}]}}""", false)]
+    [DataRow("""{"error":{"code":400,"message":"Requested entity was not found.","status":"NOT_FOUND"}}""", false)]
+    [DataRow("""{"error":{"code":404,"message":"Requested entity was not found.","status":"INVALID_ARGUMENT"}}""", false)]
+    [DataRow("""{"error":{"code":404,"message":"Model not found.","status":"NOT_FOUND"}}""", false)]
+    [DataRow("", false)]
+    [DataRow(null, false)]
+    public void IsTransientNotFoundBody_MatchesOnlyOpaqueEntityNotFoundPayloads(string? body, bool expected)
+    {
+        Assert.AreEqual(expected, BackendInvoker.IsTransientNotFoundBody(body));
+    }
+
+    [TestMethod]
+    public void BackendInvoker_ResolvesFromDependencyInjectionWithTimeProvider()
+    {
+        var invoker = GetService<IBackendInvoker>();
+        Assert.IsInstanceOfType<BackendInvoker>(invoker);
+    }
 }
