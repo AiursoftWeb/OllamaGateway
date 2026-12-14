@@ -17,7 +17,7 @@ namespace Aiursoft.OllamaGateway.MySql.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
@@ -126,6 +126,15 @@ namespace Aiursoft.OllamaGateway.MySql.Migrations
 
                     b.Property<int>("ProviderType")
                         .HasColumnType("int");
+
+                    b.Property<bool>("RetryOn429")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("RetryOn4xxExcept429")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("RetryOn5xx")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<bool?>("SupportsOpenAiChatCompletions")
                         .HasColumnType("tinyint(1)");

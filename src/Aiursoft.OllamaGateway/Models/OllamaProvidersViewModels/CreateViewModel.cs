@@ -39,4 +39,10 @@ public class CreateViewModel : UiStackLayoutViewModel
 
     [Range(1, 3600)]
     public int HealthCheckTimeoutSeconds { get; set; } = 60;
+
+    public bool RetryOn4xxExcept429 { get; set; }
+
+    public bool RetryOn429 { get; set; }
+
+    public bool RetryOn5xx { get; set; }
 }

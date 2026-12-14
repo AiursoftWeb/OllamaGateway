@@ -32,6 +32,9 @@ public class OllamaProvidersControllerTests : TestBase
         var content = await response.Content.ReadAsStringAsync();
         Assert.Contains("SupportsOpenAiChatCompletions", content);
         Assert.Contains("SupportsOpenAiResponses", content);
+        Assert.Contains("RetryOn4xxExcept429", content);
+        Assert.Contains("RetryOn429", content);
+        Assert.Contains("RetryOn5xx", content);
         Assert.Contains("/v1/chat/completions", content);
         Assert.Contains("/v1/responses", content);
     }
@@ -119,5 +122,75 @@ public class OllamaProvidersControllerTests : TestBase
         var provider = db.OllamaProviders.Single(item => item.Name == "Persisted dual protocol provider");
         Assert.IsTrue(provider.SupportsOpenAiChatCompletions == true);
         Assert.IsTrue(provider.SupportsOpenAiResponses == true);
+        Assert.IsFalse(provider.RetryOn4xxExcept429);
+        Assert.IsFalse(provider.RetryOn429);
+        Assert.IsFalse(provider.RetryOn5xx);
+    }
+
+    [TestMethod]
+    public async Task CreateAndEditProvider_PersistsRetryPolicyFlags()
+    {
+        await LoginAsAdmin();
+        TestStartup.OllamaStub.Reset();
+        TestStartup.OllamaStub.OpenAIModels = ["gemini-4-neon-high"];
+
+        var createResponse = await PostForm("/OllamaProviders/Create", new Dictionary<string, string>
+        {
+            ["Name"] = "Retry policy provider",
+            ["BaseUrl"] = "https://retry-policy.test",
+            ["ProviderType"] = ((int)ProviderType.OpenAI).ToString(),
+            ["SupportsOpenAiChatCompletions"] = "true",
+            ["SupportsOpenAiResponses"] = "true",
+            ["KeepAlive"] = "5m",
+            ["HealthCheckTimeoutSeconds"] = "60",
+            ["RetryOn4xxExcept429"] = "true",
+            ["RetryOn429"] = "false",
+            ["RetryOn5xx"] = "true"
+        });
+
+        AssertRedirect(createResponse, "/OllamaProviders", exact: false);
+
+        int providerId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var provider = db.OllamaProviders.Single(item => item.Name == "Retry policy provider");
+            providerId = provider.Id;
+            Assert.IsTrue(provider.RetryOn4xxExcept429);
+            Assert.IsFalse(provider.RetryOn429);
+            Assert.IsTrue(provider.RetryOn5xx);
+        }
+
+        var editPage = await Http.GetAsync($"/OllamaProviders/Edit/{providerId}");
+        editPage.EnsureSuccessStatusCode();
+        var editHtml = await editPage.Content.ReadAsStringAsync();
+        Assert.Contains("RetryOn4xxExcept429", editHtml);
+        Assert.Contains("RetryOn429", editHtml);
+        Assert.Contains("RetryOn5xx", editHtml);
+
+        var editResponse = await PostForm($"/OllamaProviders/Edit/{providerId}", new Dictionary<string, string>
+        {
+            ["Name"] = "Retry policy provider",
+            ["BaseUrl"] = "https://retry-policy.test",
+            ["ProviderType"] = ((int)ProviderType.OpenAI).ToString(),
+            ["SupportsOpenAiChatCompletions"] = "true",
+            ["SupportsOpenAiResponses"] = "true",
+            ["KeepAlive"] = "5m",
+            ["HealthCheckTimeoutSeconds"] = "60",
+            ["RetryOn4xxExcept429"] = "false",
+            ["RetryOn429"] = "true",
+            ["RetryOn5xx"] = "false"
+        });
+
+        AssertRedirect(editResponse, "/OllamaProviders", exact: false);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var updated = db.OllamaProviders.Single(item => item.Id == providerId);
+            Assert.IsFalse(updated.RetryOn4xxExcept429);
+            Assert.IsTrue(updated.RetryOn429);
+            Assert.IsFalse(updated.RetryOn5xx);
+        }
     }
 }
