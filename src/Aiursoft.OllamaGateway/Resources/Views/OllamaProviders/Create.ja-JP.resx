@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>モデルの保持について</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>リトライポリシーについて</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>新しい Ollama プロバイダーの追加</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>プロバイダータイプ</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>vLLMなどのこれらを拒否するアップストリーム向けに、暗号化された推論ペイロードとencrypted_contentのヒントを削除します。</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>429（リクエストが多すぎます）で再試行</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>4xxエラーでリトライ（429を除く）</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>5xx（サーバーエラー）で再試行</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>同一バックエンドのリトライポリシー</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>下流のプロバイダーが使用するAPI形式を選択してください。</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>&lt;code&gt;/v1/responses&lt;/code&gt; で &lt;code&gt;encrypted_content&lt;/code&gt; を除去</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>成功しました!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>並行キューで待機している間は、仮想モデルのリクエストタイムアウトは消費されません。リクエストはスロットが空くまで無期限に待機します——待機を終了するのはクライアントの切断（ブラウザの閉鎖、SDK タイムアウト）のみです。バックエンドが混雑しているからといって、仮想モデルが処理を諦めることはありません。</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>有効にすると、該当するアップストリームエラーが発生した場合、仮想モデルの「最大リトライ数」の範囲内で、指数バックオフ（1秒、2秒、4秒）により同じバックエンドにリトライし、フォールバックまたはエラーの返却を行います。</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>例：My Local Ollama</value>

@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>モデルの保持について</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>リトライポリシーについて</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>詳細なウォームアップオプション</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>プロバイダー種別</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>暗号化された推論ペイロードおよび encrypted_content を除去します。vLLM などのそれらを拒否するアップストリームへのヒントを含みます。</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>429 (Too Many Requests) でリトライ</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>4xx（429を除く）で再試行</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>5xx（サーバーエラー）で再試行</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>同一バックエンドの再試行ポリシー</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>変更を保存</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>VRAM にロードしたままにすべき物理モデルを選択してください。ゲートウェイはこのモデルに周期的にピングを送り、アンロードされないようにします。</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>&lt;code&gt;/v1/responses&lt;/code&gt; の &lt;code&gt;encrypted_content&lt;/code&gt; を除去</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>サポートされている OpenAI 生成プロトコル</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>ウォームアップタイムアウト</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>有効にすると、一致するアップストリームのエラーは、仮想モデルの最大リトライ数予算の範囲内で指数バックオフ（1秒、2秒、4秒）を使用して同じバックエンドをリトライし、フォールバックするかエラーを返す前に実行されます。</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>例：ローカルサーバー</value>

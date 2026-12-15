@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Giới thiệu về thời gian duy trì mô hình</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Về chính sách thử lại</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>Tùy chọn làm nóng nâng cao</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Loại nhà cung cấp</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Xóa các payload suy luận đã mã hóa và các gợi ý trong encrypted_content dành cho các upstream như vLLM từ chối chúng.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Thử lại khi 429 (Quá nhiều yêu cầu)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Thử lại với 4xx (trừ 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Thử lại với 5xx (Lỗi máy chủ)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Chính sách thử lại cùng Backend</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Lưu thay đổi</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>Chọn các mô hình vật lý nên được chủ động duy trì ở trạng thái tải trên VRAM của nhà cung cấp này. Cổng sẽ định kỳ gửi yêu cầu ping đến các mô hình này để ngăn chúng bị giải phóng.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Gỡ bỏ &lt;code&gt;encrypted_content&lt;/code&gt; trên &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>Các giao thức tạo của OpenAI được hỗ trợ</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>Thời gian chờ khởi động</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Khi được bật, các lỗi upstream phù hợp sẽ thử lại cùng một backend này với backoff mũ (1s, 2s, 4s) trong ngân sách Max Retries của mô hình ảo trước khi chuyển sang phương án dự phòng hoặc trả về lỗi.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>ví dụ: máy chủ cục bộ</value>

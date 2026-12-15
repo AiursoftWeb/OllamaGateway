@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>모델 유지에 관해</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>재시도 정책에 대하여</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>고급 워밍업 옵션</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>제공자 유형</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>암호화된 추론 페이로드와 encrypted_content 포함 힌트를 제거하여 vLLM과 같이 이를 거부하는 업스트림을 지원합니다.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>429 (요청過多) 재시도</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>4xx 재시도 (429 제외)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>5xx(서버 오류) 재시도</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>동일 백엔드 재시도 정책</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>변경 사항 저장</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>이 제공자의 VRAM에 지속적으로 로딩되도록 사전에 유지할 실제 모델을 선택하십시오. 게이트웨이가 주기적으로 이 모델에 핑을 보내 로드 해제되지 않도록 합니다.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>&lt;code&gt;/v1/responses&lt;/code&gt;에서 &lt;code&gt;encrypted_content&lt;/code&gt; 제거</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>지원되는 OpenAI 생성 프로토콜</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>예열 시간 초과</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>활성화된 경우, 일치하는 업스트림 오류는 가상 모델의 최대 재시도(Max Retries) 예산 내에서 지수 백오프(1초, 2초, 4초)를 사용하여 동일한 백엔드로 재시도한 후, 폴백하거나 오류를 반환합니다.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>예: 로컬 서버</value>
