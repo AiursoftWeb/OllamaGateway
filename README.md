@@ -176,7 +176,7 @@ The application defaults are defined in [`src/Aiursoft.OllamaGateway/appsettings
     "AllowCache": "True",
 
     "DbType": "Sqlite",
-    "DefaultConnection": "DataSource=app.db;Cache=Shared"
+    "DefaultConnection": "DataSource=app.db"
 
     // sudo docker run -d --name db -e MYSQL_RANDOM_ROOT_PASSWORD=true -e MYSQL_DATABASE=ollamagateway -e MYSQL_USER=ollamagateway -e MYSQL_PASSWORD=ollamagateway_password -p 3306:3306 hub.aiursoft.com/mysql
     //"DbType": "MySql",
