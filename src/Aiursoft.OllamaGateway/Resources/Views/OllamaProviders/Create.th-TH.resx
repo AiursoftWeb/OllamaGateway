@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>เกี่ยวกับการคงโมเดลไว้ในหน่วยความจำ</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>เกี่ยวกับนโยบายการลองใหม่</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>เพิ่มผู้ให้บริการ Ollama ใหม่</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>ประเภทผู้ให้บริการ</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>ลบข้อมูลการให้เหตุผลที่เข้ารหัสและ encrypted_content รวมถึงคำแนะนำสำหรับ upstreams เช่น vLLM ที่ไม่ยอมรับข้อมูลเหล่านี้</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>ลองใหม่เมื่อเกิดข้อผิดพลาด 429 (คำขอมากเกินไป)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>ลองใหม่เมื่อเกิดข้อผิดพลาด 4xx (ยกเว้น 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>ลองใหม่เมื่อเกิด 5xx (ข้อผิดพลาดของเซิร์ฟเวอร์)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>นโยบายการลองใหม่บนแบ็กเอนด์เดิม</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>เลือกรูปแบบ API ที่ผู้ให้บริการปลายทางใช้</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>ลบ &lt;code&gt;encrypted_content&lt;/code&gt; ออกจาก &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>สำเร็จ!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>การรอในคิวการทำงานพร้อมกันจะไม่ใช้เวลารอหมดอายุ (Request Timeout) ของโมเดลเสมือน คำขอจะรอสัญญาณเปิดช่องอย่างไม่จำกัดเวลา — จะมีเพียงการตัดการเชื่อมต่อของไคลเอนต์ (เช่น ปิดเบราว์เซอร์ หรือ SDK หมดเวลา) เท่านั้นที่จะหยุดการรอ โมเดลเสมือนจะไม่ละทิ้งแบ็กเอนด์เพียงเพราะมันกำลังทำงานอยู่</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>เมื่อเปิดใช้งาน ข้อผิดพลาดจากต้นทางที่ตรงตามเงื่อนไขจะทำการลองใหม่อีกครั้งกับ backend เดิมนี้โดยใช้ exponential backoff (1s, 2s, 4s) ภายในงบ Max Retries ของ virtual model ก่อนที่จะ fallback หรือส่งคืนข้อผิดพลาด</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>เช่น My Local Ollama</value>

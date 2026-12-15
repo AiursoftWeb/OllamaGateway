@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Giới thiệu về thời gian lưu giữ mô hình</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Về chính sách thử lại</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Thêm nhà cung cấp Ollama mới</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Loại nhà cung cấp</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Loại bỏ các payload suy luận được mã hóa và encrypted_content bao gồm các gợi ý cho các hệ thống upstream như vLLM từ chối chúng.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Thử lại khi 429 (Quá nhiều yêu cầu)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Thử lại khi 4xx (trừ 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Thử lại với 5xx (Lỗi máy chủ)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Chính sách thử lại cùng backend</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Chọn định dạng API được nhà cung cấp phía sau sử dụng.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Loại bỏ &lt;code&gt;encrypted_content&lt;/code&gt; trên &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Thành công!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Việc chờ trong hàng đợi đồng thời KHÔNG tiêu thụ Thời gian chờ Yêu cầu của mô hình ảo. Một yêu cầu sẽ chờ vô hạn để có một khe — chỉ có việc ngắt kết nối từ phía máy khách (đóng trình duyệt, hết giờ SDK) mới dừng việc chờ. Mô hình ảo không bỏ cuộc với backend chỉ vì nó đang bận.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Khi được bật, các lỗi upstream phù hợp sẽ thử lại cùng một backend này với backoff mũ (1s, 2s, 4s) trong ngân sách Max Retries của mô hình ảo trước khi chuyển sang phương án dự phòng hoặc trả về lỗi.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>ví dụ: Ollama địa phương của tôi</value>

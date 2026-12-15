@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Om modellens kvarhållning</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Om återförsökspolicyer</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Lägg till ny Ollama-leverantör</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Leverantörstyp</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Ta bort krypterade resonanslast och encrypted_content-innehåll med ledtrådar för upstreams såsom vLLM som avvisar dem.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Återförsök vid 429 (För många förfrågningar)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Försök igen vid 4xx (undantaget 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Återförsök vid 5xx (serverfel)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Återförsökspolicy för samma backend</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Välj API-formatet som den nedströms leverantören använder.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Ta bort &lt;code&gt;encrypted_content&lt;/code&gt; i &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Lyckades!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Att vänta i kö för samtidig bearbetning använder INTE den virtuella modellens begäran tidsgräns. En begäran kommer att vänta obegränsat länge på en plats – endast en klientavkoppling (webbläsare stängs, SDK-tidsgräns) stoppar väntetiden. Den virtuella modellen ger inte upp på en backend bara för att den är upptagen.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>När aktiverat, omtas matchande upströmsfel mot samma backend med exponentiell backoff (1 s, 2 s, 4 s) inom den virtuella modellens budget för maximala antal försök, innan fallback eller felretur.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>t.ex. Min lokala Ollama</value>

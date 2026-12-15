@@ -39,6 +39,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>O zadržavanju modela</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>O politikama ponovnog pokušaja</value>
+  </data>
   <data name="Add Provider" xml:space="preserve">
     <value>Dodaj pružatelja</value>
   </data>
@@ -99,6 +102,24 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Vrsta pružatelja</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Uklonite šifrirane opterećenja za razmišljanje i upute u polju encrypted_content za gornje tokove poput vLLM koji ih odbijaju.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Ponovni pokušaj kod 429 (Previše zahtjeva)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Ponovno pokušaj kod 4xx (osim 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Ponovno pokušaj kod 5xx (Greške poslužitelja)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Politika ponavljanja na istom pozadinskom sustavu</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Ukloni &lt;code&gt;encrypted_content&lt;/code&gt; na &lt;code&gt;/v1/responses&lt;/code&gt;</value>
+  </data>
   <data name="Success!" xml:space="preserve">
     <value>Uspješno!</value>
   </data>
@@ -116,6 +137,9 @@
   </data>
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Vrijeme isteka za pozadinske provjere modela i statusa. Povećajte ga za spori spremnik.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Kada je omogućeno, odgovarajuće greške gornjeg sustava ponovno pokušavaju s istim pozadinskim sustavom pomoću eksponencijalnog povratka (1 s, 2 s, 4 s) unutar proračuna najviše ponovnih pokušaja virtualnog modela prije prelaska na rezervni sustav ili vraćanja greške.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>npr. Moje lokalno Ollama</value>

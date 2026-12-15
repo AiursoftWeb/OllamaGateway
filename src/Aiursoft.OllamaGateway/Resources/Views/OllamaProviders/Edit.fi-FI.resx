@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Tietoa mallin ylläpidosta</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Uudelleenyrityspolitiikoista</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>Edistyneet lämmitysohjeet</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Toimintatyyppi</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Poista salattu päättelykuorma ja encrypted_content-vihjeet ylävirtaisille, kuten vLLM, jotka hylkäävät ne.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Uusintayritys 429 (Liian monta pyyntöä)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Uusinta 4xx-virheissä (paitsi 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Uudelleenyritys 5xx-virheissä (palvelinvirheet)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Yksittäisen backendin uudelleenyrityssääntö</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Tallenna muutokset</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>Valitse fysikaaliset mallit, jotka tulisi pitää ennalta lataamina tässä tarjoajan VRAM-muistissa. Ohjauslaite pingaa näitä malleja säännöllisesti estääkseen niiden irrotettavan.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Poista &lt;code&gt;encrypted_content&lt;/code&gt; polusta &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>Tuetetut OpenAI-generointiprotokollat</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>Lämmitysaikakatkaisu</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Kun käytössä, vastaavat yläviran virheet yrittävät tätä samaa taustapalvelinta eksponentiaalisella takautumisella (1 s, 2 s, 4 s) virtuaalimallin maksimiyritysten budjetin sisällä ennen varapalvelimeen siirtymistä tai virheen palauttamista.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>esim. Paikallinen palvelin</value>

@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Про збереження моделі</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Про політики повторних спроб</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Додати нового постачальника Ollama</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Тип постачальника</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Видаліть зашифровані навантаження міркувань та encrypted_content, оскільки вони містять підказки, які відхиляються вищим рівнем, таким як vLLM.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Повторна спроба при 429 (Забагато запитів)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Повторна спроба при 4xx (окрім 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Повторна спроба при 5xx (помилки сервера)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Політика повторних спроб для того ж бекенду</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Виберіть формат API, який використовує постачальник на наступному етапі.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Прибрати &lt;code&gt;encrypted_content&lt;/code&gt; для &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Успіх!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Очікування в черзі конкурентності НЕ витрачає час очікування запиту віртуальної моделі. Запит буде чекати на вільне місце нескінченно — очікування зупиняється лише при відключенні клієнта (закриття браузера, вихід за часом SDK). Віртуальна модель не відмовляється від бекенду просто тому, що він зайнятий.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Якщо увімкнено, відповідні помилки вищестоячих рівнів призводять до повторних спроб на цьому ж бекенді з експоненційним затриманням (1 с, 2 с, 4 с) в межах бюджету Max Retries віртуальної моделі, перш ніж відбутися відкат або повернення помилки.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>напр. Мій локальний Ollama</value>

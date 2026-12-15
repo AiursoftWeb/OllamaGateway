@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Om modelopbevaring</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Om genforsøgsstrategier</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>Avancerede opvarmningsindstillinger</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Leverandørtype</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Fjern krypterede resonans-payloads og encrypted_content, da de indeholder hints, som opstrøms-tjenester såsom vLLM afviser.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Prøv igen ved 429 (For mange anmodninger)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Genprøv ved 4xx (undtagen 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Genkend ved 5xx (serverfejl)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Genkendt backend gentagspolitik</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Gem ændringer</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>Vælg fysiske modeller, der bør holdes indlæst proaktivt i dette providers VRAM. Gatewayen vil periodisk pinge disse modeller for at forhindre, at de bliver unloader.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Fjern &lt;code&gt;encrypted_content&lt;/code&gt; på &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>Understøttede OpenAI-genereringsprotokoller</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>Opvarmnings-timeout</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Når aktiveret, gentager svarende opstrømsfejl denne samme backend med eksponentiel backoff (1s, 2s, 4s) inden for den virtuelle models budget for maks. gentagelser, før der faldes tilbage eller returneres fejlen.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>f.eks. Lokal Server</value>

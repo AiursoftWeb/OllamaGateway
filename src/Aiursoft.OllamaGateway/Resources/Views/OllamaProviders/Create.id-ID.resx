@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Tentang retensi model</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Tentang kebijakan pengulangan</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Tambah Penyedia Ollama Baru</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Jenis Penyedia</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Hapus payload penalaran terenkripsi dan petunjuk dalam encrypted_content untuk upstream seperti vLLM yang menolak mereka.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Ulangi pada 429 (Terlalu Banyak Permintaan)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Ulangi pada 4xx (kecuali 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Ulangi pada 5xx (Kesalahan Server)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Kebijakan Ulang Backend yang Sama</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Pilih format API yang digunakan oleh penyedia downstream.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Hapus &lt;code&gt;encrypted_content&lt;/code&gt; pada &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Berhasil!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Menunggu di antrian konkurensi TIDAK mengonsumsi batas waktu permintaan (Request Timeout) model virtual. Permintaan akan menunggu selamanya hingga tersedia slot — hanya putuskan koneksi klien (penutupan browser, batas waktu SDK) yang menghentikan penantian tersebut. Model virtual tidak menyerah pada backend hanya karena sedang sibuk.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Ketika diaktifkan, kesalahan upstream yang sesuai akan mencoba ulang backend yang sama ini dengan backoff eksponensial (1s, 2s, 4s) dalam anggaran Max Retries model virtual sebelum beralih ke fallback atau mengembalikan kesalahan.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>mis. Ollama Lokal Saya</value>

@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Despre păstrarea modelului</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Despre politicile de repetare</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>Opțiuni avansate de încălzire</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Tipul furnizorului</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Elimină încărcăturile de raționament criptate și indiciile incluse în encrypted_content pentru serverele upstream, cum ar fi vLLM, care le resping.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Reîncercare la 429 (Prea multe cereri)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Reîncercare la 4xx (cu excepția 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Reîncercare la 5xx (Erori de server)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Politica de repetare pe același backend</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Salvare modificări</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Elimină &lt;code&gt;encrypted_content&lt;/code&gt; la &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>Protocoluri de generare OpenAI acceptate</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>Timp de așteptare pentru încălzire</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Când este activată, erorile corespunzătoare de la amonte reîncearcă acest același backend cu backoff exponențial (1s, 2s, 4s) în cadrul bugetului de Max Retries al modelului virtual înainte de a recurge la un alt backend sau de a returna eroarea.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>e.g. Server local</value>

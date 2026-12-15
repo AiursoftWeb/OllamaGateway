@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Om opbevaring af modellen</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Om genforsøgsstrategier</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Tilføj ny Ollama-udbyder</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Provider Type</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Fjern krypterede ræsoneringspayloads og encrypted_content inkl. hints til upstreams såsom vLLM, der afviser dem.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Prøv igen ved 429 (For mange anmodninger)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Prøv igen ved 4xx (undtagen 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Prøv igen ved 5xx (serverfejl)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Genkendte bagende gentagspolitik</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Vælg API-formatet, som den efterfølgende udbyder bruger.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Fjern &lt;code&gt;encrypted_content&lt;/code&gt; på &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Success!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>At vente i konkurrencekøen bruger IKKE den virtuelle models anmodningstidsfrist. En anmodning vil vente uendeligt på en plads — kun en klientafbrudt forbindelse (lukket browser, SDK-tidsfrist) stopper ventetiden. Den virtuelle model giver ikke op på et backend, bare fordi det er optaget.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Når aktiveret, gentages matchende upstream-fejl på samme backend med eksponentiel backoff (1 s, 2 s, 4 s) inden for den virtuelle models budget for maks. gentagelser, før der skiftes til fallback eller fejlen returneres.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>f.eks. Min lokale Ollama</value>

@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>حول الاحتفاظ بالنموذج</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>حول سياسات إعادة المحاولة</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>خيارات التسخين المتقدم</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>نوع المزود</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>إزالة حمولات الاستدلال المشفرة وتلميحات encrypted_content المضمنة للخدمات العلوية مثل vLLM التي ترفضها.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>إعادة المحاولة عند 429 (طلبات كثيرة)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>إعادة المحاولة عند أخطاء 4xx (باستثناء 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>إعادة المحاولة عند أخطاء 5xx (أخطاء الخادم)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>سياسة إعادة المحاولة لنفس الخلفية</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>حفظ التغييرات</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>حدد النماذج الفعلية التي يجب الاحتفاظ بها محملة بشكل استباقي في ذاكرة الفيديو (VRAM) الخاصة بهذا المزود. سيقوم البوابة بإرسال نبضات إلى هذه النماذج بشكل دوري لمنع تحميلها خارجًا.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>إزالة &lt;code&gt;encrypted_content&lt;/code&gt; في &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>بروتوكولات التوليد المدعومة من OpenAI</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>مهلة الإحماء</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>عند التفعيل، تُعيد الأخطاء المطابقة من المنبع إعادة المحاولة على نفس الخلفية باستخدام التراجع الأسي (1 ثانية، 2 ثانية، 4 ثانية) ضمن ميزانية الحد الأقصى للمحاولات (Max Retries) للنموذج الافتراضي قبل الانتقال إلى الخطة البديلة أو إرجاع الخطأ.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>مثال: خادم محلي</value>

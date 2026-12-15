@@ -39,6 +39,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>O zadržavanju modela</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>O politikama ponovnog pokušaja</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>Napredne opcije zagrijavanja</value>
   </data>
@@ -132,11 +135,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Vrsta pružatelja</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Uklonite šifrirane opterećenja za razmišljanje i šifrirani sadržaj (encrypted_content) koji sadrže naznake za gornje protokole poput vLLM koji ih odbacuju.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Ponovno pokretanje na 429 (Previše zahtjeva)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Ponovno pokušaj kod 4xx (osim 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Ponovno pokušaj na 5xx (Greške poslužitelja)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Politika ponovnih pokušaja na istom pozadinskom sustavu</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Spremi promjene</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>Odaberite fizičke modele koji bi trebali proaktivno ostati učitani u VRAM ovog pružatelja. Posrednička usluga će povremeno slati upite ovim modelima kako bi spriječila njihovo učitavanje.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Ukloni &lt;code&gt;encrypted_content&lt;/code&gt; na &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>Podržani OpenAI protokoli generiranja</value>
@@ -158,6 +179,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>Vrijeme isteka zagrijavanja</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Kada je omogućeno, odgovarajuće greške iznad ponavljaju se na istom pozadinskom sustavu s eksponencijalnim povlačenjem (1s, 2s, 4s) unutar proračuna maksimalnog broja ponavljanja virtualnog modela prije prebacivanja na drugi sustav ili vraćanja greške.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>npr. Lokalni poslužitelj</value>

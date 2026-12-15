@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Σχετικά με τη διατήρηση του μοντέλου</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Σχετικά με τις πολιτικές επανάληψης</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Προσθήκη νέου παρόχου Ollama</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Τύπος Παρόχου</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Αφαίρεση κρυπτογραφημένων φορτίων σκέψης και ενδείξεων που περιλαμβάνονται στο encrypted_content για επεξεργαστές όπως το vLLM που τα απορρίπτουν.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Επαναλήψεις σε 429 (Πολύ Αιτήματα)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Επανάληψη σε 4xx (εκτός 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Επαναλήψεις σε 5xx (Σφάλματα Server)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Πολιτική επανάληψης για το ίδιο backend</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Επιλέξτε τη μορφή API που χρησιμοποιείται από τον κατεβατό πάροχο.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Αφαίρεση &lt;code&gt;encrypted_content&lt;/code&gt; στο &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Επιτυχία!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Η αναμονή στην ουρά ταυτόχρονης επεξεργασίας ΔΕΝ καταναλώνει το χρονικό όριο αιτήματος (Request Timeout) του εικονικού μοντέλου. Ένα αίτημα θα περιμένει απεριόριστα για μια θέση — μόνο η αποσύνδεση του πελάτη (κλείσιμο προγράμματος περιήγησης, λήξη χρόνου SDK) σταματά την αναμονή. Το εικονικό μοντέλο δεν παραιτείται από ένα backend απλώς επειδή είναι απασχολημένο.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Όταν είναι ενεργό, τα ταιριάζοντα σφάλματα από το ανώτερο επίπεδο επαναλαμβάνονται στον ίδιο backend με εκθετική υποχώρηση (1s, 2s, 4s) εντός του προϋπολογισμού Max Retries του εικονικού μοντέλου, πριν από την εναλλαγή ή την επιστροφή του σφάλματος.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>π.χ. Η τοπική Ollama μου</value>

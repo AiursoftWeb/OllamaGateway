@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Tietoja mallin säilyttämisestä</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Uudelleenyrityspolitiikoista</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Lisää uusi Ollama-tarjoaja</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Toimittajan tyyppi</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Poista kryptatut päättelykuormat ja encrypted_content-kuviot ylävirtaisilta palvelimilta, kuten vLLM, jotka hylkäävät ne.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Uusi yritys 429 (Liian monta pyyntöä)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Uudelleenyritys 4xx-virheissä (paitsi 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Yritä uudelleen 5xx (palvelinvirheet)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Saman taustapalvelimen uudelleenyrityskäytäntö</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Valitse alavirran tarjoajan käyttämä API-muoto.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Poista &lt;code&gt;encrypted_content&lt;/code&gt; -kenttä &lt;code&gt;/v1/responses&lt;/code&gt;-pisteestä</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Onnistui!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Odottaminen rinnakkaisuusjonossa EI kuluta virtuaalimallin pyyntöaikaumoa. Pyyntö odottaa rajattomasti vapautuvaa aikapistettä — vasta asiakkaan yhteyden katkeaminen (selaimen sulkeminen, SDK:n aikaumovirhe) keskeyttää odotuksen. Virtuaalimalli ei luovu tausta-palvelimesta vain sen ollessa kiireinen.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Kun käytössä, vastaavat yläviran virheet yrittävät uudelleen tätä samaa taustapalvelinta eksponentiaalisella taaksepäin-ajastuksella (1 s, 2 s, 4 s) virtuaalimallin enimmäiskokeiden budjetin sisällä ennen varapalvelimeen siirtymistä tai virheen palauttamista.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>esim. Oma paikallinen Ollama</value>
