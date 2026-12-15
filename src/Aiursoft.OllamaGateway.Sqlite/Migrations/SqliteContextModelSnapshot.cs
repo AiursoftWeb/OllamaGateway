@@ -118,13 +118,13 @@ namespace Aiursoft.OllamaGateway.Sqlite.Migrations
                     b.Property<int>("ProviderType")
                         .HasColumnType("INTEGER");
 
-                    b.Property<bool>("RetryOn429")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("RetryOn4xxExcept429")
+                    b.Property<bool>("RetryOn400And429")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("RetryOn5xx")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("RetryOnOther4xx")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("StripEncryptedContent")

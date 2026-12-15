@@ -74,22 +74,23 @@ public class OllamaProvider
     public int HealthCheckTimeoutSeconds { get; set; } = 60;
 
     /// <summary>
-    /// Whether HTTP 4xx responses other than 429 retry the same backend with backoff
-    /// within the virtual model's MaxRetries budget.
-    /// </summary>
-    public bool RetryOn4xxExcept429 { get; set; }
-
-    /// <summary>
-    /// Whether HTTP 429 (Too Many Requests) responses retry the same backend with backoff
-    /// within the virtual model's MaxRetries budget before tripping the circuit breaker.
-    /// </summary>
-    public bool RetryOn429 { get; set; }
-
-    /// <summary>
     /// Whether HTTP 5xx (Server Error) responses retry the same backend with backoff
     /// within the virtual model's MaxRetries budget instead of immediately failing over.
     /// </summary>
     public bool RetryOn5xx { get; set; }
+
+    /// <summary>
+    /// Whether HTTP 400 (Bad Request) and 429 (Too Many Requests) responses retry the same backend
+    /// with backoff within the virtual model's MaxRetries budget before tripping the circuit breaker
+    /// or returning the error.
+    /// </summary>
+    public bool RetryOn400And429 { get; set; }
+
+    /// <summary>
+    /// Whether other HTTP 4xx responses (except 400 and 429) retry the same backend with backoff
+    /// within the virtual model's MaxRetries budget.
+    /// </summary>
+    public bool RetryOnOther4xx { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

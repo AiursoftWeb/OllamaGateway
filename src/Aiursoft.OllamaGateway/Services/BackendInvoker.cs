@@ -402,8 +402,8 @@ public class BackendInvoker(
     public static bool ShouldRetrySameBackend(OllamaProvider provider, int statusCode) =>
         statusCode switch
         {
-            429 => provider.RetryOn429,
-            >= 400 and < 500 => provider.RetryOn4xxExcept429,
+            400 or 429 => provider.RetryOn400And429,
+            >= 400 and < 500 => provider.RetryOnOther4xx,
             >= 500 and < 600 => provider.RetryOn5xx,
             _ => false
         };
