@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>关于模型保留</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>关于重试策略</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>高级预热选项</value>
   </data>
@@ -171,11 +174,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>提供商类型</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>移除加密推理负载和 encrypted_content，以兼容 vLLM 等会拒绝这些内容的上游服务。</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>在 429（请求过多）时重试</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>在 4xx 错误时重试（429 除外）</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>在 5xx（服务器错误）时重试</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>同后端重试策略</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>保存更改</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>选择应主动保留在该提供商 VRAM 中的物理模型。网关将定期对这些模型进行 ping，以防止其被卸载。</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>在 &lt;code&gt;/v1/responses&lt;/code&gt; 中移除 &lt;code&gt;encrypted_content&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>支持的 OpenAI 生成协议</value>
@@ -203,6 +224,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>预热超时</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>启用后，匹配的上游错误将在虚拟模型的最大重试次数预算内，以指数退避方式（1s、2s、4s）重试同一后端，然后再回退或返回错误。</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>例如：本地服务器</value>

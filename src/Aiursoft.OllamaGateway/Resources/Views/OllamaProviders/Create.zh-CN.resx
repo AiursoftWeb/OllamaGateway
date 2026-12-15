@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>关于模型保留</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>关于重试策略</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>添加新的 Ollama 提供商</value>
   </data>
@@ -132,8 +135,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>提供者类型</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>移除加密推理负载及 encrypted_content 包含的提示，以兼容会拒绝这些内容的上游服务（如 vLLM）。</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>在 429（请求过多）时重试</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>在 4xx 错误时重试（429 除外）</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>在 5xx（服务器错误）时重试</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>同一后端重试策略</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>选择下游提供商使用的 API 格式。</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>在 &lt;code&gt;/v1/responses&lt;/code&gt; 中剥离 &lt;code&gt;encrypted_content&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>成功！</value>
@@ -164,6 +185,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>在并发队列中等待不会消耗虚拟模型的请求超时时间。请求将无限期地等待可用槽位——只有客户端断开连接（浏览器关闭、SDK 超时）才会终止等待。虚拟模型不会因为后端繁忙而放弃处理。</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>启用后，匹配的下游错误将在虚拟模型的最大重试次数预算内，使用指数退避（1秒、2秒、4秒）重试同一后端，然后再回退或返回错误。</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>例如：我的本地 Ollama</value>
