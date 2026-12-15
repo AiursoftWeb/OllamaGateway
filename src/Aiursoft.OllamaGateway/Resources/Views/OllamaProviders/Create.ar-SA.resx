@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>حول الاحتفاظ بالنموذج</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>حول سياسات إعادة المحاولة</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>إضافة مزود Ollama جديد</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>نوع المزود</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>إزالة حمولات الاستدلال المشفرة وencrypted_content التي تتضمن تلميحات للمدفوعات العلوية مثل vLLM التي ترفضها.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>إعادة المحاولة عند 429 (طلبات كثيرة جدًا)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>إعادة المحاولة عند أخطاء 4xx (باستثناء 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>إعادة المحاولة عند 5xx (أخطاء الخادم)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>سياسة إعادة المحاولة لنفس الخلفية</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>حدد تنسيق واجهة برمجة التطبيقات الذي تستخدمه مزود الخدمة التالي.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>إزالة &lt;code&gt;encrypted_content&lt;/code&gt; على &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>نجحت!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>الانتظار في طابور التوازي لا يستهلك مهلة طلب النموذج الافتراضي. سيبقى الطلب في انتظار فتحة بشكل غير محدود — ولن يتوقف الانتظار إلا عند انقطاع اتصال العميل (إغلاق المتصفح، انتهاء مهلة SDK). لن يتخلى النموذج الافتراضي عن الخادم الخلفي لمجرد أنه مشغول.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>عند التفعيل، تُعيد أخطاء المصعد المطابقة المحاولة مع نفس الخلفية باستخدام تراجع أسي (1 ثانية، 2 ثانية، 4 ثانية) ضمن ميزانية الحد الأقصى للمحاولات في النموذج الافتراضي قبل الانتقال إلى البديل أو إرجاع الخطأ.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>مثال: أولاما المحلي الخاص بي</value>

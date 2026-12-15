@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Σχετικά με τη διατήρηση του μοντέλου</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Σχετικά με τις πολιτικές επαναφοράς</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>Προηγμένες Επιλογές Θέρμανσης</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Τύπος Παρόχου</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Αφαίρεση κρυπτογραφημένων φορτίων σκεψίματος και ενδείξεων περιεχομένου κρυπτογράφησης για upstreams όπως το vLLM που τα απορρίπτουν.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Επαναφορά σε 429 (Πολύ Αιτήματα)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Επαναλήψεις σε 4xx (εκτός 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Επαναλήψεις σε 5xx (Σφάλματα Διακομιστή)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Πολιτική Επανάληψης για το ίδιο Backend</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Αποθήκευση Αλλαγών</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>Επιλέξτε τα φυσικά μοντέλα που πρέπει να διατηρούνται ενεργοποιήμενα στην VRAM του παρόχου. Το πύλωμα θα ελέγχει περιοδικά αυτά τα μοντέλα για να αποφευχθεί η απόσυρσή τους.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Αφαίρεση του &lt;code&gt;encrypted_content&lt;/code&gt; στο &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>Υποστηριζόμενα πρωτόκολλα δημιουργίας OpenAI</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>Χρονικό όριο προθέρμανσης</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Όταν είναι ενεργό, τα αντίστοιχα σφάλματα upstream επαναλαμβάνουν την ίδια αυτή backend με εκθετική αναμονή (1s, 2s, 4s) εντός του προϋπολογισμού Max Retries του εικονικού μοντέλου, πριν περάσουν σε εναλλακτική ή επιστρέψουν το σφάλμα.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>π.χ. Τοπικός Διακομιστής</value>

@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Model saklama hakkında</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Yeniden deneme politikaları hakkında</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Yeni Ollama Sağlayıcı Ekle</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Sağlayıcı Türü</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Şifreli akıl yürütme yüklerini ve vLLM gibi bunları reddeden üst akışlar için encrypted_content içerik ipuçlarını kaldırın.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>429 (Çok Fazla İstek) durumunda yeniden dene</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>4xx&apos;te yeniden dene (429 hariç)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>5xx (Sunucu Hataları) durumunda yeniden dene</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Aynı Arka Uç Yeniden Deneme Politikası</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Aşağı sağlayıcının kullandığı API formatını seçin.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>&lt;code&gt;/v1/responses&lt;/code&gt; üzerinde &lt;code&gt;encrypted_content&lt;/code&gt; değerini kaldır</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Başarılı!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Eş zamanlılık kuyruğunda bekleme, sanal modelin İstek Zaman Aşımını (Request Timeout) tüketmez. Bir istek, bir yuva için sonsuza kadar bekler — bekleme durumunu sonlandıran tek şey istemcinin bağlantısının kesilmesidir (tarayıcıyı kapatma, SDK zaman aşımı). Sanal model, arka uç meşgul olduğu için onu bırakmaz.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Etkinleştirildiğinde, eşleşen üst akım hataları, sanal modelin Azami Tekrar Deneme (Max Retries) bütçesi içinde, yedek arka uca geçmeden veya hatayı döndürmeden önce üstel geri çekilme (1 sn, 2 sn, 4 sn) ile bu aynı arka uçta tekrar denetlenir.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>örn. Yerel Ollama&apos;m</value>

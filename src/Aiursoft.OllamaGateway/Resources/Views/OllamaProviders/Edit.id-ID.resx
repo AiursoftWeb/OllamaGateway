@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Tentang penyimpanan model</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Tentang kebijakan retry</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>Opsi Pemanasan Lanjutan</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Jenis Penyedia</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Hapus payload penalaran terenkripsi dan encrypted_content, termasuk petunjuk untuk upstream seperti vLLM yang menolaknya.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Ulangi pada 429 (Terlalu Banyak Permintaan)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Ulangi pada 4xx (kecuali 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Ulangi pada 5xx (Kesalahan Server)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Kebijakan Ulang Coba Backend yang Sama</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Simpan Perubahan</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>Pilih model fisik yang harus secara proaktif tetap dimuat di VRAM penyedia ini. Gerbang akan secara berkala mengirim sinyal ping ke model-model ini untuk mencegah mereka dimuat keluar.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Hapus &lt;code&gt;encrypted_content&lt;/code&gt; pada &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>Protokol generasi OpenAI yang didukung</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>Batas waktu pemanasan</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Jika diaktifkan, kesalahan upstream yang sesuai akan mengulang backend yang sama ini dengan backoff eksponensial (1s, 2s, 4s) dalam anggaran Max Retries model virtual sebelum kembali ke cadangan atau mengembalikan kesalahan.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>misalnya, Server Lokal</value>

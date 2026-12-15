@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Modelin bellekte tutulması hakkında</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Yeniden deneme politikaları hakkında</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>Gelişmiş Isınma Seçenekleri</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Sağlayıcı Türü</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Şifreli akıl yürütme yüklerini ve bunları reddeden vLLM gibi üst akışlar için ipuçları içeren encrypted_content alanlarını kaldırır.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>429 (Çok Fazla İstek) durumunda yeniden dene</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>4xx&apos;te yeniden dene (429 hariç)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>5xx (Sunucu Hataları) durumunda yeniden dene</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Aynı Arka Uç Tekrar Deneme Politikası</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Değişiklikleri Kaydet</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>Bu sağlayıcının VRAM&apos;inde proaktif olarak yüklü kalması gereken fiziksel modelleri seçin. Gateway, bu modellerin boşaltılmasını önlemek için periyodik olarak bu modellere ping gönderecektir.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>&lt;code&gt;/v1/responses&lt;/code&gt; üzerinde &lt;code&gt;encrypted_content&lt;/code&gt; öğesini kaldır</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>Desteklenen OpenAI üretim protokolleri</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>Isınma zaman aşımı</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Etkinleştirildiğinde, eşleşen üst akım hataları, sanal modelin Maksimum Tekrar Deneme bütçesi içinde üstel geri çekilme (1 sn, 2 sn, 4 sn) ile aynı arka ucu tekrar dener; ardından yedek çözüme düşülmeden veya hata döndürülmeden önce bu işlem gerçekleştirilir.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>ör. Yerel Sunucu</value>

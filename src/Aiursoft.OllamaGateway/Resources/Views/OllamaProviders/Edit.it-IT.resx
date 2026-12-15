@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>Informazioni sulla conservazione del modello</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>Informazioni sulle policy di retry</value>
+  </data>
   <data name="Advanced Warmup Options" xml:space="preserve">
     <value>Opzioni di warmup avanzate</value>
   </data>
@@ -174,11 +177,29 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Tipo del provider</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Rimuovi i payload di ragionamento crittografati e le indicazioni include in encrypted_content per gli upstream come vLLM che li rifiutano.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Riprova su 429 (Troppe richieste)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Riprova per 4xx (tranne 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Riprova su 5xx (Errori del server)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Politica di ripetizione sullo stesso backend</value>
+  </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Salva modifiche</value>
   </data>
   <data name="Select physical models that should be proactively kept loaded in this provider&apos;s VRAM. The gateway will periodically ping these models to prevent them from being unloaded." xml:space="preserve">
     <value>Seleziona i modelli fisici che devono essere tenuti caricati proattivamente nella VRAM di questo provider. Il gateway pingherà periodicamente questi modelli per evitare che vengano scaricati.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Rimuovi &lt;code&gt;encrypted_content&lt;/code&gt; su &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
     <value>Protocolli di generazione OpenAI supportati</value>
@@ -206,6 +227,9 @@
   </data>
   <data name="Warmup timeout" xml:space="preserve">
     <value>Timeout di warmup</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Quando abilitato, gli errori upstream corrispondenti ritentano sullo stesso backend con backoff esponenziale (1s, 2s, 4s) entro il budget di Max Retries del modello virtuale prima di passare al fallback o di restituire l&apos;errore.</value>
   </data>
   <data name="e.g. Local Server" xml:space="preserve">
     <value>ad es. Server locale</value>

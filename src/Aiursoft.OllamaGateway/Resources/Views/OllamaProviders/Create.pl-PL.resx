@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>O zatrzymywaniu modelu</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>O politykach ponawiania</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Dodaj nowego dostawcę Ollama</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Typ dostawcy</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Usuń zaszyfrowane obciążenia rozumowania oraz wskazówki w encrypted_content dla usług górnych, takich jak vLLM, które je odrzucają.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Ponów przy 429 (Zbyt wiele żądań)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Ponawiaj przy 4xx (z wyjątkiem 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Ponawiaj przy 5xx (błędy serwera)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Polityka ponawiania dla tego samego backendu</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Wybierz format interfejsu API używany przez dostawcę downstream.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Usuń &lt;code&gt;encrypted_content&lt;/code&gt; na &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Sukces!</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Czekanie w kolejce współbieżności NIE zużywa limitu czasu żądania modelu wirtualnego. Żądanie będzie czekało nieograniczenie na wolne miejsce — tylko rozłączenie klienta (zamknięcie przeglądarki, przekroczenie limitu czasu SDK) przerywa oczekiwanie. Model wirtualny nie rezygnuje z backendu tylko dlatego, że jest zajęty.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Po włączeniu, pasujące błędy z górnego poziomu powodują ponowne próby na tym samym backendzie z wykładniczym opóźnieniem (1 s, 2 s, 4 s) w ramach limitu „Maks. liczba ponowień” wirtualnego modelu, zanim nastąpi przejście na zapasowy backend lub zwrócenie błędu.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>np. Moja lokalna Ollama</value>

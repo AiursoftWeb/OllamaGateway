@@ -54,6 +54,9 @@
   <data name="About model retention" xml:space="preserve">
     <value>À propos de la conservation du modèle</value>
   </data>
+  <data name="About retry policies" xml:space="preserve">
+    <value>À propos des stratégies de nouvelle tentative</value>
+  </data>
   <data name="Add New Ollama Provider" xml:space="preserve">
     <value>Ajouter un nouveau fournisseur Ollama</value>
   </data>
@@ -135,8 +138,26 @@
   <data name="Provider Type" xml:space="preserve">
     <value>Type de fournisseur</value>
   </data>
+  <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
+    <value>Supprimez les charges de raisonnement chiffrées et les indices inclus dans encrypted_content pour les services en amont tels que vLLM qui les rejettent.</value>
+  </data>
+  <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
+    <value>Réessayer sur 429 (Trop de requêtes)</value>
+  </data>
+  <data name="Retry on 4xx (except 429)" xml:space="preserve">
+    <value>Réessayer sur 4xx (sauf 429)</value>
+  </data>
+  <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
+    <value>Réessayer sur 5xx (erreurs serveur)</value>
+  </data>
+  <data name="Same-Backend Retry Policy" xml:space="preserve">
+    <value>Politique de nouvelle tentative sur le même backend</value>
+  </data>
   <data name="Select the API format used by the downstream provider." xml:space="preserve">
     <value>Sélectionnez le format d&apos;API utilisé par le fournisseur en aval.</value>
+  </data>
+  <data name="Strip &lt;code&gt;encrypted_content&lt;/code&gt; on &lt;code&gt;/v1/responses&lt;/code&gt;" xml:space="preserve">
+    <value>Supprimer &lt;code&gt;encrypted_content&lt;/code&gt; sur &lt;code&gt;/v1/responses&lt;/code&gt;</value>
   </data>
   <data name="Success!" xml:space="preserve">
     <value>Succès !</value>
@@ -167,6 +188,9 @@
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>L&apos;attente dans la file d&apos;attente de concurrence ne consomme PAS le délai d&apos;expiration de demande du modèle virtuel. Une demande attendra indéfiniment un emplacement — seule une déconnexion du client (fermeture du navigateur, expiration du délai SDK) arrête l&apos;attente. Le modèle virtuel n&apos;abandonne pas un backend simplement parce qu&apos;il est occupé.</value>
+  </data>
+  <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
+    <value>Lorsqu&apos;activée, les erreurs en amont correspondantes relancent ce même backend avec un retour exponentiel (1 s, 2 s, 4 s) dans le cadre du budget de tentatives maximales du modèle virtuel avant de basculer ou de renvoyer l&apos;erreur.</value>
   </data>
   <data name="e.g. My Local Ollama" xml:space="preserve">
     <value>p. ex. Mon Ollama local</value>
