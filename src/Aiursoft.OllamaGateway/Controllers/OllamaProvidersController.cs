@@ -187,9 +187,9 @@ public class OllamaProvidersController(
                                     model.StripEncryptedContent,
             MaxParallelism = model.MaxParallelism,
             HealthCheckTimeoutSeconds = model.HealthCheckTimeoutSeconds,
-            RetryOn4xxExcept429 = model.RetryOn4xxExcept429,
-            RetryOn429 = model.RetryOn429,
-            RetryOn5xx = model.RetryOn5xx
+            RetryOn5xx = model.RetryOn5xx,
+            RetryOn400And429 = model.RetryOn400And429,
+            RetryOnOther4xx = model.RetryOnOther4xx
         };
 
         dbContext.OllamaProviders.Add(provider);
@@ -225,9 +225,9 @@ public class OllamaProvidersController(
             StripEncryptedContent = provider.StripEncryptedContent,
             MaxParallelism = provider.MaxParallelism,
             HealthCheckTimeoutSeconds = provider.HealthCheckTimeoutSeconds,
-            RetryOn4xxExcept429 = provider.RetryOn4xxExcept429,
-            RetryOn429 = provider.RetryOn429,
-            RetryOn5xx = provider.RetryOn5xx
+            RetryOn5xx = provider.RetryOn5xx,
+            RetryOn400And429 = provider.RetryOn400And429,
+            RetryOnOther4xx = provider.RetryOnOther4xx
         };
         ViewData["Id"] = id;
         ViewData["OpenAiProtocolsInferred"] =
@@ -317,9 +317,9 @@ public class OllamaProvidersController(
                                          model.StripEncryptedContent;
         provider.MaxParallelism = model.MaxParallelism;
         provider.HealthCheckTimeoutSeconds = model.HealthCheckTimeoutSeconds;
-        provider.RetryOn4xxExcept429 = model.RetryOn4xxExcept429;
-        provider.RetryOn429 = model.RetryOn429;
         provider.RetryOn5xx = model.RetryOn5xx;
+        provider.RetryOn400And429 = model.RetryOn400And429;
+        provider.RetryOnOther4xx = model.RetryOnOther4xx;
 
         await dbContext.SaveChangesAsync();
         return RedirectToAction(nameof(Index));

@@ -34,9 +34,9 @@ public class OllamaProvidersControllerTests : TestBase
         Assert.Contains("SupportsOpenAiResponses", content);
         Assert.Contains("StripEncryptedContent", content);
         Assert.Contains("openAiResponsesOptions", content);
-        Assert.Contains("RetryOn4xxExcept429", content);
-        Assert.Contains("RetryOn429", content);
         Assert.Contains("RetryOn5xx", content);
+        Assert.Contains("RetryOn400And429", content);
+        Assert.Contains("RetryOnOther4xx", content);
         Assert.Contains("/v1/chat/completions", content);
         Assert.Contains("/v1/responses", content);
     }
@@ -125,9 +125,9 @@ public class OllamaProvidersControllerTests : TestBase
         Assert.IsTrue(provider.SupportsOpenAiChatCompletions == true);
         Assert.IsTrue(provider.SupportsOpenAiResponses == true);
         Assert.IsFalse(provider.StripEncryptedContent);
-        Assert.IsFalse(provider.RetryOn4xxExcept429);
-        Assert.IsFalse(provider.RetryOn429);
         Assert.IsFalse(provider.RetryOn5xx);
+        Assert.IsFalse(provider.RetryOn400And429);
+        Assert.IsFalse(provider.RetryOnOther4xx);
     }
 
     [TestMethod]
@@ -146,9 +146,9 @@ public class OllamaProvidersControllerTests : TestBase
             ["SupportsOpenAiResponses"] = "true",
             ["KeepAlive"] = "5m",
             ["HealthCheckTimeoutSeconds"] = "60",
-            ["RetryOn4xxExcept429"] = "true",
-            ["RetryOn429"] = "false",
-            ["RetryOn5xx"] = "true"
+            ["RetryOn5xx"] = "true",
+            ["RetryOn400And429"] = "false",
+            ["RetryOnOther4xx"] = "true"
         });
 
         AssertRedirect(createResponse, "/OllamaProviders", exact: false);
@@ -159,17 +159,17 @@ public class OllamaProvidersControllerTests : TestBase
             var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
             var provider = db.OllamaProviders.Single(item => item.Name == "Retry policy provider");
             providerId = provider.Id;
-            Assert.IsTrue(provider.RetryOn4xxExcept429);
-            Assert.IsFalse(provider.RetryOn429);
             Assert.IsTrue(provider.RetryOn5xx);
+            Assert.IsFalse(provider.RetryOn400And429);
+            Assert.IsTrue(provider.RetryOnOther4xx);
         }
 
         var editPage = await Http.GetAsync($"/OllamaProviders/Edit/{providerId}");
         editPage.EnsureSuccessStatusCode();
         var editHtml = await editPage.Content.ReadAsStringAsync();
-        Assert.Contains("RetryOn4xxExcept429", editHtml);
-        Assert.Contains("RetryOn429", editHtml);
         Assert.Contains("RetryOn5xx", editHtml);
+        Assert.Contains("RetryOn400And429", editHtml);
+        Assert.Contains("RetryOnOther4xx", editHtml);
 
         var editResponse = await PostForm($"/OllamaProviders/Edit/{providerId}", new Dictionary<string, string>
         {
@@ -180,9 +180,9 @@ public class OllamaProvidersControllerTests : TestBase
             ["SupportsOpenAiResponses"] = "true",
             ["KeepAlive"] = "5m",
             ["HealthCheckTimeoutSeconds"] = "60",
-            ["RetryOn4xxExcept429"] = "false",
-            ["RetryOn429"] = "true",
-            ["RetryOn5xx"] = "false"
+            ["RetryOn5xx"] = "false",
+            ["RetryOn400And429"] = "true",
+            ["RetryOnOther4xx"] = "false"
         });
 
         AssertRedirect(editResponse, "/OllamaProviders", exact: false);
@@ -191,9 +191,9 @@ public class OllamaProvidersControllerTests : TestBase
         {
             var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
             var updated = db.OllamaProviders.Single(item => item.Id == providerId);
-            Assert.IsFalse(updated.RetryOn4xxExcept429);
-            Assert.IsTrue(updated.RetryOn429);
             Assert.IsFalse(updated.RetryOn5xx);
+            Assert.IsTrue(updated.RetryOn400And429);
+            Assert.IsFalse(updated.RetryOnOther4xx);
         }
     }
 

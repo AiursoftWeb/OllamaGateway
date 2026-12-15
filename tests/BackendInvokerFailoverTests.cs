@@ -867,13 +867,12 @@ public sealed class BackendInvokerFailoverTests : TestBase
 
     [TestMethod]
     [DataRow(404)]
-    [DataRow(400)]
     [DataRow(408)]
     [DataRow(403)]
-    public async Task RetryOn4xxExcept429_RetriesSameBackendWithBackoffAndSucceedsWithoutFailoverOrBan(int statusCode)
+    public async Task RetryOnOther4xx_RetriesSameBackendWithBackoffAndSucceedsWithoutFailoverOrBan(int statusCode)
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
-        primary.Provider!.RetryOn4xxExcept429 = true;
+        primary.Provider!.RetryOnOther4xx = true;
         var selector = new ModelSelector();
         var limiter = new ProviderConcurrencyLimiter();
         var monitor = new BackendMonitor(TimeProvider.System);
@@ -942,10 +941,10 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    public async Task RetryOn4xxExcept429_DisabledByDefault_DoesNotRetry404()
+    public async Task RetryOnOther4xx_DisabledByDefault_DoesNotRetry404()
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
-        Assert.IsFalse(primary.Provider!.RetryOn4xxExcept429);
+        Assert.IsFalse(primary.Provider!.RetryOnOther4xx);
         var selector = new ModelSelector();
         var monitor = new BackendMonitor(TimeProvider.System);
         var clock = new ImmediateDelayTimeProvider();
@@ -994,11 +993,65 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    public async Task RetryOn4xxExcept429_DoesNotIntercept429_StillFailsOverImmediately()
+    public async Task RetryOnOther4xx_DoesNotRetry400_ReturnsIntact400Immediately()
+    {
+        var (vm, primary, _) = CreatePriorityFallbackModel();
+        primary.Provider!.RetryOnOther4xx = true;
+        primary.Provider.RetryOn400And429 = false;
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        const string badRequestBody = """{"error":{"code":400,"message":"The input token count exceeds the maximum number of tokens allowed (1048576).","status":"INVALID_ARGUMENT"}}""";
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest)
+            {
+                Content = new StringContent(badRequestBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.BadRequest, result.Response.StatusCode);
+            Assert.AreEqual(primary.Id, result.Backend.Id);
+            Assert.AreEqual(badRequestBody, await result.Response.Content.ReadAsStringAsync());
+            CollectionAssert.AreEqual(new[] { "codex-primary.test" }, hostsHit);
+            Assert.IsEmpty(clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task RetryOnOther4xx_DoesNotIntercept429_StillFailsOverImmediately()
     {
         var (vm, primary, fallback) = CreatePriorityFallbackModel();
-        primary.Provider!.RetryOn4xxExcept429 = true;
-        primary.Provider.RetryOn429 = false;
+        primary.Provider!.RetryOnOther4xx = true;
+        primary.Provider.RetryOn400And429 = false;
         var selector = new ModelSelector();
         var monitor = new BackendMonitor(TimeProvider.System);
         var clock = new ImmediateDelayTimeProvider();
@@ -1053,11 +1106,11 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    public async Task RetryOn4xxExcept429_WhenBudgetExhaustedOn404_ReturnsIntact404WithoutFailoverOrBan()
+    public async Task RetryOnOther4xx_WhenBudgetExhaustedOn404_ReturnsIntact404WithoutFailoverOrBan()
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
         vm.MaxRetries = 4;
-        primary.Provider!.RetryOn4xxExcept429 = true;
+        primary.Provider!.RetryOnOther4xx = true;
         var selector = new ModelSelector();
         var limiter = new ProviderConcurrencyLimiter();
         var monitor = new BackendMonitor(TimeProvider.System);
@@ -1113,10 +1166,10 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    public async Task RetryOn4xxExcept429_WhenBudgetExhaustedOn403_StillCircuitBreaksPrimary()
+    public async Task RetryOnOther4xx_WhenBudgetExhaustedOn403_StillCircuitBreaksPrimary()
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
-        primary.Provider!.RetryOn4xxExcept429 = true;
+        primary.Provider!.RetryOnOther4xx = true;
         var selector = new ModelSelector();
         var monitor = new BackendMonitor(TimeProvider.System);
         var clock = new ImmediateDelayTimeProvider();
@@ -1165,10 +1218,12 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    public async Task RetryOn429_RetriesSameBackendWithBackoffAndSucceedsWithoutBan()
+    [DataRow(400)]
+    [DataRow(429)]
+    public async Task RetryOn400And429_RetriesSameBackendWithBackoffAndSucceedsWithoutBan(int statusCode)
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
-        primary.Provider!.RetryOn429 = true;
+        primary.Provider!.RetryOn400And429 = true;
         var selector = new ModelSelector();
         var monitor = new BackendMonitor(TimeProvider.System);
         var clock = new ImmediateDelayTimeProvider();
@@ -1190,9 +1245,9 @@ public sealed class BackendInvokerFailoverTests : TestBase
             attempts++;
             if (attempts <= 2)
             {
-                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+                return Task.FromResult(new HttpResponseMessage((HttpStatusCode)statusCode)
                 {
-                    Content = new StringContent("""{"error":"rate_limited"}""", Encoding.UTF8, "application/json")
+                    Content = new StringContent("""{"error":"transient_client_error"}""", Encoding.UTF8, "application/json")
                 });
             }
 
@@ -1228,10 +1283,10 @@ public sealed class BackendInvokerFailoverTests : TestBase
     }
 
     [TestMethod]
-    public async Task RetryOn429_WhenBudgetExhausted_BansPrimaryWithResetDurationAndReturnsIntact429()
+    public async Task RetryOn400And429_WhenBudgetExhaustedOn429_BansPrimaryWithResetDurationAndReturnsIntact429()
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
-        primary.Provider!.RetryOn429 = true;
+        primary.Provider!.RetryOn400And429 = true;
         var selector = new ModelSelector();
         var monitor = new BackendMonitor(TimeProvider.System);
         var clock = new ImmediateDelayTimeProvider();
@@ -1409,9 +1464,9 @@ public sealed class BackendInvokerFailoverTests : TestBase
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
         vm.MaxRetries = 1;
-        primary.Provider!.RetryOn4xxExcept429 = true;
-        primary.Provider.RetryOn429 = true;
-        primary.Provider.RetryOn5xx = true;
+        primary.Provider!.RetryOn5xx = true;
+        primary.Provider.RetryOn400And429 = true;
+        primary.Provider.RetryOnOther4xx = true;
         var selector = new ModelSelector();
         var monitor = new BackendMonitor(TimeProvider.System);
         var clock = new ImmediateDelayTimeProvider();
@@ -1461,7 +1516,7 @@ public sealed class BackendInvokerFailoverTests : TestBase
     public async Task SameBackendRetry_IfBusyFallback_StaysOnSameBackendInsteadOfDowngrading()
     {
         var (vm, tier1, _, _) = CreateIfBusyFallbackModel(maxRetries: 3);
-        tier1.Provider!.RetryOn4xxExcept429 = true;
+        tier1.Provider!.RetryOnOther4xx = true;
         var selector = new ModelSelector();
         var limiter = new ProviderConcurrencyLimiter();
         var monitor = new BackendMonitor(TimeProvider.System);
@@ -1520,7 +1575,7 @@ public sealed class BackendInvokerFailoverTests : TestBase
     public async Task SameBackendRetry_WhenClientCancelsDuringBackoff_StopsImmediatelyWithoutRetrying()
     {
         var (vm, primary, _) = CreatePriorityFallbackModel();
-        primary.Provider!.RetryOn4xxExcept429 = true;
+        primary.Provider!.RetryOnOther4xx = true;
         var selector = new ModelSelector();
         var limiter = new ProviderConcurrencyLimiter();
         var monitor = new BackendMonitor(TimeProvider.System);
@@ -1569,29 +1624,30 @@ public sealed class BackendInvokerFailoverTests : TestBase
 
     [TestMethod]
     [DataRow(200, true, true, true, false)]
-    [DataRow(400, true, false, false, true)]
-    [DataRow(404, true, false, false, true)]
-    [DataRow(404, false, true, true, false)]
+    [DataRow(400, true, false, true, false)]
+    [DataRow(400, false, true, false, true)]
+    [DataRow(404, false, false, true, true)]
+    [DataRow(404, true, true, false, false)]
     [DataRow(429, true, false, true, false)]
     [DataRow(429, false, true, false, true)]
-    [DataRow(500, false, false, true, true)]
-    [DataRow(503, true, true, false, false)]
-    [DataRow(599, false, false, true, true)]
+    [DataRow(500, true, false, false, true)]
+    [DataRow(503, false, true, true, false)]
+    [DataRow(599, true, false, false, true)]
     [DataRow(600, true, true, true, false)]
     public void ShouldRetrySameBackend_EvaluatesAllThreeFlagsAccurately(
         int statusCode,
-        bool retry4xxExcept429,
-        bool retry429,
         bool retry5xx,
+        bool retry400And429,
+        bool retryOther4xx,
         bool expected)
     {
         var provider = new OllamaProvider
         {
             Name = "test",
             BaseUrl = "https://test.invalid",
-            RetryOn4xxExcept429 = retry4xxExcept429,
-            RetryOn429 = retry429,
-            RetryOn5xx = retry5xx
+            RetryOn5xx = retry5xx,
+            RetryOn400And429 = retry400And429,
+            RetryOnOther4xx = retryOther4xx
         };
 
         Assert.AreEqual(expected, BackendInvoker.ShouldRetrySameBackend(provider, statusCode));

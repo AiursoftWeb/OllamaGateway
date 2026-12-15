@@ -123,21 +123,21 @@
                                 <i class="align-middle" data-lucide="circle-help" aria-hidden="true" style="width: 16px; height: 16px;"></i>
                             </button>
                             <div class="form-check">
-                                <input asp-for="RetryOn4xxExcept429" class="form-check-input" />
-                                <label asp-for="RetryOn4xxExcept429" class="form-check-label">
-                                    @Localizer["Retry on 4xx (except 429)"]
-                                </label>
-                            </div>
-                            <div class="form-check">
-                                <input asp-for="RetryOn429" class="form-check-input" />
-                                <label asp-for="RetryOn429" class="form-check-label">
-                                    @Localizer["Retry on 429 (Too Many Requests)"]
-                                </label>
-                            </div>
-                            <div class="form-check">
                                 <input asp-for="RetryOn5xx" class="form-check-input" />
                                 <label asp-for="RetryOn5xx" class="form-check-label">
                                     @Localizer["Retry on 5xx (Server Errors)"]
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input asp-for="RetryOn400And429" class="form-check-input" />
+                                <label asp-for="RetryOn400And429" class="form-check-label">
+                                    @Localizer["Retry on 400 & 429 (Bad Request & Too Many Requests)"]
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input asp-for="RetryOnOther4xx" class="form-check-input" />
+                                <label asp-for="RetryOnOther4xx" class="form-check-label">
+                                    @Localizer["Retry on other 4xx (except 400 & 429)"]
                                 </label>
                             </div>
                         </div>

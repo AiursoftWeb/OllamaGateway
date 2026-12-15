@@ -127,13 +127,13 @@ namespace Aiursoft.OllamaGateway.MySql.Migrations
                     b.Property<int>("ProviderType")
                         .HasColumnType("int");
 
-                    b.Property<bool>("RetryOn429")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<bool>("RetryOn4xxExcept429")
+                    b.Property<bool>("RetryOn400And429")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("RetryOn5xx")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("RetryOnOther4xx")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("StripEncryptedContent")
