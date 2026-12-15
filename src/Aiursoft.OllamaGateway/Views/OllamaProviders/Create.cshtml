@@ -133,6 +133,7 @@
                                     @Localizer["Retry on 5xx (Server Errors)"]
                                 </label>
                             </div>
+                            <div class="form-text">@Localizer["Tip: Usually leave 429 unchecked so quota exhaustion trips the circuit breaker and fails over immediately; enable 4xx only for upstreams with known transient 404s."]</div>
                         </div>
 
                         <div id="testResult" class="alert d-none mb-3" role="alert"><div class="alert-message"></div></div>

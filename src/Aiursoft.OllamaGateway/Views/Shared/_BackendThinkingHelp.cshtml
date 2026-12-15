@@ -11,6 +11,7 @@
                 <p>@Localizer["In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend's own settings."]</p>
                 <h6>@Localizer["Thinking switch"]</h6>
                 <p>@Localizer["For Ollama-native backends, Force on or Force off sends boolean think. For OpenAI Chat or Responses backends, it writes chat_template_kwargs.enable_thinking. Other template arguments are preserved. This is a vLLM-style extension, not a universal OpenAI switch; leave it unconfigured for providers that do not support it."]</p>
+                <p>@Localizer["Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field."]</p>
                 <h6>@Localizer["Reasoning depth"]</h6>
                 <p>@Localizer["A non-empty value is sent verbatim as reasoning_effort for Chat Completions or reasoning.effort for Responses. An existing chat_template_kwargs.reasoning_effort is also overridden so it cannot take priority over your depth setting. No depth names are translated into booleans."]</p>
                 <h6>@Localizer["System prompt policy"]</h6>
@@ -21,6 +22,7 @@
                         <tbody>
                             <tr><td>OpenAI / Codex</td><td>@Localizer["Usually leave the switch unconfigured and set only a depth supported by the underlying model, such as high or medium. Do not assume enable_thinking is supported."]</td></tr>
                             <tr><td>vLLM / Qwen3.8</td><td>@Localizer["The switch controls enable_thinking independently of depth. Qwen3.8 supports low, medium and xhigh, with xhigh as its default. To keep thinking enabled, select Force on and a supported depth such as xhigh."]</td></tr>
+                            <tr><td>vLLM / GLM-5.3</td><td>@Localizer["Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM's reasoning parser keeps content clean while callers ignore the reasoning field."]</td></tr>
                             <tr><td>DeepSeek / Grok / @Localizer["Other compatible providers"]</td><td>@Localizer["Supported depths and whether thinking can be disabled depend on the model and provider. Unsupported extensions may be rejected or ignored. Check the provider's documentation; the gateway does not infer capabilities from its name."]</td></tr>
                             <tr><td>Claude / Gemini</td><td>@Localizer["When accessed through an OpenAI-compatible proxy, follow that proxy's contract. These controls do not generate native Claude thinking/budget fields or Gemini thinking configuration."]</td></tr>
                         </tbody>

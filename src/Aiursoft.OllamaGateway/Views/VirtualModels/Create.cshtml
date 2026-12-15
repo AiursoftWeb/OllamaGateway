@@ -143,7 +143,7 @@
                             <div class="col-md-6 mb-3">
                                 <label asp-for="NumCtx" class="form-label">@Localizer["Ollama num_ctx Override"]</label>
                                 <input asp-for="NumCtx" class="form-control" type="number" placeholder="32768" />
-                                <div class="form-text small">@Localizer["Forces the upstream engine to allocate a specific window size."]</div>
+                                <div class="form-text small">@Localizer["Ollama native only; forces Ollama to allocate a specific window size. Ignored by OpenAI and vLLM backends."]</div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label asp-for="TopP" class="form-label">@Localizer["Top P"]</label>
