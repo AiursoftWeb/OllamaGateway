@@ -141,6 +141,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Supprimez les charges de raisonnement chiffrées et les indices inclus dans encrypted_content pour les services en amont tels que vLLM qui les rejettent.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>Réessayer sur 400 &amp; 429 (Requête incorrecte &amp; Trop de requêtes)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>Réessayer sur 429 (Trop de requêtes)</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>Réessayer sur 5xx (erreurs serveur)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Réessayer sur les autres 4xx (sauf 400 et 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Politique de nouvelle tentative sur le même backend</value>

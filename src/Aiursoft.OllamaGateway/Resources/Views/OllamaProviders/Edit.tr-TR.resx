@@ -180,6 +180,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Şifreli akıl yürütme yüklerini ve bunları reddeden vLLM gibi üst akışlar için ipuçları içeren encrypted_content alanlarını kaldırır.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>400 ve 429 için yeniden dene (Hatalı İstek ve Çok Fazla İstek)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>429 (Çok Fazla İstek) durumunda yeniden dene</value>
   </data>
@@ -188,6 +191,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>5xx (Sunucu Hataları) durumunda yeniden dene</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Diğer 4xx hatalarında yeniden dene (400 ve 429 hariç)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Aynı Arka Uç Tekrar Deneme Politikası</value>

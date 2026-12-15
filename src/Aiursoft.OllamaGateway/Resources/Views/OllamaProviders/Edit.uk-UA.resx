@@ -180,6 +180,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Видалити зашифровані навантаження міркувань та encrypted_content, включати підказки для upstreams, таких як vLLM, які їх відхиляють.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>Повторити при 400 та 429 (Некоректний запит та Занадто багато запитів)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>Повторна спроба при 429 (Забагато запитів)</value>
   </data>
@@ -188,6 +191,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>Повтор при 5xx (помилки сервера)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Повторна спроба для інших 4xx (окрім 400 та 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Політика повторних спроб на тому ж бекенді</value>

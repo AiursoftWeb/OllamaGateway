@@ -180,6 +180,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Xóa các payload suy luận đã mã hóa và các gợi ý trong encrypted_content dành cho các upstream như vLLM từ chối chúng.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>Thử lại với 400 &amp; 429 (Yêu cầu không hợp lệ &amp; Quá nhiều yêu cầu)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>Thử lại khi 429 (Quá nhiều yêu cầu)</value>
   </data>
@@ -188,6 +191,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>Thử lại với 5xx (Lỗi máy chủ)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Thử lại với các mã 4xx khác (trừ 400 &amp; 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Chính sách thử lại cùng Backend</value>

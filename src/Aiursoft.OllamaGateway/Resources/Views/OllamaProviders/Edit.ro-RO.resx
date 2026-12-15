@@ -180,6 +180,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Elimină încărcăturile de raționament criptate și indiciile incluse în encrypted_content pentru serverele upstream, cum ar fi vLLM, care le resping.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>Reîncercare la 400 &amp; 429 (Cerere incorectă &amp; Prea multe cereri)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>Reîncercare la 429 (Prea multe cereri)</value>
   </data>
@@ -188,6 +191,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>Reîncercare la 5xx (Erori de server)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Reîncercare la alte 4xx (excluzând 400 și 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Politica de repetare pe același backend</value>

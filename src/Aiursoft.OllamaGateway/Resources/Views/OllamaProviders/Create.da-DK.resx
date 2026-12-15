@@ -141,6 +141,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Fjern krypterede ræsoneringspayloads og encrypted_content inkl. hints til upstreams såsom vLLM, der afviser dem.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>Prøv igen ved 400 &amp; 429 (Bad Request &amp; Too Many Requests)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>Prøv igen ved 429 (For mange anmodninger)</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>Prøv igen ved 5xx (serverfejl)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Prøv igen ved andre 4xx (undtagen 400 &amp; 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Genkendte bagende gentagspolitik</value>

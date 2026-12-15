@@ -105,6 +105,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Uklonite šifrirane opterećenja za razmišljanje i upute u polju encrypted_content za gornje tokove poput vLLM koji ih odbijaju.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>Ponovno pokušaj kod 400 i 429 (Neispravni zahtjev i Previše zahtjeva)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>Ponovni pokušaj kod 429 (Previše zahtjeva)</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>Ponovno pokušaj kod 5xx (Greške poslužitelja)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Ponovno pokušaj za ostale 4xx (osim 400 i 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Politika ponavljanja na istom pozadinskom sustavu</value>

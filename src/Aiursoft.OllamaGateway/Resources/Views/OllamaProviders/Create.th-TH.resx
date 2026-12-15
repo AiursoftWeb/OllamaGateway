@@ -141,6 +141,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>ลบข้อมูลการให้เหตุผลที่เข้ารหัสและ encrypted_content รวมถึงคำแนะนำสำหรับ upstreams เช่น vLLM ที่ไม่ยอมรับข้อมูลเหล่านี้</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>ลองใหม่เมื่อ 400 &amp; 429 (Bad Request &amp; Too Many Requests)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>ลองใหม่เมื่อเกิดข้อผิดพลาด 429 (คำขอมากเกินไป)</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>ลองใหม่เมื่อเกิด 5xx (ข้อผิดพลาดของเซิร์ฟเวอร์)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>ลองใหม่สำหรับ 4xx อื่น (ยกเว้น 400 &amp; 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>นโยบายการลองใหม่บนแบ็กเอนด์เดิม</value>

@@ -180,6 +180,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Αφαίρεση κρυπτογραφημένων φορτίων σκεψίματος και ενδείξεων περιεχομένου κρυπτογράφησης για upstreams όπως το vLLM που τα απορρίπτουν.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>Επαναλήψεις για 400 &amp; 429 (Σφάλμα αιτήματος &amp; Πολύ多的 αιτήματα)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>Επαναφορά σε 429 (Πολύ Αιτήματα)</value>
   </data>
@@ -188,6 +191,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>Επαναλήψεις σε 5xx (Σφάλματα Διακομιστή)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Επαναλήψεις σε άλλες 4xx (εκτός 400 &amp; 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Πολιτική Επανάληψης για το ίδιο Backend</value>

@@ -180,6 +180,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>암호화된 추론 페이로드와 encrypted_content 포함 힌트를 제거하여 vLLM과 같이 이를 거부하는 업스트림을 지원합니다.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>400 및 429 (잘못된 요청 및 요청 초과) 재시도</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>429 (요청過多) 재시도</value>
   </data>
@@ -188,6 +191,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>5xx(서버 오류) 재시도</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>기타 4xx 재시도 (400 및 429 제외)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>동일 백엔드 재시도 정책</value>
