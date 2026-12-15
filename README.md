@@ -225,7 +225,8 @@ The application defaults are defined in [`src/Aiursoft.OllamaGateway/appsettings
   "Logging": {
     "LogLevel": {
       "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
+      "Microsoft.AspNetCore": "Warning",
+      "Microsoft.EntityFrameworkCore.Database.Command": "Warning"
     },
     "Clickhouse": {
       "Enabled": false,
