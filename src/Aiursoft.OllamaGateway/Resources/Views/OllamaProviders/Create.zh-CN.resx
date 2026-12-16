@@ -189,6 +189,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>后台模型和状态检查的超时时间。存储速度较慢时，请适当增大此值。</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>提示：通常保持 400 和 429 未选中，以便无效请求快速失败，且配额耗尽时立即触发熔断器；仅当上游存在已知的瞬时 404 错误时，才启用其他 4xx 重试。</value>
+  </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>在并发队列中等待不会消耗虚拟模型的请求超时时间。请求将无限期地等待可用槽位——只有客户端断开连接（浏览器关闭、SDK 超时）才会终止等待。虚拟模型不会因为后端繁忙而放弃处理。</value>
   </data>

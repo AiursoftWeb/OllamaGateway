@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Taustapalvelimen esimerkit</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>Varoitus vLLM:n päättelymalleille: Force off (enable_thinking: false) voi poistaa ylävirtapäättelytulkitsijan käytöstä, vaikka jotkin mallit (kuten GLM-5.3) silti lähettävät lyhyet ajattelumerkinnät suoraan näkyvässä sisällössä. Kun alavirran sovellukset odottavat puhdasta sisältöä vuotamatta jääneitä ajatuksia, pidä Force on -tila käytössä, jotta vLLM eristää päättelyn omaan kenttäänsä.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Sulje</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough-vaihtoehdossa järjestelmä- ja kehittäjäviestit sekä Responses-ohjeet siirretään muuttumattomina. Strip-vaihtoehdossa kaikki järjestelmä- ja kehittäjäohjeet poistetaan kokonaan. Convert to User Prompt -vaihtoehdossa järjestelmä- ja kehittäjäohjeet yhdistetään käyttäjäviesteihin, jolloin ylävirtaisten OAuth-/tilausjärjestelmien suodattimet järjestelmäkentille ohitetaan, mutta koodausagentin työtilasäännöt säilyvät ehjinä.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Käytä Force on -asetusta myös ei-pohdintapohjaisten liiketoimintareittien kohdalla, jos Force off -asetus päästää lyhyet pohdinnat näkyväksi sisältöön; vLLM:n päättelytulkitsin pitää sisällön puhtaana, kun kutsujat jättävät päättelykentän huomiotta.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Päätelysyvyys</value>

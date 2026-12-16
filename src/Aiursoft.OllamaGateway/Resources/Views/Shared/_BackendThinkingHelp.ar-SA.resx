@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>أمثلة الخلفية</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>انتبه لنماذج الاستدلال في vLLM: قد يؤدي وضع &quot;إجبار الإيقاف&quot; (enable_thinking: false) إلى تعطيل محلل الاستدلال في المنبع، بينما ما تزال بعض النماذج (مثل GLM-5.3) تُخرج أفكارًا قصيرة مباشرةً في المحتوى المرئي. عندما تتوقع التطبيقات المنخفضة محتوى نظيفًا دون تسرب للأفكار، حافظ على وضع &quot;إجبار التشغيل&quot; حتى تعزل vLLM الاستدلال في حقل خاص به.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>إغلاق</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>تحويل المرور (Passthrough) يحوّل رسائل النظام/المطور وتعليمات الاستجابات (Responses) دون تغيير. الحذف (Strip) يزيل جميع رسائل النظام/المطور والتعليمات بالكامل. التحويل إلى رسالة مستخدم (Convert to User Prompt) يدمج رسائل النظام/المطور والتعليمات في رسائل المستخدم بحيث يتم تجاوز فلاتر OAuth/الاشتراكات العلوية على حقول النظام مع الحفاظ على قواعد مساحة عمل وكيل البرمجة سليمة.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>يُفضَّل تفعيل Force on حتى للمسارات التجارية غير المدعومة للتفكير إذا كان Force off يسرّب أفكارًا قصيرة إلى المحتوى المرئي؛ فمحلّل الاستدلال في vLLM يحافظ على نظافة المحتوى بينما تتجاهل المستدعيات حقل الاستدلال.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>عمق الاستدلال</value>

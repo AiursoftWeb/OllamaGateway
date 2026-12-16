@@ -222,6 +222,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Thời gian chờ cho các lần kiểm tra mô hình và trạng thái chạy nền. Hãy tăng thời gian này nếu bộ nhớ lưu trữ chậm.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>Mẹo: Thông thường, hãy để 400 &amp; 429 ở trạng thái không được chọn để các yêu cầu không hợp lệ thất bại nhanh và việc cạn kiệt hạn mức kích hoạt bộ ngắt mạch ngay lập tức; chỉ bật các mã 4xx khác cho các dịch vụ thượng nguồn có các lỗi 404 tạm thời đã biết.</value>
+  </data>
   <data name="Underlying Model Name" xml:space="preserve">
     <value>Tên Mô hình Cơ sở</value>
   </data>

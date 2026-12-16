@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Exemple de backend</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>Atenție pentru modelele de raționament vLLM: Force off (enable_thinking: false) poate dezactiva parser-ul de raționament din amonte, în timp ce unele modele (cum ar fi GLM-5.3) emit totuși gânduri scurte direct în conținutul vizibil. Când aplicațiile din aval se așteaptă la un conținut curat, fără gânduri scurse, păstrați Force on, astfel încât vLLM să izoleze raționamentul într-un câmp propriu.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Închide</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough transmite mesajele și instrucțiunile de sistem/dezvoltator și instrucțiunile Responses neschimbate. Strip elimină complet toate prompturile și instrucțiunile de sistem/dezvoltator. Convert to User Prompt îmbină prompturile și instrucțiunile de sistem/dezvoltator în mesajele utilizatorului, astfel încât filtrele OAuth/abonament de la furnizorii în amonte pe câmpurile de sistem să fie ocolite, păstrând în același timp regulile spațiului de lucru al agentului de programare intacte.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Preferați Force on chiar și pentru rutele de afaceri non-thinking dacă Force off lasă scurte gânduri să se infiltreze în conținutul vizibil; parserul de raționament al vLLM menține conținutul curat, în timp ce apelatorii ignoră câmpul de raționament.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Adâncimea raționamentului</value>

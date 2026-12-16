@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Esempi di backend</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>Attenzione per i modelli di ragionamento vLLM: Force off (enable_thinking: false) può disabilitare il parser di ragionamento upstream, mentre alcuni modelli (come GLM-5.3) continuano a emettere brevi pensieri direttamente nel contenuto visibile. Quando le app downstream si aspettano un contenuto pulito senza pensieri &quot;leakati&quot;, mantenere Force on in modo che vLLM isoli il ragionamento nel suo campo dedicato.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Chiudi</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough inoltra i messaggi system/developer e le istruzioni di Responses senza modifiche. Strip rimuove completamente tutti i prompt e le istruzioni system/developer. Convert to User Prompt unisce i prompt e le istruzioni system/developer nei messaggi utente, in modo da aggirare i filtri OAuth/abbonamento a monte sui campi system, mantenendo intatte le regole dello workspace dell&apos;agente di coding.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Preferire Force on anche per le rotte aziendali non di ragionamento se Force off lascia trapelare brevi pensieri nel contenuto visibile; l&apos;analizzatore di ragionamento di vLLM mantiene il contenuto pulito mentre i chiamanti ignorano il campo di ragionamento.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Profondità di ragionamento</value>

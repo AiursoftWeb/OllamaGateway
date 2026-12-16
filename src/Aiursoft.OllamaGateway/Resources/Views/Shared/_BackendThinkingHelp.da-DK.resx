@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Backend-eksempler</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>Advarsel vedrørende vLLM-resonnementmodeller: Force off (enable_thinking: false) kan deaktivere opstrøms-resonnementparseren, mens nogle modeller (såsom GLM-5.3) stadig udsender korte tanker direkte i den synlige indhold. Når nedstrøms-applikationer forventer rent indhold uden lækede tanker, skal Force holdes på, så vLLM isolerer resonnementet i sit eget felt.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Luk</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough viderer system-/udviklerbeskeder og Responses-instruktioner uændret. Strip fjerner alle system-/udviklerprompts og instruktioner fuldstændigt. Convert to User Prompt samler system-/udviklerprompts og instruktioner i brugerbeskeder, så opstrøms OAuth-/abonnementfiltrering på systemfelter omgås, mens coding-agentens arbejdsområderegler bevares.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Foretræk Force on selv for ikke-tænkende forretningsruter, hvis Force off slipper korte tanker ind i det synlige indhold; vLLM&apos;s ræsoneringsparser holder indholdet rent, mens kaldende ignorere ræsoneringsfeltet.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Ræsoneringsdybde</value>

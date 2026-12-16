@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>बैकएंड उदाहरण</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>vLLM अनुमान मॉडल के लिए सावधानी: Force off (enable_thinking: false) अपस्ट्रीम अनुमान विश्लेषक को निष्क्रिय कर सकता है, जबकि कुछ मॉडल (जैसे GLM-5.3) अभी भी संक्षिप्त विचारों को सीधे दृश्य सामग्री में उत्सर्जित करते हैं। जब डाउनस्ट्रीम ऐप्स रिसीव विचारों के बिना स्वच्छ सामग्री की अपेक्षा करते हैं, तो Force on रखें ताकि vLLM अनुमान को उसकी अपनी फील्ड में अलग कर सके।</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>बंद करें</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough सिस्टम/डेवलपर संदेशों और Responses निर्देशों को अपरिवर्तित अग्रेषित करता है। Strip सभी सिस्टम/डेवलपर प्रॉम्प्ट और निर्देशों को पूरी तरह हटा देता है। Convert to User Prompt सिस्टम/डेवलपर प्रॉम्प्ट और निर्देशों को यूज़र संदेशों में मर्ज करता है, ताकि सिस्टम फ़ील्ड्स पर अपस्ट्रीम OAuth/सब्सक्रिप्शन फ़िल्टर बायपास हो जाएं, जबकि कोडिंग-एजेंट वर्कस्पेस नियम अखंड रहें।</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>यदि Force off से छोटे विचार दृश्य सामग्री में रिसते हैं, तो गैर-थिंकिंग व्यावसायिक मार्गों के लिए भी Force on को प्राथमिकता दें; vLLM का तर्कण विश्लेषक (reasoning parser) सामग्री को स्वच्छ रखता है, जबकि कॉलर्स तर्कण (reasoning) फ़ील्ड को नज़रअंदाज़ कर देते हैं।</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>तर्क गहराई</value>

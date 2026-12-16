@@ -192,6 +192,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Χρονικό όριο για τους ελέγχους μοντέλου και κατάστασης στο παρασκήνιο. Αυξήστε το αν ο αποθηκευτικός χώρος είναι αργός.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>Συμβουλή: Συνήθως αφήστε τα 400 &amp; 429 ανεπιλεγμένα, ώστε οι άκυρες αιτήσεις να αποτυγχάνουν γρήγορα και η εξάντληση του ορίου (quota) να ενεργοποιεί αμέσως τον διακόπτη κυκλώματος (circuit breaker). Ενεργοποιήστε τα υπόλοιπα 4xx μόνο για upstreams με γνωστές προσωρινές 404.</value>
+  </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Η αναμονή στην ουρά ταυτόχρονης επεξεργασίας ΔΕΝ καταναλώνει το χρονικό όριο αιτήματος (Request Timeout) του εικονικού μοντέλου. Ένα αίτημα θα περιμένει απεριόριστα για μια θέση — μόνο η αποσύνδεση του πελάτη (κλείσιμο προγράμματος περιήγησης, λήξη χρόνου SDK) σταματά την αναμονή. Το εικονικό μοντέλο δεν παραιτείται από ένα backend απλώς επειδή είναι απασχολημένο.</value>
   </data>

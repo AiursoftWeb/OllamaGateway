@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Приклади бекендів</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>Увага щодо моделей vLLM із функцією міркування: примусове вимкнення (enable_thinking: false) може вимкнути вищестоячий парсер міркувань, тоді як деякі моделі (наприклад, GLM-5.3) все одно виводять короткі думки безпосередньо у видимий вміст. Коли нижчестоящі застосунки очікують чистий вміст без витікаючих думок, залишайте примусове увімкнення, щоб vLLM ізолював міркування у власному полі.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Закрити</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Режим Passthrough передає системні/розробничі повідомлення та інструкції Responses без змін. Режим Strip повністю видаляє всі системні/розробничі промпти та інструкції. Режим Convert to User Prompt об&apos;єднує системні/розробничі промпти та інструкції в користувацькі повідомлення, щоб обійти фільтри OAuth/підписки на системних полях на вищому рівні, зберігаючи при цьому правила робочого простору кодувального агента.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Навіть для бізнес-маршрутів без режиму розмірковування надавайте перевагу Force on, якщо Force off допускає витоки коротких думок у видимий вміст; аналізатор розмірковувань vLLM зберігає вміст чистим, тоді як виклики ігнорують поле reasoning.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Глибина міркувань</value>
