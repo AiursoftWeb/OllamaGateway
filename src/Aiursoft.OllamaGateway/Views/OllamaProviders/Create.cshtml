@@ -133,6 +133,7 @@
                                     @Localizer["Retry on other 4xx (except 400 & 429)"]
                                 </label>
                             </div>
+                            <div class="form-text">@Localizer["Tip: Usually leave 400 & 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s."]</div>
                         </div>
 
                         <div id="testResult" class="alert d-none mb-3" role="alert"><div class="alert-message"></div></div>
