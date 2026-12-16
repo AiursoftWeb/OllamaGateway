@@ -222,6 +222,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Час очікування для фонової перевірки моделі та її стану. Збільште його, якщо сховище працює повільно.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>Порада: зазвичай залишайте 400 та 429 незачеркнутими, щоб некоректні запити завершувалися швидко, а вичерпання квоти одразу спрацьовувало захисний вимикач; вмикайте інші 4xx лише для вихідних служб із відомими тимчасовими помилками 404.</value>
+  </data>
   <data name="Underlying Model Name" xml:space="preserve">
     <value>Назва базової моделі</value>
   </data>

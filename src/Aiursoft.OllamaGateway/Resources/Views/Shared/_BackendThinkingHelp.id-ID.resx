@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Contoh backend</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>Perhatian untuk model penalaran vLLM: Force off (enable_thinking: false) dapat menonaktifkan parser penalaran hulu, sementara beberapa model (seperti GLM-5.3) masih mengeluarkan pemikiran singkat langsung ke konten yang terlihat. Ketika aplikasi hilir mengharapkan konten bersih tanpa pemikiran yang bocor, pertahankan Force on agar vLLM mengisolasi penalaran di field-nya sendiri.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Tutup</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough meneruskan pesan system/developer dan instruksi Responses tanpa perubahan. Strip menghapus semua prompt system/developer dan instruksi sepenuhnya. Convert to User Prompt menggabungkan prompt system/developer dan instruksi ke dalam pesan pengguna sehingga filter OAuth/langganan hulu pada bidang system dilewati, sementara aturan ruang kerja coding-agent tetap dipertahankan.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Lebih baik gunakan Force on bahkan untuk rute bisnis non-thinking jika Force off menyebabkan pemikiran singkat bocor ke konten yang terlihat; parser penalaran vLLM menjaga konten tetap bersih sementara pemanggil mengabaikan field penalaran.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Kedalaman penalaran</value>

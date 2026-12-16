@@ -192,6 +192,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Aikaraja taustalla tehtäville mallin ja tilan tarkistuksille. Pidennä sitä, jos tallennusväline on hidas.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>Vinkki: Jätä 400- ja 429-virhekoodit yleensä valitsematta, jotta virheelliset pyynnöt epäonnistuvat nopeasti ja kiintiön täyteen meneminen laukaisee virtakytkimen välittömästi; ota muut 4xx-koodit käyttöön vain ylävirtalähteille, joilla on tunnettuja tilapäisiä 404-virheitä.</value>
+  </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Odottaminen rinnakkaisuusjonossa EI kuluta virtuaalimallin pyyntöaikaumoa. Pyyntö odottaa rajattomasti vapautuvaa aikapistettä — vasta asiakkaan yhteyden katkeaminen (selaimen sulkeminen, SDK:n aikaumovirhe) keskeyttää odotuksen. Virtuaalimalli ei luovu tausta-palvelimesta vain sen ollessa kiireinen.</value>
   </data>

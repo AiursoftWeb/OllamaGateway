@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Beispielen für Backends</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>Vorsicht bei vLLM-Reasoning-Modellen: Force off (enable_thinking: false) kann den upstream Reasoning-Parser deaktivieren, während einige Modelle (wie GLM-5.3) kurze Gedanken weiterhin direkt in den sichtbaren Inhalt schreiben. Wenn Downstream-Apps sauberen Inhalt ohne auslaufende Gedanken erwarten, Force on beibehalten, damit vLLM das Reasoning in einem eigenen Feld isoliert.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Schließen</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough leitet System-/Entwicklermeldungen und Responses-Anweisungen unverändert weiter. Strip entfernt alle System-/Entwicklerprompts und -anweisungen vollständig. Convert to User Prompt fügt System-/Entwicklerprompts und -anweisungen in die Benutzermeldungen ein, sodass die upstream-OAuth-/Abonnementfilter auf Systemfelder umgangen werden, während die Arbeitsbereichsregeln des Coding-Agenten erhalten bleiben.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Bevorzugen Sie „Force on“ auch für nicht-denkende Geschäftswege, wenn „Force off“ kurze Gedanken in den sichtbaren Inhalt einstreut; der Reasoning-Parser von vLLM hält den Inhalt sauber, während Aufrufer das Reasoning-Feld ignorieren.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Schlussfolgerungstiefe</value>

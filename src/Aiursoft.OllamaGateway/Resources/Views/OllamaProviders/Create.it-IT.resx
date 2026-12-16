@@ -192,6 +192,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Timeout per i controlli in background del modello e dello stato. Aumentarlo se l&apos;archiviazione è lenta.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>Suggerimento: di solito lasciare 400 e 429 non selezionati in modo che le richieste non valide falliscano rapidamente e l&apos;esaurimento della quota attivi immediatamente il circuit breaker; abilitare gli altri 4xx solo per gli upstream con 404 transitori noti.</value>
+  </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>L&apos;attesa nella coda di concorrenza NON consuma il Timeout della richiesta del modello virtuale. Una richiesta aspetterà indefinitamente un posto disponibile — solo una disconnessione del client (chiusura del browser, timeout dell&apos;SDK) interrompe l&apos;attesa. Il modello virtuale non rinuncia a un backend solo perché è occupato.</value>
   </data>

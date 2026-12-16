@@ -222,6 +222,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Taustalla suoritettavien mallin ja tilan tarkistusten aikakatkaisu. Suurenna arvoa, jos tallennusväline on hidas.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>Vinkki: Jätä 400- ja 429-virhekoodit yleensä valitsematta, jotta virheelliset pyynnöt epäonnistuvat nopeasti ja kotitalousrajan ylittyminen laukaisee piirrikatkaisijan välittömästi; ota muut 4xx-koodit käyttöön vain ylävirtapalvelimille, joilla on tunnettuja väliaikaisia 404-virheitä.</value>
+  </data>
   <data name="Underlying Model Name" xml:space="preserve">
     <value>Alakäyttömallin nimi</value>
   </data>

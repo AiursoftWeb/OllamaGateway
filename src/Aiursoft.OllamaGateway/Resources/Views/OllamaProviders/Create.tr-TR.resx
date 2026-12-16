@@ -192,6 +192,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Arka plan model ve durum denetimleri için zaman aşımı. Yavaş depolama için bunu artırın.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>İpucu: Geçersiz isteklerin hızla başarısız olması ve kota tükenmesinin devre kesiciyi anında tetiklemesi için genellikle 400 ve 429 seçeneklerinin işaretlenmemiş bırakılması önerilir; diğer 4xx seçeneklerini yalnızca bilinen geçici 404 hatalarına sahip üst akışlar için etkinleştirin.</value>
+  </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>Eş zamanlılık kuyruğunda bekleme, sanal modelin İstek Zaman Aşımını (Request Timeout) tüketmez. Bir istek, bir yuva için sonsuza kadar bekler — bekleme durumunu sonlandıran tek şey istemcinin bağlantısının kesilmesidir (tarayıcıyı kapatma, SDK zaman aşımı). Sanal model, arka uç meşgul olduğu için onu bırakmaz.</value>
   </data>

@@ -222,6 +222,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Zeitlimit für Hintergrundprüfungen des Modells und des Status. Bei langsamem Speicher erhöhen.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>Tipp: Lassen Sie 400 und 429 in der Regel deaktiviert, damit ungültige Anfragen schnell fehlschlagen und die Quotaauslastung den Circuit Breaker sofort auslöst; aktivieren Sie andere 4xx-Statuscodes nur für Upstreams mit bekannten transienten 404-Fehlern.</value>
+  </data>
   <data name="Underlying Model Name" xml:space="preserve">
     <value>Name des zugrunde liegenden Modells</value>
   </data>

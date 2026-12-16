@@ -192,6 +192,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>مهلة زمنية لفحوصات النموذج والحالة في الخلفية. زد هذه المهلة إذا كان التخزين بطيئًا.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>نصيحة: عادةً ما يُترك الخياران 400 و429 غير محددين حتى تفشل الطلبات غير الصالحة بسرعة ويُسبب استنفاد الحصة تفعيل قاطع الدائرة فورًا؛ فعّل الأخطاء الأخرى 4xx فقط للخدمات العلوية التي لديها أخطاء 404 مؤقتة معروفة.</value>
+  </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
     <value>الانتظار في طابور التوازي لا يستهلك مهلة طلب النموذج الافتراضي. سيبقى الطلب في انتظار فتحة بشكل غير محدود — ولن يتوقف الانتظار إلا عند انقطاع اتصال العميل (إغلاق المتصفح، انتهاء مهلة SDK). لن يتخلى النموذج الافتراضي عن الخادم الخلفي لمجرد أنه مشغول.</value>
   </data>

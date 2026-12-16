@@ -222,6 +222,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>背景模型與狀態檢查的逾時時間。若儲存裝置速度較慢，請增加此時間。</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>提示：通常保持 400 與 429 未勾選，讓無效請求快速失敗，且配額耗盡時能立即觸發電路斷路器；僅對已知存在暫時性 404 的上游啟用其他 4xx。</value>
+  </data>
   <data name="Underlying Model Name" xml:space="preserve">
     <value>底層模型名稱</value>
   </data>

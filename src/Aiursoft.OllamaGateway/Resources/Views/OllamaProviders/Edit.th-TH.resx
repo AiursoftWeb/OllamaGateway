@@ -222,6 +222,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>หมดเวลาสำหรับการตรวจสอบโมเดลและสถานะในเบื้องหลัง หากพื้นที่จัดเก็บข้อมูลทำงานช้า ให้เพิ่มระยะเวลานี้</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>เคล็ดลับ: โดยปกติควรเว้นช่อง 400 และ 429 ไว้ไม่ติ๊ก เพื่อให้ออเดอร์ที่ไม่ถูกต้องล้มเหลวอย่างรวดเร็ว และการใช้โควตาหมดจะตัดวงจรเบรกเกอร์ทันที; เปิดใช้งาน 4xx อื่นเฉพาะสำหรับอัปสตรีมที่มี 404 ชั่วคราวที่ทราบอยู่แล้วเท่านั้น</value>
+  </data>
   <data name="Underlying Model Name" xml:space="preserve">
     <value>ชื่อโมเดลพื้นฐาน</value>
   </data>

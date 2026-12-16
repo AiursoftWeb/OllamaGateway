@@ -222,6 +222,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>バックグラウンドでのモデルとステータスの確認がタイムアウトするまでの時間です。ストレージの速度が遅い場合は、この値を大きくしてください。</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>ヒント: 通常、無効なリクエストを素早く失敗させ、クォータの枯渇時にサーキットブレーカーが即座に作動するようにするため、400および429のチェックを外したままにしてください。既知の一時的な404エラーがあるアップストリームの場合のみ、その他の4xxを有効にしてください。</value>
+  </data>
   <data name="Underlying Model Name" xml:space="preserve">
     <value>基盤モデル名</value>
   </data>

@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>後端範例</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>注意 vLLM 推理模型：強制關閉（enable_thinking: false）可能會停用上游推理解析器，而部分模型（例如 GLM-5.3）仍會將簡短思考直接輸出到可見內容中。當下游應用程式預期乾淨內容且無洩漏思考時，請保持強制開啟，以便 vLLM 將推理隔離在專屬欄位中。</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>關閉</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>直通會原樣轉發系統/開發者訊息及 Responses 指示。移除會完全刪除所有系統/開發者提示詞及指示。轉換為使用者提示詞會將系統/開發者提示詞及指示合併入使用者訊息，從而繞過上游 OAuth/訂閱對系統欄位的過濾，同時保持編碼代理工作區規則不變。</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>即使係非思考業務路由，若 Force off 會將短思考洩漏至可見內容，都建議使用 Force on；vLLM 嘅推理解析器會保持內容乾淨，而呼叫方則忽略推理欄位。</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>推理深度</value>

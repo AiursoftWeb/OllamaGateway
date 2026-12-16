@@ -222,6 +222,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>مهلة التحقق من النموذج وحالته في الخلفية. زِدها إذا كان التخزين بطيئًا.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>نصيحة: يُفضَّل عادةً ترك 400 و 429 غير محددة حتى تفشل الطلبات غير الصالحة بسرعة، ويتم تفعيل قاطع الدائرة فورًا عند استنفاد الحصة؛ فعّل 4xx الأخرى فقط للمصادر العلوية التي تحتوي على أخطاء 404 مؤقتة معروفة.</value>
+  </data>
   <data name="Underlying Model Name" xml:space="preserve">
     <value>اسم النموذج الأساسي</value>
   </data>

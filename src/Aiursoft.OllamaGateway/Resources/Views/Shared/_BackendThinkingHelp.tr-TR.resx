@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Arka uç örnekleri</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>vLLM akıl yürütme modelleri için dikkatli olun: Zorla kapat (enable_thinking: false), bazı modellerin (ör. GLM-5.3) kısa düşünceleri doğrudan görünür içeriğe yazmaya devam etmesine rağmen, yığın üstü akıl yürütme ayrıştırıcısını devre dışı bırakabilir. Aşağı akış uygulamaları sızan düşünceler olmadan temiz içerik bekliyorsa, vLLM&apos;in akıl yürütmeyi kendi alanına izole etmesi için Zorla aç ayarını koruyun.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Kapat</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough, sistem/geliştirici mesajlarını ve Responses talimatlarını değiştirmeden iletir. Strip, tüm sistem/geliştirici istemlerini ve talimatlarını tamamen kaldırır. Convert to User Prompt, sistem/geliştirici istemlerini ve talimatlarını kullanıcı mesajlarıyla birleştirir; böylece sistem alanlarındaki üst akış OAuth/abonelik filtreleri atlanırken kodlama-ajanı çalışma alanı kuralları korunur.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Force off, kısa düşünceleri görünür içeriğe sızdırıyorsa, düşünme yapmayan iş rotaları için bile Force on tercih edin; vLLM&apos;in akıl yürütme ayrıştırıcısı, çağrı yapanlar akıl yürütme alanını yok sayarken içeriği temiz tutar.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Mantıksal derinlik</value>

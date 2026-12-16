@@ -222,6 +222,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Χρονικό όριο για τους ελέγχους μοντέλου και κατάστασης στο παρασκήνιο. Αυξήστε το για αργά μέσα αποθήκευσης.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>Συμβουλή: Συνήθως αφήνετε τα 400 &amp; 429 ανεπιλεγμένα, ώστε τα άκυρα αιτήματα να αποτυγχάνουν γρήγορα και η εξάντληση του ποσοστού να ενεργοποιεί αμέσως τον διακόπτη κυκλώματος; επιλέγετε τα υπόλοιπα 4xx μόνο για upstreams με γνωστές παροδικές 404.</value>
+  </data>
   <data name="Underlying Model Name" xml:space="preserve">
     <value>Όνομα Υποκείμενου Μοντέλου</value>
   </data>

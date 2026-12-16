@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Bakändexempel</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>Varning för vLLM-resonansmodeller: Tvinga av (enable_thinking: false) kan inaktivera uppströms resonansanalysatorn medan vissa modeller (såsom GLM-5.3) fortfarande skriver ut korta tankar direkt i synlig innehåll. När nedströmsappar förväntar sig rent innehåll utan läckta tankar, håll Tvinga på så att vLLM isolerar resonans i sitt eget fält.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Stäng</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough vidarebefordrar system-/utvecklarmeddelanden och Responses-instruktioner oförändrade. Strip tar bort alla system-/utvecklarprompter och instruktioner helt. Convert to User Prompt slår ihop system-/utvecklarprompter och instruktioner i användarmeddelanden så att uppströms OAuth-/prenumerationsfilter på systemfält kringgås medan kodningsagentens arbetsytseregler bibehålls.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Använd hellre Force on även för icke-tänkande affärsrutiner om Force off läcker korta tankar in i synligt innehåll; vLLM:s resoneringsanalysator håller innehållet rent medan anropare ignorerar resoneringsfältet.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Resoningsdjup</value>

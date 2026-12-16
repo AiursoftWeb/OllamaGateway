@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>バックエンドの例</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>vLLMの推論モデルに関する注意：Force off（enable_thinking: false）は、上流の推論パーサーを無効化する可能性がありますが、一部のモデル（GLM-5.3など）は、短い思考を依然として表示されるコンテンツに直接出力します。下流のアプリケーションが、漏れ出した思考のないクリーンなコンテンツを期待している場合は、vLLMが推論を専用のフィールドに分離するように、Force onを維持してください。</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>閉じる</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough は system/developer メッセージおよび Responses の指示をそのまま転送します。Strip はすべての system/developer プロンプトおよび指示を完全に削除します。Convert to User Prompt は system/developer プロンプトおよび指示をユーザーメッセージにマージし、system フィールドに対する上流の OAuth/サブスクリプションフィルターを回避しながら、コーディングエージェントのワークスペースルールを維持します。</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Force off が短い思考を可視コンテンツに漏らしてしまう場合は、非思考のビジネスルートであっても Force on を優先してください。vLLM の推論パーサーは、呼び出し側が reasoning フィールドを無視していても、コンテンツをクリーンに保ちます。</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>推論深度</value>

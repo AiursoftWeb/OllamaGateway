@@ -27,6 +27,9 @@
   <data name="Backend examples" xml:space="preserve">
     <value>Ví dụ backend</value>
   </data>
+  <data name="Caution for vLLM reasoning models: Force off (enable_thinking: false) can disable the upstream reasoning parser while some models (such as GLM-5.3) still emit short thoughts directly into visible content. When downstream apps expect clean content without leaked thoughts, keep Force on so vLLM isolates reasoning in its own field." xml:space="preserve">
+    <value>Lưu ý với các mô hình suy luận vLLM: Đặt Force off (enable_thinking: false) có thể vô hiệu hóa bộ phân tích suy luận phía thượng nguồn trong khi một số mô hình (như GLM-5.3) vẫn phát ra các suy nghĩ ngắn trực tiếp vào nội dung hiển thị. Khi các ứng dụng phía hạ nguồn kỳ vọng nội dung sạch sẽ không bị rò rỉ suy nghĩ, hãy giữ Force on để vLLM cô lập phần suy luận trong trường riêng của nó.</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Đóng</value>
   </data>
@@ -47,6 +50,9 @@
   </data>
   <data name="Passthrough forwards system/developer messages and Responses instructions unchanged. Strip removes all system/developer prompts and instructions completely. Convert to User Prompt merges system/developer prompts and instructions into user messages so upstream OAuth/subscription filters on system fields are bypassed while keeping coding-agent workspace rules intact." xml:space="preserve">
     <value>Passthrough chuyển tiếp các thông điệp hệ thống/phát triển và hướng dẫn Responses không thay đổi. Strip xóa bỏ hoàn toàn tất cả các nhắc hệ thống/phát triển và hướng dẫn. Convert to User Prompt hợp nhất các nhắc hệ thống/phát triển và hướng dẫn vào các thông điệp người dùng để vượt qua các bộ lọc OAuth/gói đăng ký của bên cung cấp trên các trường hệ thống, đồng thời giữ nguyên các quy tắc không gian làm việc của tác nhân lập trình.</value>
+  </data>
+  <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
+    <value>Ưu tiên bật Force ngay cả với các tuyến doanh nghiệp không suy luận nếu tắt Force làm lộ các suy nghĩ ngắn vào nội dung hiển thị; trình phân tích suy luận của vLLM giữ cho nội dung sạch trong khi các bên gọi bỏ qua trường suy luận.</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>Độ sâu suy luận</value>

@@ -144,6 +144,9 @@
   <data name="Timeout for background model and status checks. Increase it for slow storage." xml:space="preserve">
     <value>Vrijeme isteka za pozadinske provjere modela i statusa. Povećajte ga za spori spremnik.</value>
   </data>
+  <data name="Tip: Usually leave 400 &amp; 429 unchecked so invalid requests fail fast and quota exhaustion trips the circuit breaker immediately; enable other 4xx only for upstreams with known transient 404s." xml:space="preserve">
+    <value>Savjet: Uobičajeno je ostaviti 400 i 429 neoznačenima kako bi neispravni zahtjevi brzo završili s greškom, a iscrpljenje kvote odmah aktiviralo osigurač; omogućite ostale 4xx kodove samo za gornje razine s poznatim prolaznim 404 greškama.</value>
+  </data>
   <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
     <value>Kada je omogućeno, odgovarajuće greške gornjeg sustava ponovno pokušavaju s istim pozadinskim sustavom pomoću eksponencijalnog povratka (1 s, 2 s, 4 s) unutar proračuna najviše ponovnih pokušaja virtualnog modela prije prelaska na rezervni sustav ili vraćanja greške.</value>
   </data>
