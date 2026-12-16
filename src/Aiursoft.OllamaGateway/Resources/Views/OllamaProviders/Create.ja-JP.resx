@@ -141,6 +141,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>vLLMなどのこれらを拒否するアップストリーム向けに、暗号化された推論ペイロードとencrypted_contentのヒントを削除します。</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>400 &amp; 429 (Bad Request &amp; Too Many Requests) でリトライ</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>429（リクエストが多すぎます）で再試行</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>5xx（サーバーエラー）で再試行</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>他の4xx（400および429を除く）でリトライ</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>同一バックエンドのリトライポリシー</value>

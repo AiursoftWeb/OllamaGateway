@@ -138,6 +138,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>移除加密推理负载及 encrypted_content 包含的提示，以兼容会拒绝这些内容的上游服务（如 vLLM）。</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>对 400 &amp; 429（请求错误 &amp; 请求过多）进行重试</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>在 429（请求过多）时重试</value>
   </data>
@@ -146,6 +149,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>在 5xx（服务器错误）时重试</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>对其他 4xx 错误重试（400 和 429 除外）</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>同一后端重试策略</value>

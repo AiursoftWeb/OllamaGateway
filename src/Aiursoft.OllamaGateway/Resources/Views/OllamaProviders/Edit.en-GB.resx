@@ -180,6 +180,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>Retry on 429 (Too Many Requests)</value>
   </data>
@@ -188,6 +191,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>Retry on 5xx (Server Errors)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Retry on other 4xx (except 400 &amp; 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Same-Backend Retry Policy</value>

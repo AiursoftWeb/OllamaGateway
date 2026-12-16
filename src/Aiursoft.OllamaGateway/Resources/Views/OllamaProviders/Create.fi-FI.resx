@@ -141,6 +141,9 @@
   <data name="Remove encrypted reasoning payloads and encrypted_content include hints for upstreams such as vLLM that reject them." xml:space="preserve">
     <value>Poista kryptatut päättelykuormat ja encrypted_content-kuviot ylävirtaisilta palvelimilta, kuten vLLM, jotka hylkäävät ne.</value>
   </data>
+  <data name="Retry on 400 &amp; 429 (Bad Request &amp; Too Many Requests)" xml:space="preserve">
+    <value>Yritä uudelleen 400- ja 429-virheissä (Bad Request &amp; Too Many Requests)</value>
+  </data>
   <data name="Retry on 429 (Too Many Requests)" xml:space="preserve">
     <value>Uusi yritys 429 (Liian monta pyyntöä)</value>
   </data>
@@ -149,6 +152,9 @@
   </data>
   <data name="Retry on 5xx (Server Errors)" xml:space="preserve">
     <value>Yritä uudelleen 5xx (palvelinvirheet)</value>
+  </data>
+  <data name="Retry on other 4xx (except 400 &amp; 429)" xml:space="preserve">
+    <value>Yritä uudelleen muilla 4xx-virheillä (paitsi 400 &amp; 429)</value>
   </data>
   <data name="Same-Backend Retry Policy" xml:space="preserve">
     <value>Saman taustapalvelimen uudelleenyrityskäytäntö</value>
