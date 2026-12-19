@@ -79,9 +79,9 @@
                     <div class="card-body d-flex flex-column">
                         <div class="d-flex align-items-start mb-2">
                             <span class="badge bg-primary-subtle text-primary me-2 mt-1" style="font-size: 0.7rem;">@Localizer["JOB"]</span>
-                            <h6 class="card-title mb-0 fw-semibold">@Localizer[job.Name ?? job.JobType.Name]</h6>
+                            <h6 class="card-title mb-0 fw-semibold">@(job.Name ?? job.JobType.Name)</h6>
                         </div>
-                        <p class="card-text text-muted small mb-3 flex-grow-1">@Localizer[job.Description ?? string.Empty]</p>
+                        <p class="card-text text-muted small mb-3 flex-grow-1">@(job.Description ?? string.Empty)</p>
                         <p class="card-text mb-3">
                             <span class="badge @(hasSchedule ? "bg-info-subtle text-info" : "bg-secondary-subtle text-secondary")" style="font-size: 0.75rem;">
                                 @scheduleText
@@ -156,7 +156,7 @@ else
                             {
                                 <tr>
                                     <td><code>@job.QueueName</code></td>
-                                    <td>@Localizer[job.JobName]</td>
+                                    <td>@job.JobName</td>
                                     <td>
                                         @switch (job.Status)
                                         {
