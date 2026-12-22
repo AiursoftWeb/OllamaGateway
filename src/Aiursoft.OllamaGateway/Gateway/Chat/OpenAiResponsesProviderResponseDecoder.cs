@@ -128,14 +128,47 @@ public sealed class OpenAiResponsesProviderResponseDecoder : IChatProviderRespon
                     completed = true;
                     break;
                 case "response.failed":
-                case "response.incomplete":
                     var failed = data["response"] ?? data;
+                    if (!started)
+                    {
+                        started = true;
+                        yield return ResponseStarted(failed);
+                    }
+                    if (failed["usage"] != null) yield return Usage(failed["usage"]!);
                     yield return new GatewayStreamError(
                         eventType,
                         ChatRequestDecoding.StringValue(
                             failed["error"]?["message"] ?? failed["incomplete_details"]?["reason"],
                             "The upstream response did not complete."));
                     yield return new GatewayResponseCompleted(GatewayFinishReason.Error);
+                    completed = true;
+                    break;
+                case "response.incomplete":
+                    var incomplete = data["response"] ?? data;
+                    if (!started)
+                    {
+                        started = true;
+                        yield return ResponseStarted(incomplete);
+                    }
+                    if (incomplete["usage"] != null) yield return Usage(incomplete["usage"]!);
+                    foreach (var index in startedTools)
+                    {
+                        if (completedTools.Add(index))
+                            yield return new GatewayToolCallCompleted(index);
+                    }
+                    if (MapFinishReason(incomplete, startedTools.Count > 0) == GatewayFinishReason.Length)
+                    {
+                        yield return new GatewayResponseCompleted(GatewayFinishReason.Length);
+                    }
+                    else
+                    {
+                        yield return new GatewayStreamError(
+                            eventType,
+                            ChatRequestDecoding.StringValue(
+                                incomplete["error"]?["message"] ?? incomplete["incomplete_details"]?["reason"],
+                                "The upstream response did not complete."));
+                        yield return new GatewayResponseCompleted(GatewayFinishReason.Error);
+                    }
                     completed = true;
                     break;
                 case "error":

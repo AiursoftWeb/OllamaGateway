@@ -47,12 +47,13 @@ public sealed class AnthropicChatRequestDecoder : IChatRequestDecoder
 
         var streaming = ChatRequestDecoding.BoolValue(root["stream"]) ?? false;
         var thinking = DecodeThinking(root["thinking"]);
+        var reasoningEffort = DecodeReasoningEffort(root);
         var mergedMessages = MergeSystemMessages(messages);
         var requiredCapabilities = ChatRequestCapabilities.Infer(
             streaming,
             mergedMessages,
             tools,
-            reasoningRequested: thinking == true);
+            reasoningRequested: thinking == true || !string.IsNullOrWhiteSpace(reasoningEffort));
         if (mergedMessages.SelectMany(message => message.Content).Any(part => part is GatewayOpaqueContent))
             requiredCapabilities |= GatewayCapability.AnthropicPassthrough;
         var preferredCapabilities = HasUntranslatedTopLevelFields(root)
@@ -66,7 +67,8 @@ public sealed class AnthropicChatRequestDecoder : IChatRequestDecoder
                 TopP: ChatRequestDecoding.DoubleValue(root["top_p"]),
                 TopK: ChatRequestDecoding.IntValue(root["top_k"]),
                 MaxTokens: ChatRequestDecoding.IntValue(root["max_tokens"]),
-                Thinking: thinking),
+                Thinking: thinking,
+                ReasoningEffort: reasoningEffort),
             tools,
             ChatProviderEncoding.DecodeAnthropicToolChoice(root["tool_choice"]),
             RequiredCapabilities: requiredCapabilities,
@@ -75,14 +77,23 @@ public sealed class AnthropicChatRequestDecoder : IChatRequestDecoder
         return new DecodedChatRequest(Dialect, request, root);
     }
 
+    private static string? DecodeReasoningEffort(JsonObject root)
+    {
+        var effort = ChatRequestDecoding.StringValue(root["output_config"]?["effort"], null!);
+        return string.IsNullOrWhiteSpace(effort) ? null : effort.Trim();
+    }
+
     private static bool HasUntranslatedTopLevelFields(JsonObject root)
     {
         var translated = new HashSet<string>(StringComparer.Ordinal)
         {
             "model", "messages", "system", "stream", "max_tokens", "temperature",
-            "top_p", "top_k", "thinking", "tools", "tool_choice"
+            "top_p", "top_k", "thinking", "tools", "tool_choice", "output_config"
         };
-        return root.Any(property => !translated.Contains(property.Key));
+        if (root.Any(property => !translated.Contains(property.Key))) return true;
+        if (root["output_config"] is JsonObject outputConfig)
+            return outputConfig.Any(property => !string.Equals(property.Key, "effort", StringComparison.Ordinal));
+        return root["output_config"] != null;
     }
 
     private static bool? DecodeThinking(JsonNode? node)

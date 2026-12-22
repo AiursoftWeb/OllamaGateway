@@ -456,6 +456,57 @@ public class ChatStreamingTranslationTests
         Assert.AreEqual("42", log.Log.Answer);
     }
 
+    [TestMethod]
+    public async Task OpenAiResponsesIncompleteMaxOutputTokens_ToAnthropicSse_EmitsMaxTokensStopReasonAndUsage()
+    {
+        const string sse =
+            "event: response.created\n" +
+            "data: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_inc\",\"model\":\"gemini-4-neon-high\"}}\n\n" +
+            "event: response.reasoning_summary_text.delta\n" +
+            "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"Evaluating command...\"}\n\n" +
+            "event: response.incomplete\n" +
+            "data: {\"type\":\"response.incomplete\",\"response\":{\"id\":\"resp_inc\",\"status\":\"incomplete\",\"incomplete_details\":{\"reason\":\"max_output_tokens\"},\"usage\":{\"input_tokens\":44431,\"output_tokens\":2112}}}\n\n";
+
+        await using var decodeSource = new MemoryStream(Encoding.UTF8.GetBytes(sse));
+        var events = new List<GatewayChatEvent>();
+        await foreach (var item in new OpenAiResponsesProviderResponseDecoder().DecodeAsync(decodeSource, true, CancellationToken.None))
+            events.Add(item);
+
+        Assert.AreEqual(0, events.OfType<GatewayStreamError>().Count(), "max_output_tokens truncation is not a stream error.");
+        var usage = events.OfType<GatewayUsageUpdated>().Single();
+        Assert.AreEqual(44431L, usage.PromptTokens);
+        Assert.AreEqual(2112L, usage.CompletionTokens);
+        Assert.AreEqual(GatewayFinishReason.Length, events.OfType<GatewayResponseCompleted>().Single().FinishReason);
+
+        await using var writeSource = new MemoryStream(Encoding.UTF8.GetBytes(sse));
+        var context = Context();
+        await new AnthropicChatClientResponseWriter().WriteTranslatedAsync(
+            new OpenAiResponsesProviderResponseDecoder().DecodeAsync(writeSource, true, CancellationToken.None),
+            Model(), true, context.Response, CancellationToken.None);
+
+        var output = await Body(context);
+        StringAssert.Contains(output, "\"stop_reason\":\"max_tokens\"");
+        StringAssert.Contains(output, "\"output_tokens\":2112");
+    }
+
+    [TestMethod]
+    public async Task OpenAiResponsesIncompleteNonLengthReason_StillEmitsStreamError()
+    {
+        const string sse =
+            "event: response.incomplete\n" +
+            "data: {\"type\":\"response.incomplete\",\"response\":{\"id\":\"resp_cf\",\"status\":\"incomplete\",\"incomplete_details\":{\"reason\":\"content_filter\"},\"usage\":{\"input_tokens\":10,\"output_tokens\":5}}}\n\n";
+
+        await using var source = new MemoryStream(Encoding.UTF8.GetBytes(sse));
+        var events = new List<GatewayChatEvent>();
+        await foreach (var item in new OpenAiResponsesProviderResponseDecoder().DecodeAsync(source, true, CancellationToken.None))
+            events.Add(item);
+
+        Assert.AreEqual(1, events.OfType<GatewayStreamError>().Count());
+        Assert.AreEqual("content_filter", events.OfType<GatewayStreamError>().Single().Message);
+        Assert.AreEqual(GatewayFinishReason.Error, events.OfType<GatewayResponseCompleted>().Single().FinishReason);
+        Assert.AreEqual(5L, events.OfType<GatewayUsageUpdated>().Single().CompletionTokens);
+    }
+
     private static DefaultHttpContext Context(bool summaryCompatibility = false)
     {
         var context = new DefaultHttpContext();

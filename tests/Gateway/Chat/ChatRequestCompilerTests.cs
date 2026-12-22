@@ -787,19 +787,104 @@ public class ChatRequestCompilerTests
             Assert.AreEqual("high", actual?.ToString());
         }
 
-        // When client explicitly specifies effort (e.g. Copilot CLI --effort=xhigh), it must be preserved.
-        if (source != ProtocolDialect.AnthropicMessages)
+        // When client explicitly specifies effort (e.g. Copilot CLI --effort=xhigh or Anthropic output_config.effort), it must be preserved.
+        var explicitRaw = source switch
         {
-            var explicitRaw = source switch
-            {
-                ProtocolDialect.OpenAiResponses => """{"model":"virtual","input":"hi","reasoning":{"effort":"xhigh"}}""",
-                ProtocolDialect.OllamaNative => """{"model":"virtual","messages":[{"role":"user","content":"hi"}],"think":"xhigh"}""",
-                _ => """{"model":"virtual","messages":[{"role":"user","content":"hi"}],"reasoning_effort":"xhigh"}"""
-            };
-            using var explicitReq = _compiler.CreateProviderRequest(_compiler.Decode(source, explicitRaw), Model(), backend);
+            ProtocolDialect.OpenAiResponses => """{"model":"virtual","input":"hi","reasoning":{"effort":"xhigh"}}""",
+            ProtocolDialect.OllamaNative => """{"model":"virtual","messages":[{"role":"user","content":"hi"}],"think":"xhigh"}""",
+            ProtocolDialect.AnthropicMessages => """{"model":"virtual","messages":[{"role":"user","content":"hi"}],"output_config":{"effort":"xhigh"}}""",
+            _ => """{"model":"virtual","messages":[{"role":"user","content":"hi"}],"reasoning_effort":"xhigh"}"""
+        };
+        using (var explicitReq = _compiler.CreateProviderRequest(_compiler.Decode(source, explicitRaw), Model(), backend))
+        {
             var body = JsonNode.Parse(await explicitReq.Content!.ReadAsStringAsync())!;
             var actual = target == BackendProtocol.OpenAiResponses ? body["reasoning"]?["effort"] : body["reasoning_effort"];
             Assert.AreEqual("xhigh", actual?.ToString());
+        }
+    }
+
+    [TestMethod]
+    [DataRow(BackendProtocol.OpenAiResponses)]
+    [DataRow(BackendProtocol.OpenAiChatCompletions)]
+    [DataRow(BackendProtocol.OllamaNative)]
+    public async Task AnthropicOutputConfigEffort_TranslatesAndRespectsBackendOverrideModes(BackendProtocol target)
+    {
+        const string raw = """{"model":"virtual","max_tokens":2112,"thinking":{"type":"adaptive"},"output_config":{"effort":"low"},"messages":[{"role":"user","content":"classify"}]}""";
+        var decoded = _compiler.Decode(ProtocolDialect.AnthropicMessages, raw);
+
+        Assert.AreEqual("low", decoded.Request.Options.ReasoningEffort);
+        Assert.AreEqual(GatewayCapability.None, decoded.Request.PreferredCapabilities);
+
+        var withExtraOutputConfig = _compiler.Decode(
+            ProtocolDialect.AnthropicMessages,
+            """{"model":"virtual","max_tokens":2112,"output_config":{"effort":"low","task_budget":{"type":"tokens","total":64000}},"messages":[{"role":"user","content":"classify"}]}""");
+        Assert.AreEqual("low", withExtraOutputConfig.Request.Options.ReasoningEffort);
+        Assert.IsTrue(withExtraOutputConfig.Request.PreferredCapabilities.HasFlag(GatewayCapability.AnthropicPassthrough));
+
+        var backend = Backend(target == BackendProtocol.OllamaNative ? ProviderType.Ollama : ProviderType.OpenAI, "physical");
+        backend.Protocol = target;
+
+        // Without backend override, Anthropic effort is forwarded to the target protocol.
+        using (var directReq = _compiler.CreateProviderRequest(decoded, Model(), backend))
+        {
+            var body = JsonNode.Parse(await directReq.Content!.ReadAsStringAsync())!;
+            var actual = target switch
+            {
+                BackendProtocol.OpenAiResponses => body["reasoning"]?["effort"]?.ToString(),
+                BackendProtocol.OpenAiChatCompletions => body["reasoning_effort"]?.ToString(),
+                _ => body["think"]?.ToString()
+            };
+            Assert.AreEqual("low", actual);
+        }
+
+        if (target == BackendProtocol.OllamaNative) return;
+
+        // DefaultWhenUnset preserves Anthropic's explicit low effort instead of injecting backend default "high".
+        backend.ReasoningEffortOverride = "high";
+        backend.ReasoningEffortMode = ReasoningEffortOverrideMode.DefaultWhenUnset;
+        using (var defaultReq = _compiler.CreateProviderRequest(decoded, Model(), backend))
+        {
+            var body = JsonNode.Parse(await defaultReq.Content!.ReadAsStringAsync())!;
+            var actual = target == BackendProtocol.OpenAiResponses ? body["reasoning"]?["effort"]?.ToString() : body["reasoning_effort"]?.ToString();
+            Assert.AreEqual("low", actual);
+        }
+
+        // ForceOverride continues to override client effort as designed.
+        backend.ReasoningEffortMode = ReasoningEffortOverrideMode.ForceOverride;
+        using (var forcedReq = _compiler.CreateProviderRequest(decoded, Model(), backend))
+        {
+            var body = JsonNode.Parse(await forcedReq.Content!.ReadAsStringAsync())!;
+            var actual = target == BackendProtocol.OpenAiResponses ? body["reasoning"]?["effort"]?.ToString() : body["reasoning_effort"]?.ToString();
+            Assert.AreEqual("high", actual);
+        }
+    }
+
+    [TestMethod]
+    [DataRow(BackendProtocol.OpenAiResponses)]
+    [DataRow(BackendProtocol.OpenAiChatCompletions)]
+    public async Task AnthropicThinkingDisabled_DefaultWhenUnsetDoesNotInjectDefaultEffort_WhileForceOverrideStillOverrides(BackendProtocol target)
+    {
+        const string raw = """{"model":"virtual","max_tokens":2112,"thinking":{"type":"disabled"},"messages":[{"role":"user","content":"classify"}]}""";
+        var decoded = _compiler.Decode(ProtocolDialect.AnthropicMessages, raw);
+
+        var backend = Backend(ProviderType.OpenAI, "physical");
+        backend.Protocol = target;
+        backend.ReasoningEffortOverride = "high";
+        backend.ReasoningEffortMode = ReasoningEffortOverrideMode.DefaultWhenUnset;
+
+        using (var defaultReq = _compiler.CreateProviderRequest(decoded, Model(), backend))
+        {
+            var body = JsonNode.Parse(await defaultReq.Content!.ReadAsStringAsync())!;
+            var actual = target == BackendProtocol.OpenAiResponses ? body["reasoning"]?["effort"] : body["reasoning_effort"];
+            Assert.IsNull(actual, body.ToJsonString());
+        }
+
+        backend.ReasoningEffortMode = ReasoningEffortOverrideMode.ForceOverride;
+        using (var forcedReq = _compiler.CreateProviderRequest(decoded, Model(), backend))
+        {
+            var body = JsonNode.Parse(await forcedReq.Content!.ReadAsStringAsync())!;
+            var actual = target == BackendProtocol.OpenAiResponses ? body["reasoning"]?["effort"]?.ToString() : body["reasoning_effort"]?.ToString();
+            Assert.AreEqual("high", actual);
         }
     }
 
