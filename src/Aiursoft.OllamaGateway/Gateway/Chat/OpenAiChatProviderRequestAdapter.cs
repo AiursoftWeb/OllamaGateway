@@ -34,7 +34,7 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
         else
             ApplyOptions(body, decoded.Request.Options, virtualModel);
 
-        ApplyReasoningEffort(body, backend);
+        ApplyReasoningEffort(body, decoded.Request.Options, backend);
 
         if (backend.OpenAiThinkOverride.HasValue)
         {
@@ -53,13 +53,13 @@ public sealed class OpenAiChatProviderRequestAdapter : IChatProviderRequestAdapt
         };
     }
 
-    private static void ApplyReasoningEffort(JsonObject body, VirtualModelBackend backend)
+    private static void ApplyReasoningEffort(JsonObject body, GatewayChatOptions options, VirtualModelBackend backend)
     {
         if (string.IsNullOrWhiteSpace(backend.ReasoningEffortOverride)) return;
 
         if (backend.ReasoningEffortMode == ReasoningEffortOverrideMode.DefaultWhenUnset)
         {
-            if (!HasClientReasoningEffort(body))
+            if (options.Thinking != false && !HasClientReasoningEffort(body))
                 body["reasoning_effort"] = backend.ReasoningEffortOverride;
             return;
         }

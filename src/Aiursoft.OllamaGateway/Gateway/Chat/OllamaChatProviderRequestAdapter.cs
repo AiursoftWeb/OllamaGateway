@@ -83,12 +83,14 @@ public sealed class OllamaChatProviderRequestAdapter : IChatProviderRequestAdapt
             body["think"] = backend.OllamaThinkOverride.Value;
         else if (!body.ContainsKey("think"))
         {
-            if (options.Thinking.HasValue)
-                body["think"] = options.Thinking.Value;
+            if (options.Thinking == false)
+                body["think"] = false;
             else if (!string.IsNullOrWhiteSpace(options.ReasoningEffort))
                 body["think"] = string.Equals(options.ReasoningEffort, "none", StringComparison.OrdinalIgnoreCase)
                     ? JsonValue.Create(false)
                     : JsonValue.Create(options.ReasoningEffort);
+            else if (options.Thinking == true)
+                body["think"] = true;
         }
 
         if (!string.IsNullOrWhiteSpace(options.StructuredOutputJson))
