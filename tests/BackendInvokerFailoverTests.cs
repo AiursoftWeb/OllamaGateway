@@ -1012,7 +1012,7 @@ public sealed class BackendInvokerFailoverTests : TestBase
             clock);
 
         var hostsHit = new List<string>();
-        const string badRequestBody = """{"error":{"code":400,"message":"The input token count exceeds the maximum number of tokens allowed (1048576).","status":"INVALID_ARGUMENT"}}""";
+        const string badRequestBody = """{"error":{"code":400,"message":"Invalid argument: unsupported parameter 'foo'.","status":"INVALID_ARGUMENT"}}""";
         MockUpstreamState.Handler = (request, _) =>
         {
             hostsHit.Add(request.RequestUri!.Host);
@@ -1658,5 +1658,252 @@ public sealed class BackendInvokerFailoverTests : TestBase
     {
         var invoker = GetService<IBackendInvoker>();
         Assert.IsInstanceOfType<BackendInvoker>(invoker);
+    }
+
+    [TestMethod]
+    public async Task ContextLengthExceeded400_IfBusyFallback_FailsOverToLongerContextTierWithoutBan()
+    {
+        var (vm, tier1, tier2, _) = CreateIfBusyFallbackModel(maxRetries: 3);
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor);
+
+        const string vllmTooLongBody = """{"error":{"message":"This model's maximum context length is 16384 tokens. However, your prompt contains at least 16385 input tokens, which exceeds this limit even without any output tokens.","type":"BadRequestError","code":400}}""";
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            if (request.RequestUri.Host == "tier1-3090.test")
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest)
+                {
+                    Content = new StringContent(vllmTooLongBody, Encoding.UTF8, "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"choices":[{"message":{"content":"ok"}}]}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(tier2.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(new[] { "tier1-3090.test", "tier2-gx10.test" }, hostsHit);
+            Assert.IsNull(selector.GetBanUntil(tier1.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+            Assert.AreEqual(0, limiter.GetActiveCount(tier1.ProviderId));
+            Assert.AreEqual(1, limiter.GetActiveCount(tier2.ProviderId));
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task ContextLengthExceeded400_WhenAllBackendsExceed_DoesNotWrapAroundAndReturnsIntact400()
+    {
+        var (vm, tier1, tier2, tier3) = CreateIfBusyFallbackModel(maxRetries: 5);
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor);
+
+        const string tier3TooLongBody = """{"error":{"code":400,"message":"The input token count exceeds the maximum number of tokens allowed (1048576).","status":"INVALID_ARGUMENT"}}""";
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            var body = request.RequestUri.Host == "tier3-cloud.test"
+                ? tier3TooLongBody
+                : """{"error":{"message":"This model's maximum context length is 16384 tokens.","code":"context_length_exceeded"}}""";
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest)
+            {
+                Content = new StringContent(body, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                tier1,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/chat/completions"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.BadRequest, result.Response.StatusCode);
+            Assert.AreEqual(tier3.Id, result.Backend.Id);
+            Assert.AreEqual(tier3TooLongBody, await result.Response.Content.ReadAsStringAsync());
+            CollectionAssert.AreEqual(new[] { "tier1-3090.test", "tier2-gx10.test", "tier3-cloud.test" }, hostsHit);
+            Assert.IsNull(selector.GetBanUntil(tier1.Id));
+            Assert.IsNull(selector.GetBanUntil(tier2.Id));
+            Assert.IsNull(selector.GetBanUntil(tier3.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    [DataRow(HttpStatusCode.BadRequest)]
+    [DataRow(HttpStatusCode.RequestEntityTooLarge)]
+    [DataRow(HttpStatusCode.UnprocessableEntity)]
+    public async Task ContextLengthExceeded_SkipsSameBackendRetryAndFailsOverImmediately(HttpStatusCode statusCode)
+    {
+        var (vm, primary, fallback) = CreatePriorityFallbackModel();
+        primary.Provider!.RetryOn400And429 = true;
+        primary.Provider.RetryOnOther4xx = true;
+        var selector = new ModelSelector();
+        var limiter = new ProviderConcurrencyLimiter();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            limiter,
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            if (request.RequestUri.Host == "codex-primary.test")
+            {
+                return Task.FromResult(new HttpResponseMessage(statusCode)
+                {
+                    Content = new StringContent("""{"error":{"type":"invalid_request_error","message":"prompt is too long: 210000 tokens > 200000 maximum"}}""", Encoding.UTF8, "application/json")
+                });
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"id":"resp_fallback","status":"completed"}""", Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.OK, result.Response.StatusCode);
+            Assert.AreEqual(fallback.Id, result.Backend.Id);
+            CollectionAssert.AreEqual(new[] { "codex-primary.test", "dgx-fallback.test" }, hostsHit);
+            Assert.IsEmpty(clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+            Assert.AreEqual(0, monitor.Snapshot([]).SingleOrDefault()?.FailuresInTenMinutes ?? 0);
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    public async Task ContextLengthExceeded400_SingleBackendWithRetryOn400_DoesNotRetrySameBackend()
+    {
+        var (vm, primary, fallback) = CreatePriorityFallbackModel();
+        vm.VirtualModelBackends.Remove(fallback);
+        primary.Provider!.RetryOn400And429 = true;
+        var selector = new ModelSelector();
+        var monitor = new BackendMonitor(TimeProvider.System);
+        var clock = new ImmediateDelayTimeProvider();
+        var invoker = new BackendInvoker(
+            GetService<IHttpClientFactory>(),
+            selector,
+            new BackendCapabilityPlanner(),
+            new ProviderConcurrencyLimiter(),
+            GetService<GatewayRequestTracker>(),
+            NullLogger<BackendInvoker>.Instance,
+            monitor,
+            clock);
+
+        const string tooLongBody = """{"error":{"message":"Your input exceeds the context window of this model.","code":"context_length_exceeded"}}""";
+        var hostsHit = new List<string>();
+        MockUpstreamState.Handler = (request, _) =>
+        {
+            hostsHit.Add(request.RequestUri!.Host);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest)
+            {
+                Content = new StringContent(tooLongBody, Encoding.UTF8, "application/json")
+            });
+        };
+
+        try
+        {
+            await using var result = await invoker.SendAsync(
+                vm,
+                primary,
+                GatewayCapability.ChatCompletion,
+                b => new HttpRequestMessage(HttpMethod.Post, $"{b.Provider!.BaseUrl}/v1/responses"),
+                CancellationToken.None);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(HttpStatusCode.BadRequest, result.Response.StatusCode);
+            Assert.AreEqual(primary.Id, result.Backend.Id);
+            Assert.AreEqual(tooLongBody, await result.Response.Content.ReadAsStringAsync());
+            CollectionAssert.AreEqual(new[] { "codex-primary.test" }, hostsHit);
+            Assert.IsEmpty(clock.RecordedDelays);
+            Assert.IsNull(selector.GetBanUntil(primary.Id));
+        }
+        finally
+        {
+            MockUpstreamState.Reset();
+        }
+    }
+
+    [TestMethod]
+    [DataRow("""{"error":{"message":"This model's maximum context length is 16384 tokens. However, your prompt contains at least 16385 input tokens."}}""", true)]
+    [DataRow("""{"error":{"code":"context_length_exceeded","message":"Your input exceeds the context window of this model."}}""", true)]
+    [DataRow("""{"type":"error","error":{"type":"invalid_request_error","message":"prompt is too long: 210000 tokens > 200000 maximum"}}""", true)]
+    [DataRow("""{"error":{"code":400,"message":"The input token count exceeds the maximum number of tokens allowed (1048576).","status":"INVALID_ARGUMENT"}}""", true)]
+    [DataRow("""{"error":{"type":"exceed_context_size_error","message":"the request exceeds the available context size"}}""", true)]
+    [DataRow("""{"error":{"message":"Input length 20000 exceeds max_model_len 16384"}}""", true)]
+    [DataRow("""{"error":{"message":"Invalid parameter: max_tokens must be positive."}}""", false)]
+    [DataRow("""{"error":{"code":"invalid_request_error","message":"temperature must be between 0 and 2"}}""", false)]
+    [DataRow("""{"error":"invalid_request"}""", false)]
+    [DataRow("", false)]
+    public void IsContextLengthExceededError_ClassifiesErrorBodiesAccurately(string body, bool expected)
+    {
+        Assert.AreEqual(expected, BackendInvoker.IsContextLengthExceededError(body));
     }
 }
