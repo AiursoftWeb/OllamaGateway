@@ -18,6 +18,27 @@ public class BackendInvoker(
 {
     private const long MaxRetryMetadataBodyBytes = 65536;
 
+    private static readonly string[] ContextLengthExceededIndicators =
+    [
+        "context_length_exceeded",
+        "exceed_context_size_error",
+        "maximum context length",
+        "context length exceeded",
+        "context window exceeded",
+        "exceeds the context window",
+        "exceeds the context length",
+        "exceeds context length",
+        "exceeds the available context size",
+        "longer than the model's context length",
+        "exceeds the maximum number of tokens",
+        "input token count exceeds",
+        "prompt is too long",
+        "input is too long",
+        "maximum prompt length",
+        "prompt length exceeds",
+        "max_model_len"
+    ];
+
     private static readonly TimeSpan[] SameBackendRetryDelays =
     [
         TimeSpan.FromSeconds(1),
@@ -41,12 +62,15 @@ public class BackendInvoker(
 
         var attemptedBackendIds = new HashSet<int>();
 
-        VirtualModelBackend? SelectNextBackend()
-        {
-            var next = modelSelector.SelectBackend(
+        VirtualModelBackend? SelectNextUntriedBackend() =>
+            modelSelector.SelectBackend(
                 virtualModel,
                 candidate => SupportsRequired(candidate) &&
                              !attemptedBackendIds.Contains(candidate.Id));
+
+        VirtualModelBackend? SelectNextBackend()
+        {
+            var next = SelectNextUntriedBackend();
             if (next != null)
                 return next;
 
@@ -233,6 +257,49 @@ public class BackendInvoker(
                 }
 
                 var statusCode = (int)response.StatusCode;
+                if (statusCode is 400 or 413 or 422 && i < virtualModel.MaxRetries - 1)
+                {
+                    var hasUntriedCandidate = virtualModel.VirtualModelBackends.Any(candidate =>
+                        candidate.Enabled &&
+                        (candidate.IsHealthy || candidate.IsReady) &&
+                        candidate.Provider != null &&
+                        SupportsRequired(candidate) &&
+                        !attemptedBackendIds.Contains(candidate.Id));
+                    var wouldRetrySameBackend = ShouldRetrySameBackend(backend.Provider, statusCode);
+                    if ((hasUntriedCandidate || wouldRetrySameBackend) &&
+                        await IsContextLengthExceededResponseAsync(response, clientCancellation, cts.Token))
+                    {
+                        // The backend is healthy; this prompt simply exceeds its context window.
+                        // Never ban or record a monitoring failure, and never retry the same backend.
+                        modelSelector.ReportSuccess(backend.Id);
+                        var nextUntried = SelectNextUntriedBackend();
+                        if (nextUntried?.Provider != null)
+                        {
+                            logger.LogInformation(
+                                "Backend {BackendId} ({Provider}/{Model}) attempt {Attempt} returned {StatusCode} (context length exceeded); failing over virtual model {VirtualModel} to backend {NextBackendId} ({NextProvider}/{NextModel})",
+                                backend.Id,
+                                backend.Provider.Name,
+                                backend.UnderlyingModelName,
+                                i + 1,
+                                statusCode,
+                                virtualModel.Name,
+                                nextUntried.Id,
+                                nextUntried.Provider.Name,
+                                nextUntried.UnderlyingModelName);
+
+                            requestTracker.AttemptFailed();
+                            requestTracker.EndBackendAttempt();
+                            await concurrencySlot.DisposeAsync();
+                            concurrencySlot = null;
+                            response.Dispose();
+                            backend = nextUntried;
+                            continue;
+                        }
+
+                        return new BackendInvocationResult(response, backend, concurrencySlot);
+                    }
+                }
+
                 if (ShouldRetrySameBackend(backend.Provider, statusCode) && i < virtualModel.MaxRetries - 1)
                 {
                     var delay = SameBackendRetryDelays[
@@ -397,6 +464,95 @@ public class BackendInvoker(
         }
 
         return retryAfter;
+    }
+
+    private static async Task<bool> IsContextLengthExceededResponseAsync(
+        HttpResponseMessage response,
+        CancellationToken clientCancellation,
+        CancellationToken requestCancellation)
+    {
+        if (response.Content.Headers.ContentLength is > MaxRetryMetadataBodyBytes)
+            return false;
+
+        try
+        {
+            await response.Content.LoadIntoBufferAsync(MaxRetryMetadataBodyBytes, requestCancellation);
+            var body = await response.Content.ReadAsStringAsync(requestCancellation);
+            return IsContextLengthExceededError(body);
+        }
+        catch (OperationCanceledException) when (clientCancellation.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch
+        {
+            // Ignore malformed, unreadable, or oversized error payloads.
+            return false;
+        }
+    }
+
+    public static bool IsContextLengthExceededError(string? body)
+    {
+        if (string.IsNullOrWhiteSpace(body))
+            return false;
+
+        var candidateText = ExtractErrorTextForClassification(body);
+        if (string.IsNullOrWhiteSpace(candidateText))
+            return false;
+
+        foreach (var indicator in ContextLengthExceededIndicators)
+        {
+            if (candidateText.Contains(indicator, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+
+        return false;
+    }
+
+    private static string ExtractErrorTextForClassification(string body)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
+                return body;
+
+            var parts = new List<string>(6);
+            CollectErrorFields(root, parts);
+            if (root.TryGetProperty("error", out var errorElement))
+            {
+                if (errorElement.ValueKind == JsonValueKind.String)
+                {
+                    var text = errorElement.GetString();
+                    if (!string.IsNullOrWhiteSpace(text))
+                        parts.Add(text);
+                }
+                else if (errorElement.ValueKind == JsonValueKind.Object)
+                {
+                    CollectErrorFields(errorElement, parts);
+                }
+            }
+
+            return parts.Count > 0 ? string.Join(' ', parts) : body;
+        }
+        catch
+        {
+            return body;
+        }
+    }
+
+    private static void CollectErrorFields(JsonElement obj, List<string> parts)
+    {
+        foreach (var propertyName in new[] { "code", "type", "message", "detail" })
+        {
+            if (obj.TryGetProperty(propertyName, out var prop) && prop.ValueKind == JsonValueKind.String)
+            {
+                var value = prop.GetString();
+                if (!string.IsNullOrWhiteSpace(value))
+                    parts.Add(value);
+            }
+        }
     }
 
     public static bool ShouldRetrySameBackend(OllamaProvider provider, int statusCode) =>
