@@ -76,7 +76,7 @@
     <value>&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → канонический IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. Завершения/фрагменты чата декодируются и выводятся как JSON Responses/типизированный SSE.</value>
   </data>
   <data name="&lt;code&gt;chat_template_kwargs.enable_thinking&lt;/code&gt; has no Responses mapping. Chat-only controls prefer a Chat backend and are omitted on fallback. Responses annotations, citations, and noncanonical output Items cannot be reconstructed in a Chat Completion response." xml:space="preserve">
-    <value>&lt;code&gt;chat_template_kwargs.enable_thinking&lt;/code&gt; не имеет соответствия в Responses. Параметры, специфичные для Chat, предпочтительно обрабатывать Chat-бэкендом и пропускаются при откате. Анотации, цитирования и неканонические элементы вывода Responses не могут быть восстановлены в ответе Chat Completion.</value>
+    <value>&lt;code&gt;chat_template_kwargs.enable_thinking&lt;/code&gt; не имеет соответствия в Responses. Параметры, специфичные для Chat, предпочтительно обрабатывать Chat-бэкендом и пропускаются при откате. Аннотации, цитирования и неканонические элементы вывода Responses не могут быть восстановлены в ответе Chat Completion.</value>
   </data>
   <data name="&lt;code&gt;images[]&lt;/code&gt; → OpenAI &lt;code&gt;image_url&lt;/code&gt; data parts; &lt;code&gt;num_predict&lt;/code&gt; → &lt;code&gt;max_tokens&lt;/code&gt;; &lt;code&gt;think&lt;/code&gt; → &lt;code&gt;chat_template_kwargs.enable_thinking&lt;/code&gt;; Ollama tool calls and responses are rebuilt as OpenAI tools and back again." xml:space="preserve">
     <value>&lt;code&gt;images[]&lt;/code&gt; → части данных OpenAI &lt;code&gt;image_url&lt;/code&gt;; &lt;code&gt;num_predict&lt;/code&gt; → &lt;code&gt;max_tokens&lt;/code&gt;; &lt;code&gt;think&lt;/code&gt; → &lt;code&gt;chat_template_kwargs.enable_thinking&lt;/code&gt;; вызовы инструментов и ответы Ollama перестраиваются как инструменты OpenAI и обратно.</value>
@@ -88,7 +88,7 @@
     <value>&lt;code&gt;previous_response_id&lt;/code&gt;, &lt;code&gt;conversation&lt;/code&gt;, &lt;code&gt;background&lt;/code&gt; и &lt;code&gt;store&lt;/code&gt; сохраняют свою нативную семантику Responses. Это не является прозрачным на уровне байтов, так как JSON может быть повторно сериализован.</value>
   </data>
   <data name="&lt;code&gt;previous_response_id&lt;/code&gt;, &lt;code&gt;conversation&lt;/code&gt;, &lt;code&gt;store:true&lt;/code&gt;, &lt;code&gt;background:true&lt;/code&gt;, native tools, and unknown Items require a Responses backend. Stateless representable requests fall back to translation." xml:space="preserve">
-    <value>&lt;code&gt;previous_response_id&lt;/code&gt;, &lt;code&gt;conversation&lt;/code&gt;, &lt;code&gt;store:true&lt;/code&gt;, &lt;code&gt;background:true&lt;/code&gt;, встроенные инструменты и неизвестные элементы требуют бэкенда Responses. Бессостоятельные запросы, поддающиеся представлению, обрабатываются через перевод.</value>
+    <value>&lt;code&gt;previous_response_id&lt;/code&gt;, &lt;code&gt;conversation&lt;/code&gt;, &lt;code&gt;store:true&lt;/code&gt;, &lt;code&gt;background:true&lt;/code&gt;, встроенные инструменты и неизвестные элементы требуют бэкенда Responses. Запросы без сохранения состояния, поддающиеся представлению, обрабатываются через перевод.</value>
   </data>
   <data name="&lt;code&gt;temperature&lt;/code&gt;, &lt;code&gt;top_p&lt;/code&gt;, &lt;code&gt;top_k&lt;/code&gt;, &lt;code&gt;num_predict&lt;/code&gt;, &lt;code&gt;num_ctx&lt;/code&gt;, &lt;code&gt;repeat_penalty&lt;/code&gt;, and &lt;code&gt;think&lt;/code&gt; are hard-overridden when configured." xml:space="preserve">
     <value>&lt;code&gt;temperature&lt;/code&gt;, &lt;code&gt;top_p&lt;/code&gt;, &lt;code&gt;top_k&lt;/code&gt;, &lt;code&gt;num_predict&lt;/code&gt;, &lt;code&gt;num_ctx&lt;/code&gt;, &lt;code&gt;repeat_penalty&lt;/code&gt; и &lt;code&gt;think&lt;/code&gt; принудительно переопределяются при наличии конфигурации.</value>
@@ -1591,4 +1591,7 @@
     <value>→ совместимый с OpenAI провайдер</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>Ускорьте свой нативный {0}</value>
+  </data>
 </root>

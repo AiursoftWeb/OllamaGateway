@@ -55,7 +55,7 @@
     <value>&lt;code&gt;OllamaChatRequestDecoder&lt;/code&gt; → &lt;code&gt;GatewayChatRequest&lt;/code&gt; → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. La respuesta se invierte a través de &lt;code&gt;OpenAiChatProviderResponseDecoder&lt;/code&gt; y &lt;code&gt;OllamaChatClientResponseWriter&lt;/code&gt;.</value>
   </data>
   <data name="&lt;code&gt;OllamaChatRequestDecoder&lt;/code&gt; → canonical messages/items → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;. Typed Responses Items/events are decoded and rebuilt as Ollama JSON/NDJSON." xml:space="preserve">
-    <value>&lt;code&gt;OllamaChatRequestDecoder&lt;/code&gt; → mensajes/elementos canónicos → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;. Los elementos/elementos tipados de Responses se decodifican y se reconstruyen como JSON/NDJSON de Ollama.</value>
+    <value>&lt;code&gt;OllamaChatRequestDecoder&lt;/code&gt; → mensajes/elementos canónicos → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;. Los elementos/eventos tipados de Responses se decodifican y se reconstruyen como JSON/NDJSON de Ollama.</value>
   </data>
   <data name="&lt;code&gt;OpenAiChatRequestDecoder&lt;/code&gt; inspects capabilities; the provider adapter clones the source JSON; &lt;code&gt;OpenAiChatWireResponseWriter&lt;/code&gt; forwards Chat JSON/SSE while observing text, reasoning, tools, and usage." xml:space="preserve">
     <value>&lt;code&gt;OpenAiChatRequestDecoder&lt;/code&gt; inspecciona las capacidades; el adaptador del proveedor clona el JSON de origen; &lt;code&gt;OpenAiChatWireResponseWriter&lt;/code&gt; reenvía el Chat JSON/SSE mientras observa el texto, el razonamiento, las herramientas y el uso.</value>
@@ -280,7 +280,7 @@
     <value>Tutoriales bilingües</value>
   </data>
   <data name="Blend multiple models from entirely different providers into a single virtual model. Mix Ollama backends with OpenAI-compatible services — your clients see one unified endpoint while the gateway handles all routing and translation behind the scenes." xml:space="preserve">
-    <value>Combina múltiples modelos de proveedores completamente distintos en un único modelo virtual. Mezcla backends de Ollama con servicios compatibles con OpenAPI — tus clientes ven un único punto de conexión unificado mientras el gateway gestiona todo el enrutamiento y la traducción en segundo plano.</value>
+    <value>Combina múltiples modelos de proveedores completamente distintos en un único modelo virtual. Mezcla backends de Ollama con servicios compatibles con OpenAI — tus clientes ven un único punto de conexión unificado mientras el gateway gestiona todo el enrutamiento y la traducción en segundo plano.</value>
   </data>
   <data name="Build once, run anywhere. Fully containerized architecture." xml:space="preserve">
     <value>Construye una vez, ejecuta en cualquier lugar. Arquitectura completamente contenerizada.</value>
@@ -700,7 +700,7 @@
     <value>Incluye documentación extensa y ejemplos prácticos para que puedas empezar rápidamente.</value>
   </data>
   <data name="Input Items → Chat &lt;code&gt;messages&lt;/code&gt;; instructions → system message; Responses function tool/choice shapes → Chat wrappers; &lt;code&gt;max_output_tokens&lt;/code&gt; → &lt;code&gt;max_tokens&lt;/code&gt;; &lt;code&gt;reasoning.effort&lt;/code&gt; → &lt;code&gt;reasoning_effort&lt;/code&gt;; &lt;code&gt;text.format&lt;/code&gt; → &lt;code&gt;response_format&lt;/code&gt;." xml:space="preserve">
-    <value>Items de entrada → mensajes de Chat; instrucciones → mensaje de sistema; formas de herramienta/elección de funciones de Responses → envoltorios de Chat; &lt;code&gt;max_output_tokens&lt;/code&gt; → &lt;code&gt;max_tokens&lt;/code&gt;; &lt;code&gt;reasoning.effort&lt;/code&gt; → &lt;code&gt;reasoning_effort&lt;/code&gt;; &lt;code&gt;text.format&lt;/code&gt; → &lt;code&gt;response_format&lt;/code&gt;.</value>
+    <value>Items de entrada → &lt;code&gt;messages&lt;/code&gt; de Chat; instrucciones → mensaje de sistema; formas de herramienta/elección de funciones de Responses → envoltorios de Chat; &lt;code&gt;max_output_tokens&lt;/code&gt; → &lt;code&gt;max_tokens&lt;/code&gt;; &lt;code&gt;reasoning.effort&lt;/code&gt; → &lt;code&gt;reasoning_effort&lt;/code&gt;; &lt;code&gt;text.format&lt;/code&gt; → &lt;code&gt;response_format&lt;/code&gt;.</value>
   </data>
   <data name="Inspect one translation route at a time." xml:space="preserve">
     <value>Inspeccione una ruta de traducción a la vez.</value>
@@ -1105,7 +1105,7 @@
     <value>Paso directo</value>
   </data>
   <data name="Perfect for Agent Deployment" xml:space="preserve">
-    <value>Perfect para el despliegue de agentes</value>
+    <value>Perfecto para el despliegue de agentes</value>
   </data>
   <data name="Periodically pings underlying models to ensure they stay loaded in memory for instant response times." xml:space="preserve">
     <value>Pings periódicamente los modelos subyacentes para asegurar que permanezcan cargados en memoria y así garantizar tiempos de respuesta instantáneos.</value>
@@ -1402,7 +1402,7 @@
     <value>Este es un proyecto plantilla, donde comenzamos el viaje...</value>
   </data>
   <data name="Tiered Fallback" xml:space="preserve">
-    <value>Fallo en escalera</value>
+    <value>Respaldo por niveles</value>
   </data>
   <data name="Timezone-aware fields" xml:space="preserve">
     <value>Campos sensibles a la zona horaria</value>
@@ -1591,4 +1591,7 @@
     <value>→ Proveedor compatible con OpenAI</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>Potencia tu {0} nativo</value>
+  </data>
 </root>

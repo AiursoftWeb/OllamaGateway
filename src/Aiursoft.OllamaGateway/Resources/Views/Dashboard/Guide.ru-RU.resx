@@ -169,7 +169,7 @@
     <value>Текущее значение</value>
   </data>
   <data name="Dashboard Plane" xml:space="preserve">
-    <value>Планшет панели управления</value>
+    <value>Плоскость панели управления</value>
   </data>
   <data name="Dashboard totals are DB-backed, with nominal ≤ 3 minute lag" xml:space="preserve">
     <value>Суммарные показатели панели основаны на данных БД с номинальной задержкой ≤ 3 минут</value>
@@ -193,7 +193,7 @@
     <value>Модель чата по умолчанию не найдена!</value>
   </data>
   <data name="Default chat model is unavailable" xml:space="preserve">
-    <value>Помощь по умолчанию недоступна</value>
+    <value>Модель чата по умолчанию недоступна</value>
   </data>
   <data name="Default virtual model" xml:space="preserve">
     <value>Виртуальная модель по умолчанию</value>
@@ -376,7 +376,7 @@
     <value>Время загрузки модели (холодный запуск на GPU)</value>
   </data>
   <data name="NON-BLOCKING HOT PATH" xml:space="preserve">
-    <value>НЕБЛОКИРУЮЩАЯ ГОРЯЧАЯ ПУТЬ</value>
+    <value>НЕБЛОКИРУЮЩИЙ ГОРЯЧИЙ ПУТЬ</value>
   </data>
   <data name="Native Ollama only. A non-Ollama selected backend returns HTTP 501." xml:space="preserve">
     <value>Только нативный Ollama. Выбранный бэкенд, не являющийся Ollama, возвращает HTTP 501.</value>
@@ -766,4 +766,7 @@
     <value>{0} с</value>
   </data>
 
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>Настроенная модель по умолчанию {0} не соответствует ни одной виртуальной модели чата в базе данных. Запросы без явного указания модели не могут быть обработаны.</value>
+  </data>
 </root>

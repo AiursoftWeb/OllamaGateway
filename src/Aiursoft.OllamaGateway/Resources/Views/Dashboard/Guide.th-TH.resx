@@ -106,7 +106,7 @@
     <value>การตอบกลับจากแบ็กเอนด์</value>
   </data>
   <data name="Backends" xml:space="preserve">
-    <value>บэкเอนด์</value>
+    <value>แบ็กเอนด์</value>
   </data>
   <data name="Bearer token or x-api-key is validated." xml:space="preserve">
     <value>โทเค็นแบบ Bearer หรือ x-api-key ได้รับการตรวจสอบความถูกต้องแล้ว</value>
@@ -115,7 +115,7 @@
     <value>ก่อนหมดเวลาของโมเดล</value>
   </data>
   <data name="Both pipelines are fire-and-forget from the request hot-path. If ClickHouse is down or the buffer is full, requests still succeed — logs are simply dropped (DropWrite). The system never blocks a user request to write a log." xml:space="preserve">
-    <value>ทั้งสองพ이프ไลน์ทำงานแบบ fire-and-forget จากเส้นทางหลักของการประมวลผลคำขอ หาก ClickHouse ล้มเหลวหรือบัฟเฟอร์เต็ม คำขอจะยังคงสำเร็จ — บันทึกจะถูกทิ้งไปเท่านั้น (DropWrite) ระบบจะไม่บล็อกคำขอของผู้ใช้ในการเขียนบันทึกเด็ดขาด</value>
+    <value>ทั้งสองไปป์ไลน์ทำงานแบบ fire-and-forget จากเส้นทางหลักของการประมวลผลคำขอ หาก ClickHouse ล้มเหลวหรือบัฟเฟอร์เต็ม คำขอจะยังคงสำเร็จ — บันทึกจะถูกทิ้งไปเท่านั้น (DropWrite) ระบบจะไม่บล็อกคำขอของผู้ใช้ในการเขียนบันทึกเด็ดขาด</value>
   </data>
   <data name="Bounded Channel&lt;RequestLog&gt;: 10,000 entries" xml:space="preserve">
     <value>ช่องแบบจำกัดขนาด Channel&lt;RequestLog&gt;: 10,000 รายการ</value>
@@ -139,7 +139,7 @@
     <value>เปลี่ยนค่าเริ่มต้น</value>
   </data>
   <data name="ClickHouse Log Pipeline" xml:space="preserve">
-    <value>管道บันทึกข้อมูล ClickHouse</value>
+    <value>ไปป์ไลน์บันทึกข้อมูล ClickHouse</value>
   </data>
   <data name="Client Decoder" xml:space="preserve">
     <value>ตัวถอดรหัสไคลเอนต์</value>
@@ -217,7 +217,7 @@
     <value>คีย์ API แต่ละคีย์มีหน้าต่างจำกัดอัตราการใช้งานเป็นของตัวเอง มี 2 โหมด:</value>
   </data>
   <data name="Each eligible backend is attempted once before a second pass. Three consecutive failures activate the circuit breaker; a later success clears it." xml:space="preserve">
-    <value>ระบบจะพยายามเชื่อมต่อกับแบ็กเอนด์ที่符合条件แต่ละตัวหนึ่งครั้งก่อนจะทำการวนซ้ำครั้งที่สอง หากเกิดข้อผิดพลาดติดต่อกันสามครั้ง ระบบจะเปิดใช้งานวงจรเบรกเกอร์ และหากการเชื่อมต่อสำเร็จในภายหลัง วงจรเบรกเกอร์จะถูกปิดใช้งาน</value>
+    <value>ระบบจะพยายามเชื่อมต่อกับแบ็กเอนด์ที่มีสิทธิ์แต่ละตัวหนึ่งครั้งก่อนจะทำการวนซ้ำครั้งที่สอง หากเกิดข้อผิดพลาดติดต่อกันสามครั้ง ระบบจะเปิดใช้งานวงจรเบรกเกอร์ และหากการเชื่อมต่อสำเร็จในภายหลัง วงจรเบรกเกอร์จะถูกปิดใช้งาน</value>
   </data>
   <data name="Embedding and non-chat APIs" xml:space="preserve">
     <value>API สำหรับ Embedding และ API อื่นๆ ที่ไม่ใช่ Chat</value>
@@ -766,4 +766,7 @@
     <value>{0} วิ</value>
   </data>
 
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>โมเดลเริ่มต้นที่ตั้งค่าไว้ {0} ไม่ตรงกับโมเดลเสมือนสำหรับแชทใด ๆ ในฐานข้อมูล คำขอที่ไม่ได้ระบุโมเดลอย่างชัดเจนจะไม่สามารถประมวลผลได้</value>
+  </data>
 </root>

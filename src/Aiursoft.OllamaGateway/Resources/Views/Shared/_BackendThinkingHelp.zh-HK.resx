@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="A configured override wins over the client on every backend attempt, including same-dialect direct forwarding. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
-    <value>已設定嘅覆寫會喺每次後端嘗試時優於客戶端，包括同方言直接轉發。備援嘗試會使用新選定後端本身嘅設定。</value>
+    <value>已設定的覆寫會在每次後端嘗試時優先於用戶端，包括同方言直接轉發。備援嘗試會使用新選定後端自身的設定。</value>
   </data>
   <data name="A non-empty value is sent verbatim as reasoning_effort for Chat Completions or reasoning.effort for Responses. An existing chat_template_kwargs.reasoning_effort is also overridden so it cannot take priority over your depth setting. No depth names are translated into booleans." xml:space="preserve">
     <value>非空值會原樣作為 Chat Completions 的 reasoning_effort 或 Responses 的 reasoning.effort 傳送。現有的 chat_template_kwargs.reasoning_effort 亦會被覆寫，使其不能優先於你的深度設定。深度名稱不會被轉換為布林值。</value>
@@ -43,7 +43,7 @@
     <value>如何設定</value>
   </data>
   <data name="In Force override mode, a configured value wins over the client on every backend attempt, including same-dialect direct forwarding. In Default when unset mode, the configured reasoning effort is injected only when the client omits it, preserving explicit client values such as xhigh. Fallback attempts use the newly selected backend&apos;s own settings." xml:space="preserve">
-    <value>喺強制覆蓋模式，已設定嘅數值喺每次後端嘗試都會優於客戶端，包括同方言直接轉發。喺預設（未設定時）模式，已設定嘅推理力度只喺客戶端省略時先會注入，保留客戶端明確指定嘅數值，例如 xhigh。備援嘗試會使用新選用後端自身嘅設定。</value>
+    <value>在強制覆寫模式下，已設定的數值在每次後端嘗試均優先於用戶端，包括同方言直接轉發。在預設（未設定時）模式下，已設定的推理力度僅在用戶端省略時才會注入，保留用戶端明確指定的數值（例如 xhigh）。備援嘗試會使用新選定後端自身的設定。</value>
   </data>
   <data name="Other compatible providers" xml:space="preserve">
     <value>其他相容供應商</value>
@@ -52,7 +52,7 @@
     <value>直通會原樣轉發系統/開發者訊息及 Responses 指示。移除會完全刪除所有系統/開發者提示詞及指示。轉換為使用者提示詞會將系統/開發者提示詞及指示合併入使用者訊息，從而繞過上游 OAuth/訂閱對系統欄位的過濾，同時保持編碼代理工作區規則不變。</value>
   </data>
   <data name="Prefer Force on even for non-thinking business routes if Force off leaks short thoughts into visible content; vLLM&apos;s reasoning parser keeps content clean while callers ignore the reasoning field." xml:space="preserve">
-    <value>即使係非思考業務路由，若 Force off 會將短思考洩漏至可見內容，都建議使用 Force on；vLLM 嘅推理解析器會保持內容乾淨，而呼叫方則忽略推理欄位。</value>
+    <value>即使是非思考業務路由，若 Force off 會將簡短思考洩漏至可見內容，仍建議使用 Force on；vLLM 的推理解析器會保持內容整潔，而呼叫方則忽略推理欄位。</value>
   </data>
   <data name="Reasoning depth" xml:space="preserve">
     <value>推理深度</value>

@@ -67,7 +67,7 @@
     <value>&lt;code&gt;OpenAiChatRequestDecoder&lt;/code&gt; → 标准 IL → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;。Responses 输出项/事件通过 Responses 解码器和 Chat 客户端写入器返回。</value>
   </data>
   <data name="&lt;code&gt;OpenAiEmbeddingClientAdapter&lt;/code&gt; + &lt;code&gt;OpenAiEmbeddingProviderAdapter&lt;/code&gt;. No VM sampling/context override is injected into an OpenAI embedding request." xml:space="preserve">
-    <value>&lt;code&gt;OpenAiEmbeddingClientAdapter&lt;/code&gt; + &lt;code&gt;OpenAiEmbeddingProviderAdapter&lt;/code&gt;。不会向 OpenAI 嵌入请求注入虚拟机采样/上下文覆盖。</value>
+    <value>&lt;code&gt;OpenAiEmbeddingClientAdapter&lt;/code&gt; + &lt;code&gt;OpenAiEmbeddingProviderAdapter&lt;/code&gt;。不会向 OpenAI 嵌入请求注入虚拟模型采样/上下文覆盖。</value>
   </data>
   <data name="&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt;. Ollama output becomes typed Responses Items and typed SSE events." xml:space="preserve">
     <value>&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → 规范中间语言 → &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt;。Ollama 输出将转换为类型化的 Responses Items 和类型化的 SSE 事件。</value>
@@ -166,7 +166,7 @@
     <value>所有 Ollama VM 控制参数均适用：&lt;code&gt;temperature&lt;/code&gt;、&lt;code&gt;top_p&lt;/code&gt;、&lt;code&gt;top_k&lt;/code&gt;、&lt;code&gt;num_predict&lt;/code&gt;、&lt;code&gt;num_ctx&lt;/code&gt;、&lt;code&gt;repeat_penalty&lt;/code&gt; 和 &lt;code&gt;think&lt;/code&gt;。因此，即使客户端方言无法表达这些值，Ollama 专有的值也可能被注入。</value>
   </data>
   <data name="All Ollama VM sampling controls apply. The selected backend can force &lt;code&gt;think&lt;/code&gt; on or off; otherwise the translated client setting applies." xml:space="preserve">
-    <value>所有 Ollama 虚拟机（VM）采样控制项均适用。所选后端可以强制开启或关闭 &lt;code&gt;think&lt;/code&gt;；否则将采用翻译后的客户端设置。</value>
+    <value>所有 Ollama 虚拟模型（VM）采样控制项均适用。所选后端可以强制开启或关闭 &lt;code&gt;think&lt;/code&gt;；否则将采用翻译后的客户端设置。</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>所有依赖项均自动注册，并始终可通过构造函数注入方式使用。</value>
@@ -481,7 +481,7 @@
     <value>已丢弃 / 受限</value>
   </data>
   <data name="Discarded, rejected, or preferred" xml:space="preserve">
-    <value>已弃用、已拒绝或首选</value>
+    <value>已丢弃、已拒绝或首选</value>
   </data>
   <data name="Discussions page" xml:space="preserve">
     <value>讨论页面</value>
@@ -607,7 +607,7 @@
     <value>完全离线</value>
   </data>
   <data name="Function call" xml:space="preserve">
-    <value>Function call</value>
+    <value>函数调用</value>
   </data>
   <data name="Gateway-generated response" xml:space="preserve">
     <value>网关生成的响应</value>
@@ -709,10 +709,10 @@
     <value>一次检查一条翻译路由。</value>
   </data>
   <data name="Instructions, message Items, text, images, function calls/results, function tool definitions, temperature, top-p, output-token limit, reasoning effort/output, structured format, stream, finish reason, and usage." xml:space="preserve">
-    <value>指令、消息项目、文本、图像、函数调用/结果、函数工具定义、温度、top-p、输出令牌限制、推理努力/输出、结构化格式、流式传输、完成原因以及使用情况。</value>
+    <value>指令、消息项目、文本、图像、函数调用/结果、函数工具定义、温度、top-p、输出令牌限制、推理强度/输出、结构化格式、流式传输、完成原因以及使用情况。</value>
   </data>
   <data name="Instructions, text/images, function tools/calls/results, temperature, top-p, token limit, reasoning effort/output, structured output, stream, finish state, and usage." xml:space="preserve">
-    <value>指令、文本/图像、函数工具/调用/结果、温度、top-p、令牌限制、推理努力/输出、结构化输出、流式传输、完成状态以及使用情况。</value>
+    <value>指令、文本/图像、函数工具/调用/结果、温度、top-p、令牌限制、推理强度/输出、结构化输出、流式传输、完成状态以及使用情况。</value>
   </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>集成文件管理</value>
@@ -1021,7 +1021,7 @@
     <value>仅重写网关拥有的字段：上游将虚拟模型映射为物理模型，下游将物理模型映射为虚拟模型；对 &lt;code&gt;stream&lt;/code&gt; 进行标准化处理；缺失的 &lt;code&gt;keep_alive&lt;/code&gt; 采用请求或提供方的默认值。</value>
   </data>
   <data name="Only model identity, stream intent, and configured VM options are gateway-owned. Upstream physical model names are replaced with the virtual model in response objects and events." xml:space="preserve">
-    <value>仅模型标识、流式意图和配置的虚拟机选项由网关管理。在响应对象和事件中，上游物理模型名称会被替换为虚拟模型名称。</value>
+    <value>仅模型标识、流式意图和配置的虚拟模型选项由网关管理。在响应对象和事件中，上游物理模型名称会被替换为虚拟模型名称。</value>
   </data>
   <data name="Only the selected route is shown" xml:space="preserve">
     <value>仅显示所选路由</value>
@@ -1207,7 +1207,7 @@
     <value>角色/文本、data-URI 图像、函数工具/调用/结果、温度、top-p、令牌限制、推理文本、结构化输出意图、流式传输、结束原因和使用情况。</value>
   </data>
   <data name="Roles/text, images, function tools/calls/results, temperature, top-p, maximum output tokens, reasoning effort/output, structured output, streaming, finish reason, and usage." xml:space="preserve">
-    <value>角色/文本、图像、函数工具/调用/结果、温度、top-p、最大输出 token 数、推理努力/输出、结构化输出、流式传输、完成原因以及使用情况。</value>
+    <value>角色/文本、图像、函数工具/调用/结果、温度、top-p、最大输出 token 数、推理强度/输出、结构化输出、流式传输、完成原因以及使用情况。</value>
   </data>
   <data name="Runs without any internet connection required." xml:space="preserve">
     <value>无需互联网连接即可运行。</value>
@@ -1621,4 +1621,7 @@
     <value>→ 兼容 OpenAI 的提供商</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>全面赋能您的原生 {0}</value>
+  </data>
 </root>

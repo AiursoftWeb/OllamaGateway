@@ -382,7 +382,7 @@
     <value>Ollama 네이티브만 지원됩니다. Ollama가 아닌 백엔드를 선택하면 HTTP 501 오류가 반환됩니다.</value>
   </data>
   <data name="Native Responses" xml:space="preserve">
-    <value>네이티브 응답</value>
+    <value>네이티브 Responses</value>
   </data>
   <data name="No backends configured for this virtual model." xml:space="preserve">
     <value>가상 모델에 대해 백엔드가 구성되어 있지 않습니다.</value>
@@ -499,10 +499,10 @@
     <value>빠른 관리자 프로브</value>
   </data>
   <data name="Rate queue → provider queue → upstream → response lifecycle" xml:space="preserve">
-    <value>レート 큐 → 제공자 큐 → 업스트림 → 응답 라이프사이클</value>
+    <value>속도 제한 큐 → 제공자 큐 → 업스트림 → 응답 라이프사이클</value>
   </data>
   <data name="Rate-limit queue waiting (Hang mode)" xml:space="preserve">
-    <value>レート 제한 대기열 대기 (정지 모드)</value>
+    <value>속도 제한 대기열 대기 (정지 모드)</value>
   </data>
   <data name="Rate-limiting happens BEFORE the virtual model timeout starts. Queuing here is free." xml:space="preserve">
     <value>속도 제한은 가상 모델 타임아웃이 시작되기 전에 발생합니다. 여기서는 대기열에 추가하는 데 비용이 발생하지 않습니다.</value>
@@ -766,4 +766,7 @@
     <value>{0}초</value>
   </data>
 
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>구성된 기본 모델 {0}이(가) 데이터베이스의 채팅 가상 모델과 일치하지 않습니다. 모델을 명시하지 않은 요청은 처리할 수 없습니다.</value>
+  </data>
 </root>

@@ -40,7 +40,7 @@
     <value>&lt;code&gt;AnthropicChatRequestDecoder&lt;/code&gt; → kanonski IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. Chat JSON/SSE se dekodira i rekonstruira kao Anthropic Messages izlaz.</value>
   </data>
   <data name="&lt;code&gt;AnthropicChatRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;. Responses Items/events are decoded and rebuilt as Anthropic content blocks and SSE." xml:space="preserve">
-    <value>&lt;code&gt;AnthropicChatRequestDecoder&lt;/code&gt; → kanonski IL → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;. Stavke/događaji Responses se dekodiraju i pregrađuju kao Anthropic bloкови sadržaja i SSE.</value>
+    <value>&lt;code&gt;AnthropicChatRequestDecoder&lt;/code&gt; → kanonski IL → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;. Stavke/događaji Responses se dekodiraju i pregrađuju kao Anthropic blokovi sadržaja i SSE.</value>
   </data>
   <data name="&lt;code&gt;OllamaChatRequestDecoder&lt;/code&gt; performs capability inspection; &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt; clones the original JSON; &lt;code&gt;OllamaChatWireResponseWriter&lt;/code&gt; keeps NDJSON records in the Ollama dialect." xml:space="preserve">
     <value>&lt;code&gt;OllamaChatRequestDecoder&lt;/code&gt; obavlja provjeru mogućnosti; &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt; klonira izvorni JSON; &lt;code&gt;OllamaChatWireResponseWriter&lt;/code&gt; zadržava NDJSON zapise u Ollama dijalektu.</value>
@@ -133,10 +133,10 @@
     <value>Anthropic izvori slika → Ollama &lt;code&gt;images[]&lt;/code&gt;; &lt;code&gt;max_tokens&lt;/code&gt; → &lt;code&gt;num_predict&lt;/code&gt;; &lt;code&gt;tool_use&lt;/code&gt; → poziv funkcije; &lt;code&gt;tool_result&lt;/code&gt; → poruka alata; tekst razmišljanja → Ollama razmišljanje; Ollama izlaz se pregrađuje kao Anthropic blokovi sadržaja.</value>
   </data>
   <data name="Anthropic input thinking blocks and signatures are not encoded into Responses input. Unknown content blocks cannot use this route; unknown top-level controls are omitted on fallback. Native Responses-only output Items, annotations, and citations cannot be represented in Anthropic output." xml:space="preserve">
-    <value>Anthropicovi bloкови za razmišljanje na ulazu i potpisi nisu kodirani u Responses ulaz. Nepoznati bloкови sadržaja ne mogu koristiti ovaj put; nepoznate vrhunske kontrole se izostavljaju pri povratu. Isključivo izvorni Responses elementi izlaza, anotacije i citati ne mogu se predstaviti u Anthropicovu izlazu.</value>
+    <value>Anthropicovi blokovi za razmišljanje na ulazu i potpisi nisu kodirani u Responses ulaz. Nepoznati blokovi sadržaja ne mogu koristiti ovaj put; nepoznate vrhunske kontrole se izostavljaju pri povratu. Isključivo izvorni Responses elementi izlaza, anotacije i citati ne mogu se predstaviti u Anthropicovu izlazu.</value>
   </data>
   <data name="Anthropic system content → system message; image blocks → OpenAI &lt;code&gt;image_url&lt;/code&gt;; &lt;code&gt;input_schema&lt;/code&gt; → function &lt;code&gt;parameters&lt;/code&gt;; &lt;code&gt;tool_use&lt;/code&gt;/&lt;code&gt;tool_result&lt;/code&gt; → Chat tool calls/messages; &lt;code&gt;max_tokens&lt;/code&gt; remains the Chat token limit." xml:space="preserve">
-    <value>Anthropicov sistemski sadržaj → sistemsko poruka; blokovi slika → OpenAI &lt;code&gt;image_url&lt;/code&gt;; &lt;code&gt;input_schema&lt;/code&gt; → parametri funkcije; &lt;code&gt;tool_use&lt;/code&gt;/&lt;code&gt;tool_result&lt;/code&gt; → Chat pozivi alata/poruke; &lt;code&gt;max_tokens&lt;/code&gt; ostaje ograničenje tokena za Chat.</value>
+    <value>Anthropicov sistemski sadržaj → sistemsko poruka; blokovi slika → OpenAI &lt;code&gt;image_url&lt;/code&gt;; &lt;code&gt;input_schema&lt;/code&gt; → &lt;code&gt;parameters&lt;/code&gt; funkcije; &lt;code&gt;tool_use&lt;/code&gt;/&lt;code&gt;tool_result&lt;/code&gt; → Chat pozivi alata/poruke; &lt;code&gt;max_tokens&lt;/code&gt; ostaje ograničenje tokena za Chat.</value>
   </data>
   <data name="Auto Sync" xml:space="preserve">
     <value>Automatska sinhronizacija</value>
@@ -526,7 +526,7 @@
     <value>Preporučeni modeli</value>
   </data>
   <data name="Remote image URLs are not a portable Ollama-native contract; base64 is the verified path. Thinking signatures are discarded. Unknown content blocks remain a hard rejection; unknown top-level controls are omitted when this translated fallback is used." xml:space="preserve">
-    <value>URL-ovi udaljenih slika nisu prenosivi Ollama-native ugovor; base64 je verificirana staza. Potpisi razmišljanja se odbacuju. Nepoznati bloкови sadržaja ostaju strogo odbijeni; nepoznate vrhunske kontrole se izostavljaju kada se koristi ovaj prevedeni fallback.</value>
+    <value>URL-ovi udaljenih slika nisu prenosivi Ollama-native ugovor; base64 je verificirana staza. Potpisi razmišljanja se odbacuju. Nepoznati blokovi sadržaja ostaju strogo odbijeni; nepoznate vrhunske kontrole se izostavljaju kada se koristi ovaj prevedeni fallback.</value>
   </data>
   <data name="Remote image URLs have no portable Ollama-native representation; base64/data-URI is the verified conversion. Chat-only controls such as penalties/logprobs/seed prefer a Chat backend and are omitted when Ollama is the only eligible route." xml:space="preserve">
     <value>Udaljene URL adrese slika nemaju prenosivu Ollama-u izvornu predstavljanost; base64/data-URI je provjerena konverzija. Kontrole isključivo za chat, poput kazni/logprobs/seed, preferiraju Chat pozadinski sustav i izostavljaju se kada je Ollama jedina dostupna ruta.</value>
@@ -595,7 +595,7 @@
     <value>Sustavski tekst, tekst poruka, base64 slike, definicije alata, &lt;code&gt;tool_use&lt;/code&gt;/&lt;code&gt;tool_result&lt;/code&gt;, načini odabira alata, temperatura, top-p, maksimalni broj tokena, vidljivi tekst razmišljanja, strujanje, razlog završetka i upotreba.</value>
   </data>
   <data name="System → &lt;code&gt;instructions&lt;/code&gt;; messages/images → Responses input Items; Anthropic tools → Responses function tools; named tool choice → Responses &lt;code&gt;name&lt;/code&gt;; &lt;code&gt;max_tokens&lt;/code&gt; → &lt;code&gt;max_output_tokens&lt;/code&gt;; Responses reasoning/text/function output → Anthropic blocks." xml:space="preserve">
-    <value>Sustav → &lt;code&gt;instructions&lt;/code&gt;; poruke/slike → Responses ulazni Items; Anthropic alati → Responses funkcijski alati; odabir imenovanog alata → Responses &lt;code&gt;name&lt;/code&gt;; &lt;code&gt;max_tokens&lt;/code&gt; → &lt;code&gt;max_output_tokens&lt;/code&gt;; Responses izlazak razmišljanja/teksta/funkcije → Anthropic bloкови.</value>
+    <value>Sustav → &lt;code&gt;instructions&lt;/code&gt;; poruke/slike → Responses ulazni Items; Anthropic alati → Responses funkcijski alati; odabir imenovanog alata → Responses &lt;code&gt;name&lt;/code&gt;; &lt;code&gt;max_tokens&lt;/code&gt; → &lt;code&gt;max_output_tokens&lt;/code&gt;; Responses izlazak razmišljanja/teksta/funkcije → Anthropic blokovi.</value>
   </data>
   <data name="System/developer messages → &lt;code&gt;instructions&lt;/code&gt;; messages → &lt;code&gt;input&lt;/code&gt; Items; function schemas are flattened; named &lt;code&gt;tool_choice.function.name&lt;/code&gt; → Responses &lt;code&gt;tool_choice.name&lt;/code&gt;; &lt;code&gt;max_completion_tokens&lt;/code&gt; → &lt;code&gt;max_output_tokens&lt;/code&gt;; &lt;code&gt;response_format&lt;/code&gt; → &lt;code&gt;text.format&lt;/code&gt;." xml:space="preserve">
     <value>Poruke sustava/razvojnika → &lt;code&gt;instructions&lt;/code&gt;; poruke → stavke &lt;code&gt;input&lt;/code&gt; u Responsesu; sheme funkcija su izravnjane; imenovani &lt;code&gt;tool_choice.function.name&lt;/code&gt; → Responses &lt;code&gt;tool_choice.name&lt;/code&gt;; &lt;code&gt;max_completion_tokens&lt;/code&gt; → &lt;code&gt;max_output_tokens&lt;/code&gt;; &lt;code&gt;response_format&lt;/code&gt; → &lt;code&gt;text.format&lt;/code&gt;.</value>
@@ -724,4 +724,7 @@
     <value>svjestan stanja</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>Unaprijedite svoj izvorni {0}</value>
+  </data>
 </root>

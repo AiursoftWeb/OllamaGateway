@@ -72,8 +72,8 @@
   <data name="&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt;. Ollama output becomes typed Responses Items and typed SSE events." xml:space="preserve">
     <value>&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt;. Ollama 출력은 유형이 지정된 Responses Items 및 유형이 지정된 SSE 이벤트로 변환됩니다.</value>
   </data>
-  <data name="&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. Chat completions/chunks are decoded and emitted as Responses JSON/typed SSE." xml:space="preserve">
-    <value>&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. Chat completions/chunks are decoded and emitted as Responses JSON/typed SSE.</value>
+  <data name="&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. 채팅 완성/청크는 디코딩되어 Responses JSON/타입 지정 SSE로 출력됩니다." xml:space="preserve">
+    <value>&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. 채팅 완성/청크는 디코딩되어 Responses JSON/타입 지정 SSE로 출력됩니다.</value>
   </data>
   <data name="&lt;code&gt;chat_template_kwargs.enable_thinking&lt;/code&gt; has no Responses mapping. Chat-only controls prefer a Chat backend and are omitted on fallback. Responses annotations, citations, and noncanonical output Items cannot be reconstructed in a Chat Completion response." xml:space="preserve">
     <value>&lt;code&gt;chat_template_kwargs.enable_thinking&lt;/code&gt;에는 Responses 매핑이 없습니다. 채팅 전용 컨트롤은 채팅 백엔드를 선호하며, 폴백 시 생략됩니다. Responses 주석, 인용문 및 비정규 출력 항목들은 Chat Completion 응답에서 재구성할 수 없습니다.</value>
@@ -1201,7 +1201,7 @@
     <value>역할(role), 텍스트, 시스템/개발자 지침, 이미지, 함수 도구, 함수 호출/결과, temperature(온도), top-p, 토큰 제한, 구조화된 형식, 스트림(stream), 추론 출력, 완료 상태, 사용량.</value>
   </data>
   <data name="Roles/text, data-URI images, function tools/calls/results, temperature, top-p, token limit, reasoning text, structured output intent, stream, finish reason, and usage." xml:space="preserve">
-    <value>역할/텍스트, data-URI 이미지, 함수 도구/호출/결과, 온도(top-p), 토큰 제한, 추론 텍스트, 구조화된 출력 의도, 스트림, 종료 이유 및 사용량.</value>
+    <value>역할/텍스트, data-URI 이미지, 함수 도구/호출/결과, 온도, top-p, 토큰 제한, 추론 텍스트, 구조화된 출력 의도, 스트림, 종료 이유 및 사용량.</value>
   </data>
   <data name="Roles/text, images, function tools/calls/results, temperature, top-p, maximum output tokens, reasoning effort/output, structured output, streaming, finish reason, and usage." xml:space="preserve">
     <value>역할/텍스트, 이미지, 함수 도구/호출/결과, 온도, top-p, 최대 출력 토큰, 추론 노력/출력, 구조화된 출력, 스트리밍, 종료 이유 및 사용량.</value>
@@ -1324,7 +1324,7 @@
     <value>시스템 메시지 → &lt;code&gt;instructions&lt;/code&gt;; 메시지 → Responses &lt;code&gt;input&lt;/code&gt; 항목; 이미지 → &lt;code&gt;input_image&lt;/code&gt;; &lt;code&gt;num_predict&lt;/code&gt; → &lt;code&gt;max_output_tokens&lt;/code&gt;; &lt;code&gt;format&lt;/code&gt; → &lt;code&gt;text.format&lt;/code&gt;; 함수 도구 구조가 평탄화됩니다.</value>
   </data>
   <data name="System text, message text, base64 images, tool definitions, &lt;code&gt;tool_use&lt;/code&gt;/&lt;code&gt;tool_result&lt;/code&gt;, tool choice modes, temperature, top-p, max tokens, visible reasoning text, stream, finish reason, and usage." xml:space="preserve">
-    <value>시스템 텍스트, 메시지 텍스트, base64 이미지, 도구 정의, &lt;code&gt;tool_use&lt;/code&gt;/&lt;code&gt;tool_result&lt;/code&gt;, 도구 선택 모드, 온도(top-p), 상위 확률(top-p), 최대 토큰 수, 가시적 추론 텍스트, 스트림, 종료 사유 및 사용량.</value>
+    <value>시스템 텍스트, 메시지 텍스트, base64 이미지, 도구 정의, &lt;code&gt;tool_use&lt;/code&gt;/&lt;code&gt;tool_result&lt;/code&gt;, 도구 선택 모드, 온도, top-p, 최대 토큰 수, 가시적 추론 텍스트, 스트림, 종료 사유 및 사용량.</value>
   </data>
   <data name="System → &lt;code&gt;instructions&lt;/code&gt;; messages/images → Responses input Items; Anthropic tools → Responses function tools; named tool choice → Responses &lt;code&gt;name&lt;/code&gt;; &lt;code&gt;max_tokens&lt;/code&gt; → &lt;code&gt;max_output_tokens&lt;/code&gt;; Responses reasoning/text/function output → Anthropic blocks." xml:space="preserve">
     <value>System → &lt;code&gt;instructions&lt;/code&gt;; 메시지/이미지 → Responses 입력 Items; Anthropic 도구 → Responses 함수 도구; 이름 지정된 도구 선택 → Responses &lt;code&gt;name&lt;/code&gt;; &lt;code&gt;max_tokens&lt;/code&gt; → &lt;code&gt;max_output_tokens&lt;/code&gt;; Responses 추론/텍스트/함수 출력 → Anthropic 블록.</value>
@@ -1333,7 +1333,7 @@
     <value>시스템/개발자 메시지 → &lt;code&gt;instructions&lt;/code&gt;; 메시지 → &lt;code&gt;input&lt;/code&gt; 항목; 함수 스키마가 평탄화됨; 명명된 &lt;code&gt;tool_choice.function.name&lt;/code&gt; → Responses &lt;code&gt;tool_choice.name&lt;/code&gt;; &lt;code&gt;max_completion_tokens&lt;/code&gt; → &lt;code&gt;max_output_tokens&lt;/code&gt;; &lt;code&gt;response_format&lt;/code&gt; → &lt;code&gt;text.format&lt;/code&gt;.</value>
   </data>
   <data name="System/messages, text, base64 and URL images, function tools/calls/results, tool choice, temperature, top-p, max tokens, reasoning text, stream, finish reason, and usage." xml:space="preserve">
-    <value>시스템/메시지, 텍스트, base64 및 URL 이미지, 함수 도구/호출/결과, 도구 선택, 온도(top-p), 최대 토큰 수, 추론 텍스트, 스트림, 종료 이유 및 사용량.</value>
+    <value>시스템/메시지, 텍스트, base64 및 URL 이미지, 함수 도구/호출/결과, 도구 선택, 온도, top-p, 최대 토큰 수, 추론 텍스트, 스트림, 종료 이유 및 사용량.</value>
   </data>
   <data name="Task Runner" xml:space="preserve">
     <value>작업 실행기</value>
@@ -1594,4 +1594,7 @@
     <value>→ OpenAI 호환 제공업체</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>네이티브 {0}를 극대화하세요</value>
+  </data>
 </root>

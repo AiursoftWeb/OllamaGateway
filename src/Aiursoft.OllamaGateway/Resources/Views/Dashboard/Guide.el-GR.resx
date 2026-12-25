@@ -235,7 +235,7 @@
     <value>Παράδειγμα</value>
   </data>
   <data name="FIXED ARCHITECTURE CONTRACT" xml:space="preserve">
-    <value>ΣΥΜΒΑΣ ΣΤΑΘΕΡΗΣ ΑΡΧΙΤΕΚΤΟΝΙΚΗΣ</value>
+    <value>ΣΥΜΒΑΣΗ ΣΤΑΘΕΡΗΣ ΑΡΧΙΤΕΚΤΟΝΙΚΗΣ</value>
   </data>
   <data name="Fallback Timeline" xml:space="preserve">
     <value>Χρονική Διάρκεια Εναλλακτικής Επιλογής</value>
@@ -244,7 +244,7 @@
     <value>Προϋπολογισμός εναλλακτικής διαδρομής για το τρέχον προεπιλεγμένο μοντέλο</value>
   </data>
   <data name="Fallback per-model loading timeout. Native Ollama only; the background job runs every 5 minutes." xml:space="preserve">
-    <value>Εναλλακτικός χρόνος λήξης φόρτωσης ανά μοντέλο. Μόνο για本机 Ollama; η εργασία σε παρασκήνιο εκτελείται κάθε 5 λεπτά.</value>
+    <value>Εναλλακτικός χρόνος λήξης φόρτωσης ανά μοντέλο. Μόνο για εγγενές Ollama; η εργασία σε παρασκήνιο εκτελείται κάθε 5 λεπτά.</value>
   </data>
   <data name="Fast in-memory counters avoid DB writes on every request:" xml:space="preserve">
     <value>Οι γρήγοροι μετρητές στο μνήμη αποφεύγουν εγγραφές στη ΒΔ σε κάθε αίτημα:</value>
@@ -376,7 +376,7 @@
     <value>Χρόνος φόρτωσης μοντέλου (κρύα εκκίνηση σε GPU)</value>
   </data>
   <data name="NON-BLOCKING HOT PATH" xml:space="preserve">
-    <value>ΜΗ ΑΠΟΔΕΣΜΕΥΤΙΚΟ ΣΥΝΟΡΟ</value>
+    <value>ΜΗ ΜΠΛΟΚΑΡΙΣΜΕΝΗ ΘΕΡΜΗ ΔΙΑΔΡΟΜΗ</value>
   </data>
   <data name="Native Ollama only. A non-Ollama selected backend returns HTTP 501." xml:space="preserve">
     <value>Μόνο για nativa Ollama. Ένας επιλεγμένος backend που δεν είναι Ollama επιστρέφει HTTP 501.</value>
@@ -421,7 +421,7 @@
     <value>Μόλις το backend στείλει τις HTTP κεφαλίδες, το όριο χρόνου λήξης έχει ΠΕΡΑΣΕΙ. Το μοντέλο μπορεί να μεταδίδει tokens για ώρες — μόνο η αποσύνδεση του πελάτη το σταματά.</value>
   </data>
   <data name="One semantic core, protocol-aware edges" xml:space="preserve">
-    <value>Ένας ημάντικός πυρήνας, άκρα με υποστήριξη πρωτοκόλλου</value>
+    <value>Ένας σημασιολογικός πυρήνας, άκρα με υποστήριξη πρωτοκόλλου</value>
   </data>
   <data name="Only shared semantics are translated. Wire extensions prefer a matching backend and fall back to the documented semantic subset; opaque content and unsupported stateful operations remain hard rejections." xml:space="preserve">
     <value>Μόνο οι κοινές σημασιολογίες μεταφράζονται. Οι επεκτάσεις καλωδίου προτιμούν ένα συμβατό backend και υποχωρούν στο τεκμηριωμένο σημασιολογικό υποσύνολο; οι αδιαφάνεις περιεχόμενοι και οι μη υποστηριζόμενες λειτουργίες με κατάσταση παραμένουν απόρριψες.</value>
@@ -565,7 +565,7 @@
     <value>Διαδρομή σημασιολογικής μετάφρασης</value>
   </data>
   <data name="Separate, narrower contracts" xml:space="preserve">
-    <value>Αυtonόμα, πιο στενοί συμβατικοί όροι</value>
+    <value>Αυτόνομοι, πιο στενοί συμβατικοί όροι</value>
   </data>
   <data name="Starts after a provider concurrency slot is acquired. Covers DNS, connection, TLS, cold model loading, and waiting for upstream headers." xml:space="preserve">
     <value>Ξεκινά μετά την απόκτηση μιας θέσης συντονισμού προμηθευτή. Καλύπτει DNS, σύνδεση, TLS, ψυχρή φόρτωση μοντέλου και την αναμονή για τα κεφαλαιώδη δεδομένα (headers) από το upstream.</value>
@@ -634,7 +634,7 @@
     <value>Προϋπολογισμός κεφαλίδων upstream ≤ {0} δευτ.</value>
   </data>
   <data name="User, model, provider, token, latency, status, and conversation fields" xml:space="preserve">
-    <value>Πεδία χρήστη, μοντέλου, παρόχου, δακτυλιδίου, καθυστέρησης, κατάστασης και συνομιλίας</value>
+    <value>Πεδία χρήστη, μοντέλου, παρόχου, token, καθυστέρησης, κατάστασης και συνομιλίας</value>
   </data>
   <data name="Uses its own two-dialect adapter pipeline. It does not pass through the chat Request/Event IR." xml:space="preserve">
     <value>Χρησιμοποιεί τη δική του γραμμή επεξεργασίας προσαρμογέα δύο διαλέκτων. Δεν περνά από το IR αίτησης/συμβάντος συνομιλίας.</value>
@@ -676,7 +676,7 @@
     <value>Πού διαμορφώνεται</value>
   </data>
   <data name="Wire Writer" xml:space="preserve">
-    <value>Συγγραφέας Συλλογής</value>
+    <value>Wire Writer</value>
   </data>
   <data name="With" xml:space="preserve">
     <value>Με</value>
@@ -766,4 +766,7 @@
     <value>{0} δευτ.</value>
   </data>
 
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>Το ρυθμισμένο προεπιλεγμένο μοντέλο {0} δεν αντιστοιχεί σε κανένα εικονικό μοντέλο Chat στη βάση δεδομένων. Τα αιτήματα χωρίς ρητό μοντέλο δεν μπορούν να επιλυθούν.</value>
+  </data>
 </root>

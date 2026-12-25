@@ -1495,7 +1495,7 @@
     <value>Le proprietà VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt; e &lt;code&gt;NumPredict&lt;/code&gt; sostituiscono i campi di destinazione Responses. Le proprietà VM &lt;code&gt;Thinking&lt;/code&gt;, &lt;code&gt;TopK&lt;/code&gt;, &lt;code&gt;NumCtx&lt;/code&gt; e &lt;code&gt;RepeatPenalty&lt;/code&gt; non sono controlli di Responses.</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override their target fields. The selected backend overrides &lt;code&gt;reasoning_effort&lt;/code&gt; when configured, including direct forwarding. Other client reasoning controls and nested &lt;code&gt;chat_template_kwargs&lt;/code&gt; members are preserved." xml:space="preserve">
-    <value>Le variabili VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt; e &lt;code&gt;NumPredict&lt;/code&gt; sostituiscono i rispettivi campi di destinazione. Il backend selezionato sostituisce &lt;code&gt;reasoning_effort&lt;/code&gt; quando configurato, inclusa la转发 diretta. Gli altri controlli di ragionamento del client e i membri annidati di &lt;code&gt;chat_template_kwargs&lt;/code&gt; sono preservati.</value>
+    <value>Le variabili VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt; e &lt;code&gt;NumPredict&lt;/code&gt; sostituiscono i rispettivi campi di destinazione. Il backend selezionato sostituisce &lt;code&gt;reasoning_effort&lt;/code&gt; quando configurato, incluso l’inoltro diretto. Gli altri controlli di ragionamento del client e i membri annidati di &lt;code&gt;chat_template_kwargs&lt;/code&gt; sono preservati.</value>
   </data>
   <data name="VM Thinking, NumCtx, Temperature, TopP, TopK, NumPredict, and RepeatPenalty override the request; missing &lt;code&gt;keep_alive&lt;/code&gt; uses the Provider value." xml:space="preserve">
     <value>VM Thinking, NumCtx, Temperature, TopP, TopK, NumPredict e RepeatPenalty sovrascrivono la richiesta; &lt;code&gt;keep_alive&lt;/code&gt; mancante utilizza il valore del Provider.</value>
@@ -1591,4 +1591,7 @@
     <value>→ Provider compatibile con OpenAI</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>Potenzia il tuo {0} nativo</value>
+  </data>
 </root>

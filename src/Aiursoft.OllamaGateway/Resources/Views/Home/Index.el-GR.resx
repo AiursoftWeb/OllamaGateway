@@ -94,7 +94,7 @@
     <value>Τα &lt;code&gt;temperature&lt;/code&gt;, &lt;code&gt;top_p&lt;/code&gt;, &lt;code&gt;top_k&lt;/code&gt;, &lt;code&gt;num_predict&lt;/code&gt;, &lt;code&gt;num_ctx&lt;/code&gt;, &lt;code&gt;repeat_penalty&lt;/code&gt; και &lt;code&gt;think&lt;/code&gt; υπερβάλλονται σκληρά όταν ρυθμίζονται.</value>
   </data>
   <data name="&lt;code&gt;top_k&lt;/code&gt;, &lt;code&gt;num_ctx&lt;/code&gt;, &lt;code&gt;repeat_penalty&lt;/code&gt;, and &lt;code&gt;keep_alive&lt;/code&gt; have no OpenAI Chat mapping. Unknown Ollama controls prefer a native backend but are omitted when this translation path is the only eligible route." xml:space="preserve">
-    <value>Τα &lt;code&gt;top_k&lt;/code&gt;, &lt;code&gt;num_ctx&lt;/code&gt;, &lt;code&gt;repeat_penalty&lt;/code&gt; και &lt;code&gt;keep_alive&lt;/code&gt; δεν έχουν αντιστοίχιση στο OpenAI Chat. Τα άγνωστα ελεγκτικά Ollama προτιμούν ένα νησί backend, αλλά παραλείπονται όταν αυτή η διαδρομή μετάφρασης είναι η μόνη επιλέξιμη διαδρομή.</value>
+    <value>Τα &lt;code&gt;top_k&lt;/code&gt;, &lt;code&gt;num_ctx&lt;/code&gt;, &lt;code&gt;repeat_penalty&lt;/code&gt; και &lt;code&gt;keep_alive&lt;/code&gt; δεν έχουν αντιστοίχιση στο OpenAI Chat. Τα άγνωστα ελεγκτικά Ollama προτιμούν ένα εγγενές backend, αλλά παραλείπονται όταν αυτή η διαδρομή μετάφρασης είναι η μόνη επιλέξιμη διαδρομή.</value>
   </data>
   <data name="A built-in Role-Based Access Control (RBAC) system for fine-grained permission management." xml:space="preserve">
     <value>Ένα ενσωματωμένο σύστημα Ελέγχου Πρόσβασης Βάσει Ρόλων (RBAC) για λεπτομερή διαχείριση δικαιωμάτων.</value>
@@ -193,10 +193,10 @@
     <value>Τα μπλοκ περιεχομένου εικόνας του Anthropic δεν έχουν ακόμη μεταφραστεί στη μορφή OpenAI.</value>
   </data>
   <data name="Anthropic image sources → Ollama &lt;code&gt;images[]&lt;/code&gt;; &lt;code&gt;max_tokens&lt;/code&gt; → &lt;code&gt;num_predict&lt;/code&gt;; &lt;code&gt;tool_use&lt;/code&gt; → function call; &lt;code&gt;tool_result&lt;/code&gt; → tool message; reasoning text → Ollama thinking; Ollama output is rebuilt as Anthropic content blocks." xml:space="preserve">
-    <value>Πηγές εικόνων Anthropic → &lt;code&gt;images[]&lt;/code&gt; του Ollama; &lt;code&gt;max_tokens&lt;/code&gt; → &lt;code&gt;num_predict&lt;/code&gt;; &lt;code&gt;tool_use&lt;/code&gt; → κλήση συνάρτησης; &lt;code&gt;tool_result&lt;/code&gt; → μήνυμα εργαλείου; κείμενο συλλογισμού → σκέψη Ollama; η έξοδος του Ollama επικονστρουείται ως μπλοκ περιεχομένου Anthropic.</value>
+    <value>Πηγές εικόνων Anthropic → &lt;code&gt;images[]&lt;/code&gt; του Ollama; &lt;code&gt;max_tokens&lt;/code&gt; → &lt;code&gt;num_predict&lt;/code&gt;; &lt;code&gt;tool_use&lt;/code&gt; → κλήση συνάρτησης; &lt;code&gt;tool_result&lt;/code&gt; → μήνυμα εργαλείου; κείμενο συλλογισμού → σκέψη Ollama; η έξοδος του Ollama ανακατασκευάζεται ως μπλοκ περιεχομένου Anthropic.</value>
   </data>
   <data name="Anthropic input thinking blocks and signatures are not encoded into Responses input. Unknown content blocks cannot use this route; unknown top-level controls are omitted on fallback. Native Responses-only output Items, annotations, and citations cannot be represented in Anthropic output." xml:space="preserve">
-    <value>Τα μπλοκ σκέψης και οι υπογραφές των εισόδων Anthropic δεν κωδικοποιούνται στην είσοδο Responses. Τα άγνωστα μπλοκ περιεχομένου δεν μπορούν να χρησιμοποιήσουν αυτή τη διαδρομή· τα άγνωστα ρυθμιστικά верхнего уровня παραλείπονται σε εναλλακτική διαδρομή. Τα Items εξόδου, οι σχολιασμοί και οι παραπομπές που είναι αποκλειστικά του Responses δεν μπορούν να αναπαρασταθούν στην έξοδο Anthropic.</value>
+    <value>Τα μπλοκ σκέψης και οι υπογραφές των εισόδων Anthropic δεν κωδικοποιούνται στην είσοδο Responses. Τα άγνωστα μπλοκ περιεχομένου δεν μπορούν να χρησιμοποιήσουν αυτή τη διαδρομή· τα άγνωστα ρυθμιστικά ανώτατου επιπέδου παραλείπονται σε εναλλακτική διαδρομή. Τα Items εξόδου, οι σχολιασμοί και οι παραπομπές που είναι αποκλειστικά του Responses δεν μπορούν να αναπαρασταθούν στην έξοδο Anthropic.</value>
   </data>
   <data name="Anthropic system content → system message; image blocks → OpenAI &lt;code&gt;image_url&lt;/code&gt;; &lt;code&gt;input_schema&lt;/code&gt; → function &lt;code&gt;parameters&lt;/code&gt;; &lt;code&gt;tool_use&lt;/code&gt;/&lt;code&gt;tool_result&lt;/code&gt; → Chat tool calls/messages; &lt;code&gt;max_tokens&lt;/code&gt; remains the Chat token limit." xml:space="preserve">
     <value>Περιεχόμενο συστήματος Anthropic → μήνυμα συστήματος; μπλοκ εικόνων → OpenAI &lt;code&gt;image_url&lt;/code&gt;; &lt;code&gt;input_schema&lt;/code&gt; → παράμετροι &lt;code&gt;parameters&lt;/code&gt; συνάρτησης; &lt;code&gt;tool_use&lt;/code&gt;/&lt;code&gt;tool_result&lt;/code&gt; → κλήσεις/μήνυμα εργαλείων Chat; &lt;code&gt;max_tokens&lt;/code&gt; παραμένει το όριο tokens Chat.</value>
@@ -421,7 +421,7 @@
     <value>Επικάλυψη βάσης δεδομένων</value>
   </data>
   <data name="Database values are hard assignments" xml:space="preserve">
-    <value>Οι τιμές της βάσης δεδομένων είναι σταθερές αποδράσεις</value>
+    <value>Οι τιμές της βάσης δεδομένων είναι αυστηρές αναθέσεις</value>
   </data>
   <data name="Day 1 Compliance &amp; Security." xml:space="preserve">
     <value>Ημέρα 1 Συμμόρφωση &amp; Ασφάλεια.</value>
@@ -478,7 +478,7 @@
     <value>Απορρίφθηκε / περιορισμός</value>
   </data>
   <data name="Discarded, rejected, or preferred" xml:space="preserve">
-    <value>Απορρίφθηκαν, απορρίφθηκαν ή προτιμήθηκαν</value>
+    <value>Αγνοήθηκαν, απορρίφθηκαν ή προτιμήθηκαν</value>
   </data>
   <data name="Discussions page" xml:space="preserve">
     <value>Σελίδα Συζητήσεων</value>
@@ -709,7 +709,7 @@
     <value>Οδηγίες, στοιχεία μηνυμάτων, κείμενο, εικόνες, κλήσεις/αποτελέσματα λειτουργιών, ορισμοί εργαλείων λειτουργιών, θερμοκρασία, top-p, όριο token εξόδου, προσπάθεια/έξοδος σκέψης, δομημένη μορφή, ροή, λόγος λήξης και χρήση.</value>
   </data>
   <data name="Instructions, text/images, function tools/calls/results, temperature, top-p, token limit, reasoning effort/output, structured output, stream, finish state, and usage." xml:space="preserve">
-    <value>Οδηγίες, κείμενο/εικόνες, εργαλεία/κλήσεις/αποτελέσματα συνάρτησης, θερμοκρασία, top-p, όριο токенов, προσπάθεια/έξοδος σκεψίματος, δομημένη έξοδος, ροή, κατάσταση ολοκλήρωσης και χρήση.</value>
+    <value>Οδηγίες, κείμενο/εικόνες, εργαλεία/κλήσεις/αποτελέσματα συνάρτησης, θερμοκρασία, top-p, όριο tokens, προσπάθεια/έξοδος σκεψίματος, δομημένη έξοδος, ροή, κατάσταση ολοκλήρωσης και χρήση.</value>
   </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>Ενσωματωμένη Διαχείριση Αρχείων</value>
@@ -943,7 +943,7 @@
     <value>Ollama Gateway: Ενισχύστε το τοπικό Ollama με πιστοποίηση API επιπέδου επιχειρήσεων, έλεγχο αιτημάτων, περιορισμό ρυθμών και διαχείριση εικονικών μοντέλων—ο ασφαλής, ιδιωτικός σας πυλώνας τεχνητής νοημοσύνης.</value>
   </data>
   <data name="Ollama JSON/NDJSON stays in the native dialect; model identity, answer, finish data, and usage are observed and rewritten." xml:space="preserve">
-    <value>Το JSON/NDJSON του Ollama παραμένει στη γηγενή διάλεκτο; η ταυτότητα του μοντέλου, η απάντηση, τα δεδομένα ολοκλήρωσης και η χρήση παρακολουθούνται και переγράφονται.</value>
+    <value>Το JSON/NDJSON του Ollama παραμένει στη γηγενή διάλεκτο; η ταυτότητα του μοντέλου, η απάντηση, τα δεδομένα ολοκλήρωσης και η χρήση παρακολουθούνται και επανεγγράφονται.</value>
   </data>
   <data name="Ollama Native only" xml:space="preserve">
     <value>Μόνο Ollama Native</value>
@@ -1048,7 +1048,7 @@
     <value>Μέρη περιεχομένου OpenAI → &lt;code&gt;content&lt;/code&gt; + &lt;code&gt;images[]&lt;/code&gt; του Ollama; &lt;code&gt;max_tokens&lt;/code&gt;/&lt;code&gt;max_completion_tokens&lt;/code&gt; → &lt;code&gt;num_predict&lt;/code&gt;; &lt;code&gt;reasoning_effort&lt;/code&gt; → ονομασμένο επίπεδο &lt;code&gt;think&lt;/code&gt; (&lt;code&gt;none&lt;/code&gt; → &lt;code&gt;false&lt;/code&gt;); &lt;code&gt;response_format&lt;/code&gt; → &lt;code&gt;format&lt;/code&gt; του Ollama.</value>
   </data>
   <data name="OpenAI embedding extensions outside the shared input are not copied into the cross-dialect request or reconstructed response." xml:space="preserve">
-    <value>Οι επεκτάσεις embedding του OpenAI εκτός του κοινού εισοδήματος δεν αντιγράφονται στο αίτημα δια-διαλέκτου ή στην ανακατασκευασμένη απάντηση.</value>
+    <value>Οι επεκτάσεις embedding του OpenAI εκτός της κοινής εισόδου δεν αντιγράφονται στο αίτημα δια-διαλέκτου ή στην ανακατασκευασμένη απάντηση.</value>
   </data>
   <data name="OpenAI embedding input" xml:space="preserve">
     <value>Είσοδος ενσωμάτωσης OpenAI</value>
@@ -1168,7 +1168,7 @@
     <value>Τα απομακρυσμένα URL εικόνων δεν αποτελούν φορητό εγγενές σύμβαση Ollama; η base64 είναι η επαληθευμένη διαδρομή. Οι υπογραφές σκέψης απορρίπτονται. Τα άγνωστα μπλοκ περιεχομένου παραμένουν απόλυτη απόρριψη· τα άγνωστα ελεγκτικά στοιχεία ανώτατου επιπέδου παραλείπονται όταν χρησιμοποιείται αυτή η μεταφρασμένη εναλλακτική διαδρομή.</value>
   </data>
   <data name="Remote image URLs have no portable Ollama-native representation; base64/data-URI is the verified conversion. Chat-only controls such as penalties/logprobs/seed prefer a Chat backend and are omitted when Ollama is the only eligible route." xml:space="preserve">
-    <value>Οι απομακρυσμένοι σύνδεσμοι εικόνων (URLs) δεν έχουν φορητή本机κή αναπαράσταση Ollama· η μετατροπή σε base64/data-URI είναι η επαληθευμένη λύση. Ελέγχοι που αφορούν αποκλειστικά το Chat, όπως ποινές (penalties)/logprobs/σπόρος (seed), προτιμούν backend τύπου Chat και παραλείπονται όταν το Ollama είναι η μόνη επιλέξιμη διαδρομή.</value>
+    <value>Οι απομακρυσμένοι σύνδεσμοι εικόνων (URLs) δεν έχουν φορητή εγγενή αναπαράσταση Ollama· η μετατροπή σε base64/data-URI είναι η επαληθευμένη λύση. Ελέγχοι που αφορούν αποκλειστικά το Chat, όπως ποινές (penalties)/logprobs/σπόρος (seed), προτιμούν backend τύπου Chat και παραλείπονται όταν το Ollama είναι η μόνη επιλέξιμη διαδρομή.</value>
   </data>
   <data name="Repeat Penalty" xml:space="preserve">
     <value>Τιμωρία Επανάληψης</value>
@@ -1357,7 +1357,7 @@
     <value>Η γραμμή πλοήγησης προσαρμόζεται αυτόματα με βάση τους ρόλους και τα δικαιώματα των χρηστών.</value>
   </data>
   <data name="The original request and successful response JSON are cloned; unknown OpenAI embedding fields are preserved; only model identity is rewritten." xml:space="preserve">
-    <value>Το JSON της αρχικής αίτησης και της επιτυχημένης απάντησης αναπαράγεται· τα άγνωστα πεδία embedding OpenAI διατηρούνται· μόνο η ταυτότητα του μοντέλου переγράφεται.</value>
+    <value>Το JSON της αρχικής αίτησης και της επιτυχημένης απάντησης αναπαράγεται· τα άγνωστα πεδία embedding OpenAI διατηρούνται· μόνο η ταυτότητα του μοντέλου επανεγγράφεται.</value>
   </data>
   <data name="The original request and successful response JSON are cloned; unknown fields are preserved; model identity is rewritten." xml:space="preserve">
     <value>Το αρχικό αίτημα και η επιτυχημένη απάντηση JSON αναπαράγονται; τα άγνωστα πεδία διατηρούνται; η ταυτότητα του μοντέλου γράφεται εκ νέου.</value>
@@ -1390,7 +1390,7 @@
     <value>Λειτουργία Σκέψης (DeepSeek)</value>
   </data>
   <data name="Thinking signatures are discarded. Unknown content blocks remain a hard rejection. Anthropic-only top-level controls prefer a future Anthropic backend but are omitted when Chat is the only eligible route." xml:space="preserve">
-    <value>Οι υπογραφές σκέψης απορρίπτονται. Τα άγνωστα μπλοκ περιεχομένου παραμένουν απόρριψη σκληρής απορρίψης. Οι ελεγκτές ανώτατου επιπέδου μόνο Anthropic προτιμούν ένα μελλοντικό backend Anthropic, αλλά παραλείπονται όταν το Chat είναι η μόνη εφικτή διαδρομή.</value>
+    <value>Οι υπογραφές σκέψης απορρίπτονται. Τα άγνωστα μπλοκ περιεχομένου παραμένουν αυστηρή απόρριψη. Οι ελεγκτές ανώτατου επιπέδου μόνο Anthropic προτιμούν ένα μελλοντικό backend Anthropic, αλλά παραλείπονται όταν το Chat είναι η μόνη εφικτή διαδρομή.</value>
   </data>
   <data name="This avoids recursive upstream discovery when a Provider points back to the gateway and keeps the public catalog scoped to virtual models." xml:space="preserve">
     <value>Αυτό αποφεύγει την αναδρομική αναζήτηση ανωτέρω όταν ένας Provider δείχνει ξανά προς το gateway και διατηρεί τον δημόσιο κατάλογο περιορισμένο σε εικονικά μοντέλα.</value>
@@ -1444,7 +1444,7 @@
     <value>Άγνωστα πεδία αιτήματος, επεκτάσεις μηνύματος/περιεχομένου, &lt;code&gt;response_format&lt;/code&gt;, &lt;code&gt;reasoning_effort&lt;/code&gt;, πεδία προμηθευτή, άγνωστα πεδία απόκρισης, τιμές null και μη αναγνωρισμένες γραμμές SSE παραμένουν στον διαλεκτό Chat.</value>
   </data>
   <data name="Unknown top-level and nested request fields, native tools, metadata, future Items, annotations, citations, unknown response fields, future SSE event types, and JSON/non-JSON event data are retained." xml:space="preserve">
-    <value>Τα άγνωστα πεδία αιτήσεων верхнего уровня и вложенные, нативные инструменты, метаданные, будущие элементы (Items), аннотации, цитаты, неизвестные поля ответа, будущие типы событий SSE, а также данные событий JSON/не-JSON сохраняются.</value>
+    <value>Διατηρούνται άγνωστα πεδία αιτήσεων ανώτατου επιπέδου και ένθετα πεδία, εγγενή εργαλεία, μεταδεδομένα, μελλοντικά στοιχεία (Items), σχολιασμοί, παραπομπές, άγνωστα πεδία απάντησης, μελλοντικοί τύποι συμβάντων SSE και δεδομένα συμβάντων JSON/μη-JSON.</value>
   </data>
   <data name="Usage" xml:space="preserve">
     <value>Χρήση</value>
@@ -1591,4 +1591,7 @@
     <value>→ Παροχέας συμβατός με OpenAI</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>Ενισχύστε το εγγενές σας {0}</value>
+  </data>
 </root>
