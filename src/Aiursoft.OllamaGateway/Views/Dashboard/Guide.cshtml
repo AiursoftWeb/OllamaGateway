@@ -24,8 +24,7 @@
                 <span class="guide-config-alert-label">@Localizer["CONFIGURATION REQUIRED"]</span>
                 <h2>@Localizer["Default chat model is unavailable"]</h2>
                 <p class="mb-0">
-                    @Localizer["The configured default"] <code>@Model.DefaultChatModelName</code>
-                    @Localizer["does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved."]
+                    @Localizer["The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved.", Html.Raw($"<code>{System.Net.WebUtility.HtmlEncode(Model.DefaultChatModelName)}</code>")]
                 </p>
             </div>
             <div class="guide-config-alert-actions">
@@ -191,8 +190,8 @@
             <div class="guide-response-flow mb-4" data-stage="event-ir">
                 <div><i data-lucide="download"></i><strong>@Localizer["Backend response"]</strong></div>
                 <span class="guide-response-line"></span>
-                <div class="guide-response-branch guide-response-native"><span>@Localizer["Same dialect"]</span><strong>@Localizer["Wire Writer"]</strong><small>@Localizer["Preserve protocol-specific payload"]</small></div>
-                <div class="guide-response-branch guide-response-cross"><span>@Localizer["Cross dialect"]</span><strong>@Localizer["Decoder → Event IR → Client Writer"]</strong><small>@Localizer["Reconstruct client JSON or streaming events"]</small></div>
+                <div class="guide-response-branch guide-response-native"><span>@Localizer["SAME DIALECT"]</span><strong>@Localizer["Wire Writer"]</strong><small>@Localizer["Preserve protocol-specific payload"]</small></div>
+                <div class="guide-response-branch guide-response-cross"><span>@Localizer["CROSS DIALECT"]</span><strong>@Localizer["Decoder → Event IR → Client Writer"]</strong><small>@Localizer["Reconstruct client JSON or streaming events"]</small></div>
             </div>
 
             <div class="alert guide-boundary-alert mb-4" role="note" data-responses-contract="native-state">
@@ -329,16 +328,16 @@
 
             <div class="guide-timeout-grid mb-4">
                 <div class="guide-timeout-card guide-timeout-data" data-timeout-scope="headers-only">
-                    <span>01 · @Localizer["DATA PLANE"]</span><strong>@(vm?.RequestTimeoutSeconds.ToString() ?? "—") s</strong><h3>@Localizer["Response-header deadline"]</h3><p>@Localizer["Starts after a provider concurrency slot is acquired. Covers DNS, connection, TLS, cold model loading, and waiting for upstream headers."]</p>
+                    <span>01 · @Localizer["Data Plane"]</span><strong>@(vm?.RequestTimeoutSeconds.ToString() ?? "—") s</strong><h3>@Localizer["Response-header deadline"]</h3><p>@Localizer["Starts after a provider concurrency slot is acquired. Covers DNS, connection, TLS, cold model loading, and waiting for upstream headers."]</p>
                 </div>
                 <div class="guide-timeout-card guide-timeout-control">
-                    <span>02 · @Localizer["CONTROL PLANE"]</span><strong>10–@Model.Providers.Where(p => p.ProviderType == ProviderType.Ollama).Select(p => p.HealthCheckTimeoutSeconds).DefaultIfEmpty(10).Max() s</strong><h3>@Localizer["Provider health probes"]</h3><p>@Localizer["Ollama uses its configured timeout for /api/tags and /api/ps. OpenAI /v1/models is fixed at 10 s."]</p>
+                    <span>02 · @Localizer["Control Plane"]</span><strong>10–@Model.Providers.Where(p => p.ProviderType == ProviderType.Ollama).Select(p => p.HealthCheckTimeoutSeconds).DefaultIfEmpty(10).Max() s</strong><h3>@Localizer["Provider health probes"]</h3><p>@Localizer["Ollama uses its configured timeout for /api/tags and /api/ps. OpenAI /v1/models is fixed at 10 s."]</p>
                 </div>
                 <div class="guide-timeout-card guide-timeout-warmup">
-                    <span>03 · @Localizer["WARMUP PLANE"]</span><strong>1800 s</strong><h3>@Localizer["Ollama model warmup"]</h3><p>@Localizer["Fallback per-model loading timeout. Native Ollama only; the background job runs every 5 minutes."]</p>
+                    <span>03 · @Localizer["Warmup Plane"]</span><strong>1800 s</strong><h3>@Localizer["Ollama model warmup"]</h3><p>@Localizer["Fallback per-model loading timeout. Native Ollama only; the background job runs every 5 minutes."]</p>
                 </div>
                 <div class="guide-timeout-card guide-timeout-dashboard" data-dashboard-timeouts="ollama-ps-3-version-5-openai-models-10">
-                    <span>04 · @Localizer["DASHBOARD PLANE"]</span><strong>3 / 5 / 10 s</strong><h3>@Localizer["Quick admin probes"]</h3><p>@Localizer["/api/ps: 3 s · /api/version: 5 s · /v1/models: 10 s. UI-only; no health state is persisted."]</p>
+                    <span>04 · @Localizer["Dashboard Plane"]</span><strong>3 / 5 / 10 s</strong><h3>@Localizer["Quick admin probes"]</h3><p>@Localizer["/api/ps: 3 s · /api/version: 5 s · /v1/models: 10 s. UI-only; no health state is persisted."]</p>
                 </div>
             </div>
 
@@ -388,7 +387,7 @@
                 <div class="col-lg-6">
                     <div class="card guide-card h-100">
                         <div class="card-body p-lg-4">
-                            <div class="guide-observe-heading"><span><i data-lucide="database"></i></span><div><small>@Localizer["AUDIT EVENTS"]</small><h3>@Localizer["ClickHouse log pipeline"]</h3></div></div>
+                            <div class="guide-observe-heading"><span><i data-lucide="database"></i></span><div><small>@Localizer["AUDIT EVENTS"]</small><h3>@Localizer["ClickHouse Log Pipeline"]</h3></div></div>
                             <div class="guide-observe-flow"><strong>@Localizer["Resolved AI request"]</strong><i data-lucide="arrow-right"></i><strong>@Localizer["Buffer"]</strong><i data-lucide="arrow-right"></i><strong>ClickHouse</strong></div>
                             <ul class="guide-check-list text-body-secondary"><li>@Localizer["Bounded Channel<RequestLog>: 10,000 entries"]</li><li>@Localizer["DropWrite when full; enqueue never blocks the request"]</li><li>@Localizer["Flush every 2 minutes in batches"]</li><li>@Localizer["User, model, provider, token, latency, status, and conversation fields"]</li></ul>
                         </div>

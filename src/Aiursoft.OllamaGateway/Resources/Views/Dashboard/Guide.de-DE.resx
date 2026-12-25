@@ -205,7 +205,7 @@
     <value>Deaktiviert</value>
   </data>
   <data name="DropWrite when full; enqueue never blocks the request" xml:space="preserve">
-    <value>DropWrite bei Volldauer; Einreihung blockiert die Anfrage niemals</value>
+    <value>DropWrite, wenn voll; Einreihung blockiert die Anfrage niemals</value>
   </data>
   <data name="Dual observability pipeline" xml:space="preserve">
     <value>Duale Observability-Pipeline</value>
@@ -478,7 +478,7 @@
     <value>Anbietertyp: OpenAI</value>
   </data>
   <data name="Provider types" xml:space="preserve">
-    <value>Anbiertypen</value>
+    <value>Anbietertypen</value>
   </data>
   <data name="Provider → Health Check Timeout (s)" xml:space="preserve">
     <value>Anbieter → Zeitüberschreitung für Gesundheitsprüfung (s)</value>
@@ -490,7 +490,7 @@
     <value>Warteschlange, bis ein Slot frei wird — verbraucht NICHT das Timeout des virtuellen Modells.</value>
   </data>
   <data name="Queue wait is outside the VM timeout" xml:space="preserve">
-    <value>Warteschlangenwartung liegt außerhalb des VM-Timeouts</value>
+    <value>Wartezeit in der Warteschlange liegt außerhalb des VM-Timeouts</value>
   </data>
   <data name="Quick admin dashboard ping. Does NOT write to DB — UI-only." xml:space="preserve">
     <value>Schneller Admin-Dashboard-Ping. Schreibt NICHT in die DB – nur für die Benutzeroberfläche.</value>
@@ -661,7 +661,7 @@
     <value>Aufwärm-Ebene</value>
   </data>
   <data name="Web session" xml:space="preserve">
-    <value>Websitz</value>
+    <value>Web-Sitzung</value>
   </data>
   <data name="Weighted Random" xml:space="preserve">
     <value>Gewichtete Zufallsauswahl</value>
@@ -676,7 +676,7 @@
     <value>Konfiguriert unter</value>
   </data>
   <data name="Wire Writer" xml:space="preserve">
-    <value>Kabelschreiber</value>
+    <value>Protokoll-Writer</value>
   </data>
   <data name="With" xml:space="preserve">
     <value>Mit</value>
@@ -766,4 +766,7 @@
     <value>{0} s</value>
   </data>
 
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>Das konfigurierte Standardmodell {0} entspricht keinem virtuellen Chat-Modell in der Datenbank. Anfragen ohne explizites Modell können nicht aufgelöst werden.</value>
+  </data>
 </root>

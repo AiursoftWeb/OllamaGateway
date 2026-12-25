@@ -1471,7 +1471,7 @@
     <value>Các giá trị VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, &lt;code&gt;NumPredict&lt;/code&gt; và &lt;code&gt;Thinking&lt;/code&gt; ghi đè lên các trường đích của chúng. Các thành viên lồng nhau hiện có trong &lt;code&gt;chat_template_kwargs&lt;/code&gt; được giữ nguyên xung quanh &lt;code&gt;enable_thinking&lt;/code&gt;.</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override &lt;code&gt;temperature&lt;/code&gt;, &lt;code&gt;top_p&lt;/code&gt;, and &lt;code&gt;max_output_tokens&lt;/code&gt;. Other VM sampling fields are not applicable." xml:space="preserve">
-    <value>Các trường `Temperature`, `TopP` và `NumPredict` của VM sẽ ghi đè lên `temperature`, `top_p` và `max_output_tokens`. Các trường lấy mẫu VM khác không áp dụng.</value>
+    <value>Các trường &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt; và &lt;code&gt;NumPredict&lt;/code&gt; của VM sẽ ghi đè lên &lt;code&gt;temperature&lt;/code&gt;, &lt;code&gt;top_p&lt;/code&gt; và &lt;code&gt;max_output_tokens&lt;/code&gt;. Các trường lấy mẫu VM khác không áp dụng.</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override &lt;code&gt;temperature&lt;/code&gt;, &lt;code&gt;top_p&lt;/code&gt;, and &lt;code&gt;max_output_tokens&lt;/code&gt;. Other nested Responses fields remain untouched." xml:space="preserve">
     <value>VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, và &lt;code&gt;NumPredict&lt;/code&gt; ghi đè lên &lt;code&gt;temperature&lt;/code&gt;, &lt;code&gt;top_p&lt;/code&gt;, và &lt;code&gt;max_output_tokens&lt;/code&gt;. Các trường Responses lồng nhau khác vẫn giữ nguyên.</value>
@@ -1594,4 +1594,7 @@
     <value>→ Nhà cung cấp tương thích OpenAI</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>Nâng tầm {0} nguyên bản của bạn</value>
+  </data>
 </root>

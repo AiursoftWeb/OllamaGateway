@@ -6,45 +6,51 @@
 @{
     // These values come from IBackgroundJob at runtime. Keeping the concrete keys in this
     // view allows the localization extractor to populate the Jobs view resources.
-    _ = Localizer["Dummy Job"];
-    _ = Localizer["Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly."];
-    _ = Localizer["Orphan Avatar Cleanup"];
-    _ = Localizer["Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space."];
-    _ = Localizer["Backend Health Monitor"];
-    _ = Localizer["Checks the health of all AI provider backends and updates their availability status in the database."];
-    _ = Localizer["Model Warmup"];
-    _ = Localizer["Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM."];
-    _ = Localizer["Usage Flush"];
-    _ = Localizer["Flushes in-memory API usage counters to the database to keep usage statistics up to date."];
-    _ = Localizer["ClickHouse Log Flush"];
-    _ = Localizer["Drains the in-memory request log buffer and writes batches to ClickHouse."];
+    var jobStrings = new Dictionary<string, LocalizedHtmlString>(StringComparer.Ordinal)
+    {
+        ["Dummy Job"] = Localizer["Dummy Job"],
+        ["Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly."] = Localizer["Simulates work for 5–15 seconds with a 10% random failure rate. Use this to verify that the background job framework is working correctly."],
+        ["Orphan Avatar Cleanup"] = Localizer["Orphan Avatar Cleanup"],
+        ["Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space."] = Localizer["Scans the avatar storage directory and deletes image files that are no longer referenced by any user account, freeing disk space."],
+        ["Backend Health Monitor"] = Localizer["Backend Health Monitor"],
+        ["Checks the health of all AI provider backends and updates their availability status in the database."] = Localizer["Checks the health of all AI provider backends and updates their availability status in the database."],
+        ["Model Warmup"] = Localizer["Model Warmup"],
+        ["Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM."] = Localizer["Sends keep-alive requests to all configured Ollama providers to prevent model unloading from GPU/RAM."],
+        ["Usage Flush"] = Localizer["Usage Flush"],
+        ["Flushes in-memory API usage counters to the database to keep usage statistics up to date."] = Localizer["Flushes in-memory API usage counters to the database to keep usage statistics up to date."],
+        ["ClickHouse Log Flush"] = Localizer["ClickHouse Log Flush"],
+        ["Drains the in-memory request log buffer and writes batches to ClickHouse."] = Localizer["Drains the in-memory request log buffer and writes batches to ClickHouse."],
+    };
+
+    string LocalizeJobText(string? text) =>
+        string.IsNullOrEmpty(text) ? string.Empty : (jobStrings.TryGetValue(text, out var loc) ? loc.Value : text);
 
     string ToFriendlyDuration(TimeSpan value)
     {
         if (value <= TimeSpan.Zero)
         {
-            return Localizer["{0}s", 0].Value;
+            return string.Format(CultureInfo.CurrentCulture, Localizer["{0}s"].Value, 0);
         }
 
         var parts = new List<string>();
         if (value.Days > 0)
         {
-            parts.Add(Localizer["{0}d", value.Days].Value);
+            parts.Add(string.Format(CultureInfo.CurrentCulture, Localizer["{0}d"].Value, value.Days));
         }
         if (value.Hours > 0)
         {
-            parts.Add(Localizer["{0}h", value.Hours].Value);
+            parts.Add(string.Format(CultureInfo.CurrentCulture, Localizer["{0}h"].Value, value.Hours));
         }
         if (value.Minutes > 0)
         {
-            parts.Add(Localizer["{0}m", value.Minutes].Value);
+            parts.Add(string.Format(CultureInfo.CurrentCulture, Localizer["{0}m"].Value, value.Minutes));
         }
         if (value.Seconds > 0)
         {
-            parts.Add(Localizer["{0}s", value.Seconds].Value);
+            parts.Add(string.Format(CultureInfo.CurrentCulture, Localizer["{0}s"].Value, value.Seconds));
         }
 
-        return parts.Count == 0 ? Localizer["{0}s", 0].Value : string.Join(" ", parts.Take(2));
+        return parts.Count == 0 ? string.Format(CultureInfo.CurrentCulture, Localizer["{0}s"].Value, 0) : string.Join(" ", parts.Take(2));
     }
 
     var scheduledTaskByType = Model.ScheduledTasks
@@ -69,9 +75,9 @@
         @foreach (var job in Model.RegisteredJobs)
         {
             var hasSchedule = scheduledTaskByType.TryGetValue(job.JobType, out var schedule);
-            var scheduleText = hasSchedule
-                ? Localizer["Every {0}, first run in {1}", ToFriendlyDuration(schedule!.Period), ToFriendlyDuration(schedule.StartDelay)].Value
-                : Localizer["Never run"].Value;
+            Microsoft.AspNetCore.Html.IHtmlContent scheduleText = hasSchedule
+                ? Localizer["Every {0}, first run in {1}", ToFriendlyDuration(schedule!.Period), ToFriendlyDuration(schedule.StartDelay)]
+                : Localizer["Never run"];
             var hasLastRun = lastRunAtByType.TryGetValue(job.JobType, out var lastRunAt);
 
             <div class="col-12 col-md-6 col-xl-4">
@@ -79,9 +85,9 @@
                     <div class="card-body d-flex flex-column">
                         <div class="d-flex align-items-start mb-2">
                             <span class="badge bg-primary-subtle text-primary me-2 mt-1" style="font-size: 0.7rem;">@Localizer["JOB"]</span>
-                            <h6 class="card-title mb-0 fw-semibold">@(job.Name ?? job.JobType.Name)</h6>
+                            <h6 class="card-title mb-0 fw-semibold">@LocalizeJobText(job.Name ?? job.JobType.Name)</h6>
                         </div>
-                        <p class="card-text text-muted small mb-3 flex-grow-1">@(job.Description ?? string.Empty)</p>
+                        <p class="card-text text-muted small mb-3 flex-grow-1">@LocalizeJobText(job.Description)</p>
                         <p class="card-text mb-3">
                             <span class="badge @(hasSchedule ? "bg-info-subtle text-info" : "bg-secondary-subtle text-secondary")" style="font-size: 0.75rem;">
                                 @scheduleText

@@ -427,7 +427,7 @@
     <value>1つのセマンティックコア、プロトコル対応のエッジ</value>
   </data>
   <data name="Only shared semantics are translated. Wire extensions prefer a matching backend and fall back to the documented semantic subset; opaque content and unsupported stateful operations remain hard rejections." xml:space="preserve">
-    <value>共有セマンティクスのみが翻訳されます。ワイヤ拡張は一致するバックエンドを優先し、文書化されたセマンティックサブセットにフォールバックします。不透明なコンテンツおよびサポートされていないステートフル操作は、硬性拒否のままです。</value>
+    <value>共有セマンティクスのみが翻訳されます。ワイヤ拡張は一致するバックエンドを優先し、文書化されたセマンティックサブセットにフォールバックします。不透明なコンテンツおよびサポートされていないステートフル操作は、厳格な拒否（ハード拒否）のままです。</value>
   </data>
   <data name="Open Traffic Visualization" xml:space="preserve">
     <value>トラフィック可視化を開く</value>
@@ -604,7 +604,7 @@
     <value>グローバルのデフォルトチャットモデルはに設定されています</value>
   </data>
   <data name="The virtual-model deadline no longer applies to the response body. Streaming may continue for hours, but transport failure, upstream closure, client cancellation, gateway shutdown, or decoding errors can still end it." xml:space="preserve">
-    <value>仮想モデルの期限はレスポンスボディには適用されなくなります。ストリーミングは数時間継続する可能性がありますが、トランスポート障害、アップストリーム接続の閉じ、クライアントによるキャンセル、ゲートウェイのシャットダウン、またはデコードエラーによって終了する可能性があります。</value>
+    <value>仮想モデルの期限はレスポンスボディには適用されなくなります。ストリーミングは数時間継続する可能性がありますが、トランスポート障害、アップストリームによる接続終了、クライアントによるキャンセル、ゲートウェイのシャットダウン、またはデコードエラーによって終了する可能性があります。</value>
   </data>
   <data name="The warmup background job pings configured models every 5 min to prevent unloading." xml:space="preserve">
     <value>ウォームアップ用のバックグラウンドジョブは、モデルのアンロードを防ぐために、設定されたモデルを5分ごとにピングします。</value>
@@ -679,7 +679,7 @@
     <value>設定場所</value>
   </data>
   <data name="Wire Writer" xml:space="preserve">
-    <value>ワイターライター</value>
+    <value>ワイヤーライター</value>
   </data>
   <data name="With" xml:space="preserve">
     <value>～と共に</value>
@@ -769,4 +769,7 @@
     <value>{0} 秒</value>
   </data>
 
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>設定されているデフォルトモデル {0} はデータベース内のチャット仮想モデルと一致しません。モデルを明示しないリクエストは解決できません。</value>
+  </data>
 </root>

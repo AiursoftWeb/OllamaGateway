@@ -259,7 +259,7 @@
     <value>每 2 分鐘批次寫入</value>
   </data>
   <data name="Flush every 3 minutes" xml:space="preserve">
-    <value>每 3 分鐘清除一次</value>
+    <value>每 3 分鐘寫入一次</value>
   </data>
   <data name="Four independent timeout planes" xml:space="preserve">
     <value>四個獨立的逾時層面</value>
@@ -385,7 +385,7 @@
     <value>僅支援原生 Ollama。若選用的後端非 Ollama，將回傳 HTTP 501。</value>
   </data>
   <data name="Native Responses" xml:space="preserve">
-    <value>原生回應</value>
+    <value>原生 Responses</value>
   </data>
   <data name="No backends configured for this virtual model." xml:space="preserve">
     <value>此虛擬模型未設定任何後端。</value>
@@ -493,7 +493,7 @@
     <value>排隊等待空位出現 — 不會消耗虛擬模型逾時時間。</value>
   </data>
   <data name="Queue wait is outside the VM timeout" xml:space="preserve">
-    <value>佇列等待時間超出 VM 逾時限制</value>
+    <value>佇列等待時間不計入虛擬模型逾時</value>
   </data>
   <data name="Quick admin dashboard ping. Does NOT write to DB — UI-only." xml:space="preserve">
     <value>快速管理面板健康檢查。不會寫入資料庫——僅供介面使用。</value>
@@ -679,7 +679,7 @@
     <value>設定位置</value>
   </data>
   <data name="Wire Writer" xml:space="preserve">
-    <value>電線編寫器</value>
+    <value>協定寫入器</value>
   </data>
   <data name="With" xml:space="preserve">
     <value>搭配</value>
@@ -769,4 +769,7 @@
     <value>{0} 秒</value>
   </data>
 
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>設定的預設模型 {0} 與資料庫中任何對話虛擬模型皆不相符。未明確指定模型的請求將無法解析。</value>
+  </data>
 </root>

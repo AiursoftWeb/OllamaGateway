@@ -67,7 +67,7 @@
     <value>&lt;code&gt;OpenAiChatRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;。Responses 輸出項目/事件透過 Responses 解碼器與 Chat 用戶端寫入器返回。</value>
   </data>
   <data name="&lt;code&gt;OpenAiEmbeddingClientAdapter&lt;/code&gt; + &lt;code&gt;OpenAiEmbeddingProviderAdapter&lt;/code&gt;. No VM sampling/context override is injected into an OpenAI embedding request." xml:space="preserve">
-    <value>&lt;code&gt;OpenAiEmbeddingClientAdapter&lt;/code&gt; + &lt;code&gt;OpenAiEmbeddingProviderAdapter&lt;/code&gt;。OpenAI 嵌入請求中不會注入 VM 取樣/內容覆寫。</value>
+    <value>&lt;code&gt;OpenAiEmbeddingClientAdapter&lt;/code&gt; + &lt;code&gt;OpenAiEmbeddingProviderAdapter&lt;/code&gt;。OpenAI 嵌入請求中不會注入 VM 取樣/上下文覆寫。</value>
   </data>
   <data name="&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt;. Ollama output becomes typed Responses Items and typed SSE events." xml:space="preserve">
     <value>&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → 標準 IL → &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt;。Ollama 輸出會轉為具型的 Responses Items 與具型 SSE 事件。</value>
@@ -283,7 +283,7 @@
     <value>將來自完全不同供應商的多個模型融合為單一虛擬模型。混合 Ollama 後端與 OpenAI 相容服務 — 您的客戶看到的是單一統一端點，而閘道器在幕後處理所有路由與翻譯工作。</value>
   </data>
   <data name="Build once, run anywhere. Fully containerized architecture." xml:space="preserve">
-    <value>一次建置，随处執行。完全容器化架構。</value>
+    <value>一次建置，隨處執行。完全容器化架構。</value>
   </data>
   <data name="Build your next big thing," xml:space="preserve">
     <value>打造你的下一個大事業，</value>
@@ -709,10 +709,10 @@
     <value>一次檢視一條翻譯路由。</value>
   </data>
   <data name="Instructions, message Items, text, images, function calls/results, function tool definitions, temperature, top-p, output-token limit, reasoning effort/output, structured format, stream, finish reason, and usage." xml:space="preserve">
-    <value>指示、訊息項目、文字、圖片、函式呼叫/結果、函式工具定義、溫度、top-p、輸出 token 限制、推理努力/輸出、結構化格式、串流、結束原因與使用量。</value>
+    <value>指示、訊息項目、文字、圖片、函式呼叫/結果、函式工具定義、溫度、top-p、輸出 token 限制、推理強度/輸出、結構化格式、串流、結束原因與使用量。</value>
   </data>
   <data name="Instructions, text/images, function tools/calls/results, temperature, top-p, token limit, reasoning effort/output, structured output, stream, finish state, and usage." xml:space="preserve">
-    <value>指示、文字/圖片、函式工具/呼叫/結果、溫度、top-p、token 限制、推理 effort/輸出、結構化輸出、串流、完成狀態與使用量。</value>
+    <value>指示、文字/圖片、函式工具/呼叫/結果、溫度、top-p、token 限制、推理強度/輸出、結構化輸出、串流、完成狀態與使用量。</value>
   </data>
   <data name="Integrated File Management" xml:space="preserve">
     <value>整合式檔案管理</value>
@@ -1015,7 +1015,7 @@
     <value>OllamaGateway：企業級 API 認證、請求審計與虛擬模型管理——您安全、私密的 AI 閘道。</value>
   </data>
   <data name="One Click Start" xml:space="preserve">
-    <value>一键啟動</value>
+    <value>一鍵啟動</value>
   </data>
   <data name="Only gateway-owned fields are rewritten: virtual model → physical model upstream, physical model → virtual model downstream; &lt;code&gt;stream&lt;/code&gt; is normalized; missing &lt;code&gt;keep_alive&lt;/code&gt; receives the request/provider default." xml:space="preserve">
     <value>僅重寫閘道器專屬欄位：向上游時將虛擬模型映射為實體模型，向下游時將實體模型映射為虛擬模型；&lt;code&gt;stream&lt;/code&gt; 會進行正規化處理；若未提供 &lt;code&gt;keep_alive&lt;/code&gt;，則採用請求或服務商的預設值。</value>
@@ -1207,7 +1207,7 @@
     <value>角色/文字、data-URI 影像、函式工具/呼叫/結果、溫度、top-p、權杖限制、推理文字、結構化輸出意圖、串流、結束原因以及使用量。</value>
   </data>
   <data name="Roles/text, images, function tools/calls/results, temperature, top-p, maximum output tokens, reasoning effort/output, structured output, streaming, finish reason, and usage." xml:space="preserve">
-    <value>角色/文字、圖片、函式工具/呼叫/結果、溫度（temperature）、top-p、最大輸出 token 數、推理 effort/輸出、結構化輸出、串流、結束原因以及使用量。</value>
+    <value>角色/文字、圖片、函式工具/呼叫/結果、溫度（temperature）、top-p、最大輸出 token 數、推理強度/輸出、結構化輸出、串流、結束原因以及使用量。</value>
   </data>
   <data name="Runs without any internet connection required." xml:space="preserve">
     <value>無需任何網路連接即可執行。</value>
@@ -1279,7 +1279,7 @@
     <value>無需任何設定即可啟動</value>
   </data>
   <data name="State/background requests require a Responses backend. Native Responses tools and unknown Items also require Responses. Metadata and unknown top-level controls prefer Responses and are omitted on fallback. Responses-only annotations/citations cannot be recreated from Chat output." xml:space="preserve">
-    <value>狀態/背景請求需要 Responses 後端。原生 Responses 工具和未知項目也需要 Responses。元資料和未知的頂層控制項優先使用 Responses，若無法回退則會省略。僅限 Responses 的註解/引用無法從 Chat 輸出中重建。</value>
+    <value>狀態/背景請求需要 Responses 後端。原生 Responses 工具和未知項目也需要 Responses。元資料和未知的頂層控制項優先使用 Responses，在回退時會被省略。僅限 Responses 的註解/引用無法從 Chat 輸出中重建。</value>
   </data>
   <data name="Stateful controls pass through to native Responses providers and are never silently translated." xml:space="preserve">
     <value>具狀態控制項會直接傳遞至原生 Responses 提供者，且絕不會進行靜默轉換。</value>
@@ -1489,7 +1489,7 @@
     <value>VM &lt;code&gt;Temperature&lt;/code&gt;、&lt;code&gt;TopP&lt;/code&gt; 和 &lt;code&gt;NumPredict&lt;/code&gt; 會覆寫 &lt;code&gt;temperature&lt;/code&gt;、&lt;code&gt;top_p&lt;/code&gt; 和 &lt;code&gt;max_output_tokens&lt;/code&gt;。已選取的後端在已設定時會覆寫 &lt;code&gt;reasoning.effort&lt;/code&gt;，包括直接轉送。其他巢狀 Responses 欄位保持不變。</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override Chat target controls. The selected backend overrides reasoning effort when configured; otherwise the translated client setting is kept." xml:space="preserve">
-    <value>VM &lt;code&gt;Temperature&lt;/code&gt;、&lt;code&gt;TopP&lt;/code&gt; 與 &lt;code&gt;NumPredict&lt;/code&gt; 會覆寫 Chat 目標控制項。若已選取的后端已設定推理強度，則會覆寫推理強度；否則保留已翻譯的用戶端設定。</value>
+    <value>VM &lt;code&gt;Temperature&lt;/code&gt;、&lt;code&gt;TopP&lt;/code&gt; 與 &lt;code&gt;NumPredict&lt;/code&gt; 會覆寫 Chat 目標控制項。若已選取的後端已設定推理強度，則會覆寫推理強度；否則保留已翻譯的用戶端設定。</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override Chat target fields. The selected backend overrides reasoning effort when configured; otherwise the translated client setting is kept. Ollama-only DB sampling/context controls do not apply to Chat." xml:space="preserve">
     <value>VM &lt;code&gt;Temperature&lt;/code&gt;、&lt;code&gt;TopP&lt;/code&gt; 和 &lt;code&gt;NumPredict&lt;/code&gt; 會覆寫 Chat 目標欄位。已選取的後端在已設定時會覆寫推理強度；否則保留已翻譯的用戶端設定。僅限 Ollama 的資料庫取樣/上下文控制不適用於 Chat。</value>
@@ -1501,7 +1501,7 @@
     <value>VM &lt;code&gt;Temperature&lt;/code&gt;、&lt;code&gt;TopP&lt;/code&gt; 和 &lt;code&gt;NumPredict&lt;/code&gt; 會覆寫 Responses 欄位。VM &lt;code&gt;Thinking&lt;/code&gt;、&lt;code&gt;TopK&lt;/code&gt;、&lt;code&gt;NumCtx&lt;/code&gt; 和 &lt;code&gt;RepeatPenalty&lt;/code&gt; 沒有對應的 Responses 目標欄位。</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override Responses target fields. The selected backend overrides reasoning effort when configured; otherwise the client setting is kept. VM &lt;code&gt;TopK&lt;/code&gt;, &lt;code&gt;NumCtx&lt;/code&gt;, and &lt;code&gt;RepeatPenalty&lt;/code&gt; are not Responses controls." xml:space="preserve">
-    <value>VM &lt;code&gt;Temperature&lt;/code&gt;、&lt;code&gt;TopP&lt;/code&gt; 和 &lt;code&gt;NumPredict&lt;/code&gt; 會覆寫 Responses 目標欄位。若已設定，所選後端會覆寫推理努力；否則會保留用戶端設定。VM &lt;code&gt;TopK&lt;/code&gt;、&lt;code&gt;NumCtx&lt;/code&gt; 和 &lt;code&gt;RepeatPenalty&lt;/code&gt; 不是 Responses 控制項。</value>
+    <value>VM &lt;code&gt;Temperature&lt;/code&gt;、&lt;code&gt;TopP&lt;/code&gt; 和 &lt;code&gt;NumPredict&lt;/code&gt; 會覆寫 Responses 目標欄位。若已設定，所選後端會覆寫推理強度；否則會保留用戶端設定。VM &lt;code&gt;TopK&lt;/code&gt;、&lt;code&gt;NumCtx&lt;/code&gt; 和 &lt;code&gt;RepeatPenalty&lt;/code&gt; 不是 Responses 控制項。</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override Responses target fields. VM &lt;code&gt;Thinking&lt;/code&gt;, &lt;code&gt;TopK&lt;/code&gt;, &lt;code&gt;NumCtx&lt;/code&gt;, and &lt;code&gt;RepeatPenalty&lt;/code&gt; are not Responses controls." xml:space="preserve">
     <value>VM &lt;code&gt;Temperature&lt;/code&gt;、&lt;code&gt;TopP&lt;/code&gt; 和 &lt;code&gt;NumPredict&lt;/code&gt; 會覆寫 Responses 目標欄位。VM &lt;code&gt;Thinking&lt;/code&gt;、&lt;code&gt;TopK&lt;/code&gt;、&lt;code&gt;NumCtx&lt;/code&gt; 和 &lt;code&gt;RepeatPenalty&lt;/code&gt; 並非 Responses 控制參數。</value>
@@ -1606,4 +1606,7 @@
     <value>→ OpenAI 相容提供者</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>全面強化您的原生 {0}</value>
+  </data>
 </root>

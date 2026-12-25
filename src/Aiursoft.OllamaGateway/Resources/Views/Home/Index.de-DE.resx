@@ -157,7 +157,7 @@
     <value>Alias -&gt; Real</value>
   </data>
   <data name="All Ollama VM controls apply and override translated values: sampling, context, repeat penalty, token limit, and thinking. Ollama-only DB controls may be injected." xml:space="preserve">
-    <value>Alle Ollama-VM-Steuerungen gelten und überschreiben übersetzte Werte: Sampling, Kontext, Wiederholungsbuße, Token-Grenzwert und Denken. Nur für Ollama bestimmte DB-Steuerungen können eingefügt werden.</value>
+    <value>Alle Ollama-VM-Steuerungen gelten und überschreiben übersetzte Werte: Sampling, Kontext, Wiederholungsstrafe, Token-Grenzwert und Denken. Nur für Ollama bestimmte DB-Steuerungen können eingefügt werden.</value>
   </data>
   <data name="All Ollama VM controls apply. &lt;code&gt;TopK&lt;/code&gt;, &lt;code&gt;NumCtx&lt;/code&gt;, &lt;code&gt;RepeatPenalty&lt;/code&gt;, and &lt;code&gt;Thinking&lt;/code&gt; can be injected from DB even though Anthropic request fields do not directly express them." xml:space="preserve">
     <value>Alle Ollama-VM-Steuerelemente gelten. &lt;code&gt;TopK&lt;/code&gt;, &lt;code&gt;NumCtx&lt;/code&gt;, &lt;code&gt;RepeatPenalty&lt;/code&gt; und &lt;code&gt;Thinking&lt;/code&gt; können aus der Datenbank injiziert werden, auch wenn die Anthropic-Anfragefelder diese nicht direkt abbilden.</value>
@@ -1051,7 +1051,7 @@
     <value>OpenAI-Embedding-Erweiterungen außerhalb des gemeinsam genutzten Eingabefelds werden nicht in die anbieterspezifische Anfrage oder die rekonstruierte Antwort übernommen.</value>
   </data>
   <data name="OpenAI embedding input" xml:space="preserve">
-    <value>OpenAI-Eingabebetten</value>
+    <value>OpenAI-Embedding-Eingabe</value>
   </data>
   <data name="OpenAI multimodal content array is extracted: image_url data goes to the Ollama images array, text becomes content." xml:space="preserve">
     <value>OpenAI multimodal content array wird extrahiert: image_url-Daten gehen in das Ollama images array, Text wird zu Inhalt.</value>
@@ -1591,4 +1591,7 @@
     <value>→ OpenAI-kompatibler Anbieter</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>Bringen Sie Ihr natives {0} auf das nächste Level</value>
+  </data>
 </root>

@@ -46,7 +46,7 @@
     <value>&lt;code&gt;AnthropicChatRequestDecoder&lt;/code&gt; → IL القياسي → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. يتم فك ترميز JSON/SSE للمحادثة وإعادة بنائها كإخراج Anthropic Messages.</value>
   </data>
   <data name="&lt;code&gt;AnthropicChatRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;. Responses Items/events are decoded and rebuilt as Anthropic content blocks and SSE." xml:space="preserve">
-    <value>&lt;code&gt;AnthropicChatRequestDecoder&lt;/code&gt; → IL القياسي → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;. يتم فك ترميز عناصر/أحداث الاستجابة وإعادة بنائها كتُحَف محتوى Anthropic و SSE.</value>
+    <value>&lt;code&gt;AnthropicChatRequestDecoder&lt;/code&gt; → IL القياسي → &lt;code&gt;OpenAiResponsesProviderRequestAdapter&lt;/code&gt;. يتم فك ترميز عناصر/أحداث الاستجابة وإعادة بنائها ككتل محتوى Anthropic و SSE.</value>
   </data>
   <data name="&lt;code&gt;OllamaChatRequestDecoder&lt;/code&gt; performs capability inspection; &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt; clones the original JSON; &lt;code&gt;OllamaChatWireResponseWriter&lt;/code&gt; keeps NDJSON records in the Ollama dialect." xml:space="preserve">
     <value>&lt;code&gt;OllamaChatRequestDecoder&lt;/code&gt; يؤدي فحص القدرات؛ &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt; ينسخ JSON الأصلي؛ &lt;code&gt;OllamaChatWireResponseWriter&lt;/code&gt; يحافظ على سجلات NDJSON في لهجة Ollama.</value>
@@ -901,7 +901,7 @@
     <value>لا يعتمد على أي مزود سحابي. شغّل في أي مكان وفي أي وقت.</value>
   </data>
   <data name="No known Chat field is intentionally dropped on this route. Unknown/Chat-only fields prefer a Chat Completions backend, with semantic translation as fallback when no matching backend is available. Valid JSON may be reserialized." xml:space="preserve">
-    <value>لا يتم إسقاط أي حقل معروف لـ Chat عمدًا على هذا المسار. تفضّل الحقول المجهورة/الحصرية لـ Chat خلفية Chat Completions، مع الترجمة الدلالية كحل بديل عند عدم توفر خلفية مطابقة. قد يُعاد تسلسل JSON الصالح.</value>
+    <value>لا يتم إسقاط أي حقل معروف لـ Chat عمدًا على هذا المسار. تفضّل الحقول المجهولة/الحصرية لـ Chat خلفية Chat Completions، مع الترجمة الدلالية كحل بديل عند عدم توفر خلفية مطابقة. قد يُعاد تسلسل JSON الصالح.</value>
   </data>
   <data name="No known Ollama field is intentionally dropped on this route. Unknown fields make an Ollama-native backend preferred; if none is available, the request may use a documented translated subset. Valid JSON may be reserialized." xml:space="preserve">
     <value>لا يتم إسقاط أي حقل معروف في Ollama عمدًا على هذا المسار. الحقول المجهولة تجعل الخلفية الأصلية لـ Ollama مفضلة؛ وإذا لم تكن متاحة، فقد يستخدم الطلب مجموعة فرعية مترجمة موثقة. يمكن إعادة تسلسل JSON صالح.</value>
@@ -943,7 +943,7 @@
     <value>بوابة Ollama: عزّز Ollama الأصلي الخاص بك بمصادقة API على مستوى المؤسسة، ومراجعة الطلبات، وتحديد معدل الطلبات، وإدارة النماذج الافتراضية—بوابة AI آمنة وخاصة لك.</value>
   </data>
   <data name="Ollama JSON/NDJSON stays in the native dialect; model identity, answer, finish data, and usage are observed and rewritten." xml:space="preserve">
-    <value>تبقى بيانات Ollama JSON/NDJSON بالعامية الأصلية؛ ويتم رصد هوية النموذج والإجابة وبيانات الانتهاء والاستخدام وإعادة كتابتها.</value>
+    <value>تبقى بيانات Ollama JSON/NDJSON باللهجة الأصلية؛ ويتم رصد هوية النموذج والإجابة وبيانات الانتهاء والاستخدام وإعادة كتابتها.</value>
   </data>
   <data name="Ollama Native only" xml:space="preserve">
     <value>Ollama أصلي فقط</value>
@@ -985,7 +985,7 @@
     <value>توجيه التوافر العالي لـ OllamaGateway</value>
   </data>
   <data name="OllamaGateway goes beyond simple proxying. It intelligently distributes requests across multiple underlying models, automatically falls back when a provider is unavailable, and lets you combine models from different providers into a single virtual model." xml:space="preserve">
-    <value>تتجاوز OllamaGateway مجرد الوكيل البسيط. فهي توزع الطلبات بذكاء عبر نماذج أساسية متعددة، وتسقط تلقائياً عند عدم توفر مزود، وتتيح لك دمج نماذج من مزودين مختلفين في نموذج افتراضي واحد.</value>
+    <value>تتجاوز OllamaGateway مجرد الوكيل البسيط. فهي توزع الطلبات بذكاء عبر نماذج أساسية متعددة، وتنتقل تلقائيًا إلى البديل عند عدم توفر مزود، وتتيح لك دمج نماذج من مزودين مختلفين في نموذج افتراضي واحد.</value>
   </data>
   <data name="OllamaGateway has been officially tested and is fully compatible with popular ecosystem tools including Claude Code, Open-WebUI, Opencode, and Roocode. Its robust API translation makes it the ideal choice for deploying autonomous AI agents." xml:space="preserve">
     <value>تم اختبار OllamaGateway رسميًا وهو متوافق تمامًا مع أدوات النظم البيئية الشائعة بما في ذلك Claude Code و Open-WebUI و Opencode و Roocode. يجعله تحويل واجهة برمجة التطبيقات القوي الخيار المثالي لنشر وكلاء الذكاء الاصطناعي المستقلين.</value>
@@ -1486,7 +1486,7 @@
     <value>تتجاوز قيم النموذج الافتراضي &lt;code&gt;Temperature&lt;/code&gt; و&lt;code&gt;TopP&lt;/code&gt; و&lt;code&gt;NumPredict&lt;/code&gt; حقول الاستجابة. يتجاوز الخادم الخلفي المحدد جهد الاستدلال عند ضبطه؛ وإلا يُحافظ على إعداد العميل. لا توجد حقول استجابة مستهدفة لقيم النموذج الافتراضي &lt;code&gt;TopK&lt;/code&gt; و&lt;code&gt;NumCtx&lt;/code&gt; و&lt;code&gt;RepeatPenalty&lt;/code&gt;.</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override Responses fields. VM &lt;code&gt;Thinking&lt;/code&gt;, &lt;code&gt;TopK&lt;/code&gt;, &lt;code&gt;NumCtx&lt;/code&gt;, and &lt;code&gt;RepeatPenalty&lt;/code&gt; have no Responses target field." xml:space="preserve">
-    <value>تجاوز حقول استجابات &lt;code&gt;VM&lt;/code&gt; &lt;code&gt;Temperature&lt;/code&gt;، و&lt;code&gt;TopP&lt;/code&gt;، و&lt;code&gt;NumPredict&lt;/code&gt;. لا توجد حقول هدف في الاستجابات لـ&lt;code&gt;VM&lt;/code&gt; &lt;code&gt;Thinking&lt;/code&gt;، و&lt;code&gt;TopK&lt;/code&gt;، و&lt;code&gt;NumCtx&lt;/code&gt;، و&lt;code&gt;RepeatPenalty&lt;/code&gt;.</value>
+    <value>تتجاوز حقول &lt;code&gt;Temperature&lt;/code&gt; و&lt;code&gt;TopP&lt;/code&gt; و&lt;code&gt;NumPredict&lt;/code&gt; في النموذج الافتراضي (VM) حقول Responses. لا توجد حقول هدف في Responses لـ &lt;code&gt;Thinking&lt;/code&gt; و&lt;code&gt;TopK&lt;/code&gt; و&lt;code&gt;NumCtx&lt;/code&gt; و&lt;code&gt;RepeatPenalty&lt;/code&gt;.</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override Responses target fields. The selected backend overrides reasoning effort when configured; otherwise the client setting is kept. VM &lt;code&gt;TopK&lt;/code&gt;, &lt;code&gt;NumCtx&lt;/code&gt;, and &lt;code&gt;RepeatPenalty&lt;/code&gt; are not Responses controls." xml:space="preserve">
     <value>تتجاوز خيارات &lt;code&gt;Temperature&lt;/code&gt; و&lt;code&gt;TopP&lt;/code&gt; و&lt;code&gt;NumPredict&lt;/code&gt; في VM حقول الهدف الخاصة بـ Responses. تتجاوز الخلفية المحددة جهد الاستدلال عند تكوينه؛ وإلا يتم الحفاظ على إعداد العميل. خيارات &lt;code&gt;TopK&lt;/code&gt; و&lt;code&gt;NumCtx&lt;/code&gt; و&lt;code&gt;RepeatPenalty&lt;/code&gt; في VM ليست من عناصر التحكم في Responses.</value>
@@ -1591,4 +1591,7 @@
     <value>→ مزود متوافق مع OpenAI</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>عزّز {0} الأصلي لديك</value>
+  </data>
 </root>

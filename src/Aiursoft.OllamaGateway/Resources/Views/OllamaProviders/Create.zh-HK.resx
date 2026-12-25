@@ -88,7 +88,7 @@
     <value>模型權重於最後一次請求後在 GPU VRAM 中保留的時間。使用 Ollama 持續時間格式：(數字)(單位) — 例如：</value>
   </data>
   <data name="How long the background health monitor waits when probing this provider&apos;s /api/tags and /api/ps endpoints. Set higher for providers with slow storage (HDD/NAS) where scanning model directories may take tens of seconds." xml:space="preserve">
-    <value>背景健康監控在探測此提供者嘅 /api/tags 同 /api/ps 端點時會等待幾耐。對於使用慢速儲存（HDD/NAS）嘅提供者，建議設高啲，因為掃描模型目錄可能需要數十秒。</value>
+    <value>背景健康監控在探測此供應商的 /api/tags 與 /api/ps 端點時的等待時間。對於使用慢速儲存（HDD/NAS）的供應商，建議設定較高數值，因為掃描模型目錄可能需要數十秒。</value>
   </data>
   <data name="Keep Alive Policy" xml:space="preserve">
     <value>保持連線策略</value>
@@ -100,7 +100,7 @@
     <value>限制此供應商同時處理的請求數量。設為 1 即可逐一處理。等待可用名額不設逾時限制，亦不受虛擬模型回應逾時設定影響；中斷連線會取消等待。</value>
   </data>
   <data name="Matching client protocols are forwarded directly. Other supported requests are translated." xml:space="preserve">
-    <value>相符嘅用戶端協議會直接轉發。其他支援嘅請求會被轉換。</value>
+    <value>相符的用戶端協議會直接轉發。其他支援的請求會被轉換。</value>
   </data>
   <data name="Max Concurrent Requests" xml:space="preserve">
     <value>最大併發請求數</value>
@@ -175,7 +175,7 @@
     <value>已成功連接至供應商。</value>
   </data>
   <data name="Supported OpenAI generation protocols" xml:space="preserve">
-    <value>支援嘅 OpenAI 生成協定</value>
+    <value>支援的 OpenAI 生成協議</value>
   </data>
   <data name="Test Connection" xml:space="preserve">
     <value>測試連線</value>
@@ -196,7 +196,7 @@
     <value>提示：通常保持 400 及 429 未勾選，以便無效請求快速失敗，並令配額耗盡時立即觸發電路斷路器；僅對已知存在暫時性 404 的上游啟用其他 4xx。</value>
   </data>
   <data name="Waiting in the concurrency queue does NOT consume the virtual model&apos;s Request Timeout. A request will wait indefinitely for a slot — only a client disconnection (browser close, SDK timeout) stops the wait. The virtual model does not give up on a backend just because it is busy." xml:space="preserve">
-    <value>喺併發佇列入面等候唔會消耗虛擬模型嘅請求逾時時間。請求會無限等待空位——只有客戶端斷開連接（瀏覽器關閉、SDK 逾時）先會停止等待。虛擬模型唔會因為後端繁忙就放棄。</value>
+    <value>在併發佇列中等待不會消耗虛擬模型的請求逾時時間。請求會無限期等待空位——只有用戶端斷開連線（瀏覽器關閉、SDK 逾時）才會停止等待。虛擬模型不會僅因後端繁忙而放棄處理。</value>
   </data>
   <data name="When enabled, matching upstream errors retry this same backend with exponential backoff (1s, 2s, 4s) within the virtual model&apos;s Max Retries budget before falling back or returning the error." xml:space="preserve">
     <value>啟用後，符合條件的上游錯誤會以指數退避（1秒、2秒、4秒）方式重試同一後端，在虛擬模型的「最大重試次數」預算內進行，之後才會回退或返回錯誤。</value>

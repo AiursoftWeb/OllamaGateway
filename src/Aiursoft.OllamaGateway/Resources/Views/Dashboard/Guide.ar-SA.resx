@@ -301,7 +301,7 @@
     <value>المدة التي ينتظرها مراقب الصحة في الخلفية أثناء فحص /api/tags و/api/ps</value>
   </data>
   <data name="How long the gateway waits for the backend to START responding to a user request" xml:space="preserve">
-    <value>مدى انتظار البوابة للbackend للبدء في الاستجابة لطلب المستخدم</value>
+    <value>مدى انتظار البوابة للخادم الخلفي للبدء في الاستجابة لطلب المستخدم</value>
   </data>
   <data name="How long the gateway waits for the backend to START responding. Does NOT include auth, rate-limit queue, or concurrency-slot waiting. Once streaming begins, no time limit applies." xml:space="preserve">
     <value>مدى انتظار البوابة من الخادم الخلفي لبدء الاستجابة. لا يشمل المصادقة، أو طابور حدود المعدل، أو انتظار فتحات التوازي. بمجرد بدء التدفق، لا ينطبق أي حد زمني.</value>
@@ -376,7 +376,7 @@
     <value>وقت تحميل النموذج (البداية الباردة على وحدة معالجة الرسومات)</value>
   </data>
   <data name="NON-BLOCKING HOT PATH" xml:space="preserve">
-    <value>المسار السريع غير الحاسم</value>
+    <value>المسار السريع غير الحاجز</value>
   </data>
   <data name="Native Ollama only. A non-Ollama selected backend returns HTTP 501." xml:space="preserve">
     <value>Ollama الأصلي فقط. أي محوّل خلفية غير Ollama محدد يعيد HTTP 501.</value>
@@ -676,7 +676,7 @@
     <value>مكان التكوين</value>
   </data>
   <data name="Wire Writer" xml:space="preserve">
-    <value>كاتب الأسلاك</value>
+    <value>كاتب البروتوكول المباشر</value>
   </data>
   <data name="With" xml:space="preserve">
     <value>مع</value>
@@ -766,4 +766,7 @@
     <value>{0} ث</value>
   </data>
 
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>النموذج الافتراضي المُكوَّن {0} لا يطابق أي نموذج دردشة افتراضي في قاعدة البيانات. لا يمكن معالجة الطلبات بدون تحديد نموذج صريح.</value>
+  </data>
 </root>

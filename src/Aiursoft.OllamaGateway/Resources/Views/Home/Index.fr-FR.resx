@@ -166,7 +166,7 @@
     <value>Tous les contrôles VM Ollama s&apos;appliquent : &lt;code&gt;temperature&lt;/code&gt;, &lt;code&gt;top_p&lt;/code&gt;, &lt;code&gt;top_k&lt;/code&gt;, &lt;code&gt;num_predict&lt;/code&gt;, &lt;code&gt;num_ctx&lt;/code&gt;, &lt;code&gt;repeat_penalty&lt;/code&gt; et &lt;code&gt;think&lt;/code&gt;. Des valeurs exclusives à Ollama peuvent donc être injectées, même si le dialecte client ne peut pas les exprimer.</value>
   </data>
   <data name="All Ollama VM sampling controls apply. The selected backend can force &lt;code&gt;think&lt;/code&gt; on or off; otherwise the translated client setting applies." xml:space="preserve">
-    <value>Tous les contrôles d&apos;échantillonnage de la VM Ollama s&apos;appliquent. L&apos;arrière-plan sélectionné peut forcer &lt;code&gt;think&lt;/code&gt; à activé ou désactivé ; sinon, le paramètre client traduit s&apos;applique.</value>
+    <value>Tous les contrôles d&apos;échantillonnage de la VM Ollama s&apos;appliquent. Le backend sélectionné peut forcer &lt;code&gt;think&lt;/code&gt; à activé ou désactivé ; sinon, le paramètre client traduit s&apos;applique.</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>Toutes les dépendances sont automatiquement enregistrées et toujours disponibles via l&apos;injection de constructeur.</value>
@@ -646,7 +646,7 @@
     <value>Surcharge stricte depuis la base de données. Anthropic ne dispose d&apos;aucun paramètre de pénalité natif.</value>
   </data>
   <data name="Hard override from DB. Client-supplied frequency_penalty and presence_penalty are not mapped to repeat_penalty." xml:space="preserve">
-    <value>Surch强制 depuis la base de données. Les valeurs frequency_penalty et presence_penalty fournies par le client ne sont pas mappées à repeat_penalty.</value>
+    <value>Surcharge forcée depuis la base de données. Les valeurs frequency_penalty et presence_penalty fournies par le client ne sont pas mappées à repeat_penalty.</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Bonjour le monde !</value>
@@ -895,7 +895,7 @@
     <value>Aucune traduction des complétions de chat ou des réponses. Un backend non-Ollama renvoie &lt;code&gt;501&lt;/code&gt;.</value>
   </data>
   <data name="No chat protocol translation occurs. Backend &lt;code&gt;Protocol&lt;/code&gt; is not consulted for embeddings." xml:space="preserve">
-    <value>Aucune traduction du protocole de chat n’a lieu. Le `Protocol` backend n’est pas consulté pour les embeddings.</value>
+    <value>Aucune traduction du protocole de chat n’a lieu. Le &lt;code&gt;Protocol&lt;/code&gt; backend n’est pas consulté pour les embeddings.</value>
   </data>
   <data name="No dependency on any cloud vendor. Run anywhere, any time." xml:space="preserve">
     <value>Aucune dépendance vis-à-vis de fournisseur de cloud. Exécutez partout, à tout moment.</value>
@@ -1051,7 +1051,7 @@
     <value>Les extensions d&apos;incorporation OpenAI en dehors de l&apos;entrée partagée ne sont pas copiées dans la requête interdialecte ou la réponse reconstruite.</value>
   </data>
   <data name="OpenAI embedding input" xml:space="preserve">
-    <value>Entrée d&apos;incrustation OpenAI</value>
+    <value>Entrée d&apos;embedding OpenAI</value>
   </data>
   <data name="OpenAI multimodal content array is extracted: image_url data goes to the Ollama images array, text becomes content." xml:space="preserve">
     <value>Le tableau de contenu multimodal d&apos;OpenAI est extrait : les données image_url vont dans le tableau images d&apos;Ollama, le texte devient du contenu.</value>
@@ -1477,7 +1477,7 @@
     <value>VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt; et &lt;code&gt;NumPredict&lt;/code&gt; remplacent &lt;code&gt;temperature&lt;/code&gt;, &lt;code&gt;top_p&lt;/code&gt; et &lt;code&gt;max_output_tokens&lt;/code&gt;. Le backend sélectionné remplace &lt;code&gt;reasoning.effort&lt;/code&gt; lorsqu&apos;il est configuré, y compris lors du transfert direct. Les autres champs imbriqués de Responses restent inchangés.</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override Chat target controls. The selected backend overrides reasoning effort when configured; otherwise the translated client setting is kept." xml:space="preserve">
-    <value>Les paramètres VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt; et &lt;code&gt;NumPredict&lt;/code&gt; remplacent les contrôles cibles Chat. L&apos;arrière-plan sélectionné remplace l&apos;effort de raisonnement s&apos;il est configuré ; sinon, le paramètre client traduit est conservé.</value>
+    <value>Les paramètres VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt; et &lt;code&gt;NumPredict&lt;/code&gt; remplacent les contrôles cibles Chat. Le backend sélectionné remplace l&apos;effort de raisonnement s&apos;il est configuré ; sinon, le paramètre client traduit est conservé.</value>
   </data>
   <data name="VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt;, and &lt;code&gt;NumPredict&lt;/code&gt; override Chat target fields. The selected backend overrides reasoning effort when configured; otherwise the translated client setting is kept. Ollama-only DB sampling/context controls do not apply to Chat." xml:space="preserve">
     <value>VM &lt;code&gt;Temperature&lt;/code&gt;, &lt;code&gt;TopP&lt;/code&gt; et &lt;code&gt;NumPredict&lt;/code&gt; remplacent les champs de destination Chat. Le backend sélectionné remplace l&apos;effort de raisonnement s&apos;il est configuré ; sinon, le paramètre client traduit est conservé. Les contrôles d&apos;échantillonnage/du contexte de la base de données spécifiques à Ollama ne s&apos;appliquent pas à Chat.</value>
@@ -1591,4 +1591,7 @@
     <value>→ Fournisseur compatible avec l&apos;API OpenAI</value>
   </data>
 
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>Propulsez votre {0} natif</value>
+  </data>
 </root>
