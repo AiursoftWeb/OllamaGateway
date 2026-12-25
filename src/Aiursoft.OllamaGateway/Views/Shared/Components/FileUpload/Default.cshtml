@@ -73,40 +73,4 @@
     <span data-key="upload-in-progress">@Localizer["Your file is still uploading. Are you sure you want to leave?"]</span>
 </div>
 
-<script type="module">
-    import Uploader from "/scripts/uploader.js";
-    window.addEventListener('load', function () {
-        document.querySelectorAll('.file-upload-config:not([data-initialized])').forEach(function (config) {
-            config.dataset.initialized = 'true';
-            const getText = (key) => config.querySelector(`span[data-key="${key}"]`).innerText;
-            const addressElement = document.getElementsByName(config.dataset.fieldName)[0];
-
-            new Uploader({
-                fileInput: $('#' + config.dataset.fileInputId),
-                progress: $('#' + config.dataset.progressId),
-                progressbar: $('#' + config.dataset.progressbarId),
-                addressInput: $(addressElement),
-                sizeInMb: Number(config.dataset.sizeInMb),
-                validExtensions: (config.dataset.validExtensions || '').split(' ').filter(Boolean),
-                uploadUrl: config.dataset.uploadUrl,
-                uploadInProgressMessage: getText('upload-in-progress')
-            }).init({
-                messages: {
-                    'default': getText('default'),
-                    'replace': getText('replace'),
-                    'remove': getText('remove'),
-                    'error': getText('error')
-                },
-                error: {
-                    'fileSize': getText('file-size'),
-                    'minWidth': getText('min-width'),
-                    'maxWidth': getText('max-width'),
-                    'minHeight': getText('min-height'),
-                    'maxHeight': getText('max-height'),
-                    'imageFormat': getText('image-format'),
-                    'fileExtension': getText('file-extension')
-                }
-            });
-        });
-    })
-</script>
+<script type="module" src="~/scripts/file-upload.js" asp-append-version="true"></script>
