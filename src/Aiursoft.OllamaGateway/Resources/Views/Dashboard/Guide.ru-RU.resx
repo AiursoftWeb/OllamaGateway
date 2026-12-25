@@ -597,6 +597,9 @@
   <data name="The configured default" xml:space="preserve">
     <value>Настроенное значение по умолчанию</value>
   </data>
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>Настроенная модель по умолчанию {0} не соответствует ни одной виртуальной модели чата в базе данных. Запросы без явного указания модели не могут быть обработаны.</value>
+  </data>
   <data name="The global default chat model is set to" xml:space="preserve">
     <value>Глобальная модель чата по умолчанию установлена на</value>
   </data>
@@ -766,7 +769,4 @@
     <value>{0} с</value>
   </data>
 
-  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
-    <value>Настроенная модель по умолчанию {0} не соответствует ни одной виртуальной модели чата в базе данных. Запросы без явного указания модели не могут быть обработаны.</value>
-  </data>
 </root>

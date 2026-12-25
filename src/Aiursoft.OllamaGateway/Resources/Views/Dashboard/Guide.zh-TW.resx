@@ -600,6 +600,9 @@
   <data name="The configured default" xml:space="preserve">
     <value>已設定的預設值</value>
   </data>
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>設定的預設模型 {0} 與資料庫中任何對話虛擬模型皆不相符。未明確指定模型的請求將無法解析。</value>
+  </data>
   <data name="The global default chat model is set to" xml:space="preserve">
     <value>全域預設聊天模型已設定為</value>
   </data>
@@ -769,7 +772,4 @@
     <value>{0} 秒</value>
   </data>
 
-  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
-    <value>設定的預設模型 {0} 與資料庫中任何對話虛擬模型皆不相符。未明確指定模型的請求將無法解析。</value>
-  </data>
 </root>
