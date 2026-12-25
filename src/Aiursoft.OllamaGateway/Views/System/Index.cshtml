@@ -325,44 +325,5 @@
 @* ReSharper disable once Razor.SectionNotResolved *@
 
 @section scripts {
-    <script>
-        function getLocalizedText(key, defaultText) {
-            const el = document.querySelector(`#loc-data span[data-key="${key}"]`);
-            return el ? el.innerText : defaultText;
-        }
-
-        document.addEventListener("DOMContentLoaded", function () {
-            const restartButton = document.querySelector('#restartConfirmModal .btn-restart');
-            if (!restartButton) return;
-
-            function startTimer(duration, displayElement) {
-                let timer = duration;
-                displayElement.textContent = `${getLocalizedText('restarting', 'Restarting...')} (${timer}s)`;
-                const interval = setInterval(function () {
-                    timer--;
-                    displayElement.textContent = `${getLocalizedText('restarting', 'Restarting...')} (${timer}s)`;
-                    if (timer <= 0) {
-                        clearInterval(interval);
-                        displayElement.textContent = getLocalizedText('reloading', 'Reloading page...');
-                    }
-                }, 1000);
-            }
-
-            restartButton.addEventListener('click', function () {
-                fetch('/System/Shutdown', {
-                    method: 'POST'
-                }).catch(error => console.error('Error sending shutdown request:', error));
-
-                restartButton.disabled = true;
-                const cancelButton = document.querySelector('#restartConfirmModal .btn-secondary');
-                if (cancelButton) {
-                    cancelButton.disabled = true;
-                }
-                startTimer(10, restartButton);
-                setTimeout(function () {
-                    window.location.reload();
-                }, 10000);
-            });
-        });
-    </script>
+    <script src="~/scripts/system.js" asp-append-version="true"></script>
 }
