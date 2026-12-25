@@ -72,6 +72,9 @@
   <data name="&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt;. Ollama output becomes typed Responses Items and typed SSE events." xml:space="preserve">
     <value>&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OllamaChatProviderRequestAdapter&lt;/code&gt;. Ollama 출력은 유형이 지정된 Responses Items 및 유형이 지정된 SSE 이벤트로 변환됩니다.</value>
   </data>
+  <data name="&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. Chat completions/chunks are decoded and emitted as Responses JSON/typed SSE." xml:space="preserve">
+    <value>&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → 표준 IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. Chat completions/chunks는 Responses JSON/타입 지정 SSE로 디코딩되어 출력됩니다.</value>
+  </data>
   <data name="&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. 채팅 완성/청크는 디코딩되어 Responses JSON/타입 지정 SSE로 출력됩니다." xml:space="preserve">
     <value>&lt;code&gt;OpenAiResponsesRequestDecoder&lt;/code&gt; → canonical IL → &lt;code&gt;OpenAiChatProviderRequestAdapter&lt;/code&gt;. 채팅 완성/청크는 디코딩되어 Responses JSON/타입 지정 SSE로 출력됩니다.</value>
   </data>
@@ -1311,6 +1314,9 @@
   <data name="Supercharge Your Native" xml:space="preserve">
     <value>네이티브 환경을 극대화하세요</value>
   </data>
+  <data name="Supercharge Your Native {0}" xml:space="preserve">
+    <value>네이티브 {0}를 극대화하세요</value>
+  </data>
   <data name="Supports JetBrains Rider for easy code style fixes." xml:space="preserve">
     <value>JetBrains Rider 지원으로 코드 스타일 수정이 간편합니다.</value>
   </data>
@@ -1594,7 +1600,4 @@
     <value>→ OpenAI 호환 제공업체</value>
   </data>
 
-  <data name="Supercharge Your Native {0}" xml:space="preserve">
-    <value>네이티브 {0}를 극대화하세요</value>
-  </data>
 </root>

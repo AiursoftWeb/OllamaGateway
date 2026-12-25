@@ -600,6 +600,9 @@
   <data name="The configured default" xml:space="preserve">
     <value>設定されているデフォルトの</value>
   </data>
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>設定されているデフォルトモデル {0} はデータベース内のチャット仮想モデルと一致しません。モデルを明示しないリクエストは解決できません。</value>
+  </data>
   <data name="The global default chat model is set to" xml:space="preserve">
     <value>グローバルのデフォルトチャットモデルはに設定されています</value>
   </data>
@@ -769,7 +772,4 @@
     <value>{0} 秒</value>
   </data>
 
-  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
-    <value>設定されているデフォルトモデル {0} はデータベース内のチャット仮想モデルと一致しません。モデルを明示しないリクエストは解決できません。</value>
-  </data>
 </root>

@@ -402,6 +402,9 @@
   <data name="The configured default" xml:space="preserve">
     <value>Podefani zadani</value>
   </data>
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>Konfigurirani zadani model {0} ne odgovara nijednom virtualnom Chat modelu u bazi podataka. Zahtjevi bez eksplicitnog modela ne mogu se razriješiti.</value>
+  </data>
   <data name="The virtual-model deadline no longer applies to the response body. Streaming may continue for hours, but transport failure, upstream closure, client cancellation, gateway shutdown, or decoding errors can still end it." xml:space="preserve">
     <value>Rok virtualnog modela više ne vrijedi za tijelo odgovora. Strimanje može trajati satima, ali kvar prijenosa, zatvaranje uzvodnog poslužitelja, otkazivanje od strane klijenta, gašenje upravljača vrata ili pogreške kodiranja i dalje mogu prekinuti prijenos.</value>
   </data>
@@ -481,7 +484,4 @@
     <value>{0} s</value>
   </data>
 
-  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
-    <value>Konfigurirani zadani model {0} ne odgovara nijednom virtualnom Chat modelu u bazi podataka. Zahtjevi bez eksplicitnog modela ne mogu se razriješiti.</value>
-  </data>
 </root>

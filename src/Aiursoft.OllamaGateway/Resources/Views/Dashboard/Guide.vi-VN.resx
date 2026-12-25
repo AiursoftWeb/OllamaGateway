@@ -597,6 +597,9 @@
   <data name="The configured default" xml:space="preserve">
     <value>Mặc định đã cấu hình</value>
   </data>
+  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
+    <value>Mô hình mặc định được cấu hình {0} không khớp với bất kỳ mô hình ảo Chat nào trong cơ sở dữ liệu. Các yêu cầu không chỉ định rõ mô hình sẽ không thể xử lý.</value>
+  </data>
   <data name="The global default chat model is set to" xml:space="preserve">
     <value>Mô hình trò chuyện mặc định toàn cầu được đặt thành</value>
   </data>
@@ -766,7 +769,4 @@
     <value>{0} s</value>
   </data>
 
-  <data name="The configured default {0} does not match a Chat virtual model in the database. Requests without an explicit model cannot be resolved." xml:space="preserve">
-    <value>Mô hình mặc định được cấu hình {0} không khớp với bất kỳ mô hình ảo Chat nào trong cơ sở dữ liệu. Các yêu cầu không chỉ định rõ mô hình sẽ không thể xử lý.</value>
-  </data>
 </root>
