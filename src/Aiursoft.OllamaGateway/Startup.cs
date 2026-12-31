@@ -12,6 +12,7 @@ using Aiursoft.OllamaGateway.Sqlite;
 using Aiursoft.OllamaGateway.Middlewares;
 using Aiursoft.UiStack.Layout;
 using Aiursoft.UiStack.Navigation;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
@@ -33,6 +34,21 @@ public class Startup : IWebStartup
         // AppSettings.
         services.Configure<AppSettings>(configuration.GetSection("AppSettings"));
         services.Configure<ClickhouseOptions>(configuration.GetSection("Clickhouse"));
+
+        // Support multi-hop TLS-terminating reverse proxies in Docker (e.g. Cloudflare -> Caddy -> Swarm)
+        // while keeping ForwardLimit bounded so untrusted client X-Forwarded-For values cannot spoof rate-limit IPs.
+        if (EntryExtends.IsInDocker())
+        {
+            services.Configure<ForwardedHeadersOptions>(options =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor |
+                                           ForwardedHeaders.XForwardedHost |
+                                           ForwardedHeaders.XForwardedProto;
+                options.KnownIPNetworks.Clear();
+                options.KnownProxies.Clear();
+                options.ForwardLimit = 2;
+            });
+        }
         services.AddLogging(builder =>
         {
             builder.AddClickhouse(options => configuration.GetSection("Logging:Clickhouse").Bind(options));
