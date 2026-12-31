@@ -1,6 +1,7 @@
 using System.Net.WebSockets;
 using System.Text.RegularExpressions;
 using System.Text.Json;
+using Aiursoft.OllamaGateway.Controllers;
 using Aiursoft.OllamaGateway.Entities;
 using Aiursoft.OllamaGateway.Services;
 
@@ -9,7 +10,7 @@ namespace Aiursoft.OllamaGateway.Tests.IntegrationTests;
 [TestClass]
 public class DashboardControllerTests : TestBase
 {
-    private async Task<ClientWebSocket> ConnectLiveAsync(string? origin = null)
+    private async Task<ClientWebSocket> ConnectLiveAsync(string? origin = null, string? forwardedProto = null)
     {
         var response = await PostForm("/Account/Login", new Dictionary<string, string>
         {
@@ -20,6 +21,10 @@ public class DashboardControllerTests : TestBase
         socket.Options.SetRequestHeader("Cookie", string.Join("; ",
             response.Headers.GetValues("Set-Cookie").Select(value => value.Split(';')[0])));
         socket.Options.SetRequestHeader("Origin", origin ?? Http.BaseAddress!.GetLeftPart(UriPartial.Authority));
+        if (!string.IsNullOrWhiteSpace(forwardedProto))
+        {
+            socket.Options.SetRequestHeader("X-Forwarded-Proto", forwardedProto);
+        }
         try
         {
             using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
@@ -94,6 +99,91 @@ public class DashboardControllerTests : TestBase
                 ? new UriBuilder(Http.BaseAddress!) { Scheme = "https" }.Uri.GetLeftPart(UriPartial.Authority)
                 : "https://other.example";
             using var socket = await ConnectLiveAsync(origin);
+        });
+    }
+
+    [TestMethod]
+    public void LiveInferenceSocket_OriginValidationMatrix_HandlesDefaultPortsReverseProxyAndRejections()
+    {
+        static HttpRequest BuildRequest(string scheme, string host, string? origin, string? forwardedProto = null)
+        {
+            var context = new DefaultHttpContext();
+            context.Request.Scheme = scheme;
+            context.Request.Host = new HostString(host);
+            if (origin != null)
+            {
+                context.Request.Headers.Origin = origin;
+            }
+            if (forwardedProto != null)
+            {
+                context.Request.Headers["X-Forwarded-Proto"] = forwardedProto;
+            }
+            return context.Request;
+        }
+
+        // Allowed: direct HTTPS default port & explicit :443 normalization.
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "https://gateway.aiursoft.com")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "https://gateway.aiursoft.com:443")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com:443", "https://gateway.aiursoft.com")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("wss", "gateway.aiursoft.com", "https://gateway.aiursoft.com")));
+
+        // Allowed: single-hop and multi-hop reverse proxy terminating TLS (Cloudflare -> Caddy -> Swarm).
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "gateway.aiursoft.com", "https://gateway.aiursoft.com", "https")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "gateway.aiursoft.com:443", "https://gateway.aiursoft.com", "https")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "gateway.aiursoft.com", "https://gateway.aiursoft.com", "https, http")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "gateway.aiursoft.com", "https://gateway.aiursoft.com:443", "https, http")));
+
+        // Allowed: direct HTTP default port :80, custom port, local dev, and non-browser clients omitting Origin.
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "gateway.local", "http://gateway.local")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "gateway.local:80", "http://gateway.local")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "gateway.local", "http://gateway.local:80")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "localhost:5000", "http://localhost:5000")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com:8443", "https://gateway.aiursoft.com:8443")));
+        Assert.IsTrue(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", null)));
+
+        // Rejected: HTTP downgrade on HTTPS or reverse-proxied HTTPS.
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "http://gateway.aiursoft.com")));
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "http://gateway.aiursoft.com", "http")));
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "gateway.aiursoft.com", "http://gateway.aiursoft.com", "https")));
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "gateway.aiursoft.com", "http://gateway.aiursoft.com", "https, http")));
+
+        // Rejected: cross-origin, cross-subdomain, cross-port, unproxied scheme mismatch, and invalid schemes.
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "https://evil.example")));
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "https://sub.gateway.aiursoft.com")));
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "https://other.aiursoft.com")));
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "https://gateway.aiursoft.com:8443")));
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("http", "localhost:5000", "https://localhost:5000")));
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "null")));
+        Assert.IsFalse(DashboardController.IsAllowedWebSocketOrigin(BuildRequest("https", "gateway.aiursoft.com", "javascript:alert(1)")));
+    }
+
+    [TestMethod]
+    public async Task LiveInferenceSocket_AllowsReverseProxiedHttpsOriginAndRejectsHttpDowngradeEndToEnd()
+    {
+        var httpsOrigin = new UriBuilder(Http.BaseAddress!) { Scheme = "https" }.Uri.GetLeftPart(UriPartial.Authority);
+        var httpOrigin = Http.BaseAddress!.GetLeftPart(UriPartial.Authority);
+        using var closeTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+
+        using (var singleHop = await ConnectLiveAsync(httpsOrigin, forwardedProto: "https"))
+        {
+            Assert.AreEqual(WebSocketState.Open, singleHop.State);
+            await singleHop.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", closeTimeout.Token);
+        }
+
+        using (var multiHop = await ConnectLiveAsync(httpsOrigin, forwardedProto: "https, http"))
+        {
+            Assert.AreEqual(WebSocketState.Open, multiHop.State);
+            await multiHop.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", closeTimeout.Token);
+        }
+
+        await Assert.ThrowsExactlyAsync<WebSocketException>(async () =>
+        {
+            using var downgrade = await ConnectLiveAsync(httpOrigin, forwardedProto: "https");
+        });
+
+        await Assert.ThrowsExactlyAsync<WebSocketException>(async () =>
+        {
+            using var crossSubdomain = await ConnectLiveAsync($"https://evil.{Http.BaseAddress!.Host}:{Http.BaseAddress.Port}", forwardedProto: "https");
         });
     }
 
